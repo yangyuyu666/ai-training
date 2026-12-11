@@ -1,0 +1,11 @@
+{
+  "narrator": {
+    "reference_wav": "../CosyVoice/asset/zero_shot_prompt.wav",
+    "transcript": "希望你以后能够做的比我还好呦。",
+    "version": 1
+  },
+  "aishell_ssb0863": {"reference_wav": "references/SSB08630110.wav", "transcript": "放首歌来听，丁当的歌。", "version": 1},
+  "aishell_ssb1593": {"reference_wav": "references/SSB15930399.wav", "transcript": "也就是说汤米踩过点。", "version": 1},
+  "aishell_ssb1020": {"reference_wav": "references/SSB10200388.wav", "transcript": "我抱着一大堆纸箱回了家。", "version": 1},
+  "aishell_ssb0590": {"reference_wav": "references/SSB05900363.wav", "transcript": "我们不能分头行动。", "version": 1}
+}

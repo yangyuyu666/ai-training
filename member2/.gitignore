@@ -1,0 +1,10 @@
+/CosyVoice/
+/.cosyvoice-env/
+/.conda-pkgs/
+/.pip-cache/
+/.hf-cache/
+/.modelscope-cache/
+/.setup-tmp/
+/voice-data/
+__pycache__/
+*.py[cod]

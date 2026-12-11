@@ -1,0 +1,17 @@
+[
+  {
+    "segment_id": "chapter01_0001",
+    "character_id": "aishell_ssb1020",
+    "text": "你明明答应过我，为什么还要骗我！",
+    "emotion": "neutral",
+    "script_version": 1
+  },
+  {
+    "segment_id": "chapter01_0002",
+    "character_id": "aishell_ssb0590",
+    "text": "你明明答应过我，为什么还要骗我！",
+    "emotion": "angry",
+    "delivery": {"instruction": "请用愤怒的语气质问。"},
+    "script_version": 1
+  }
+]

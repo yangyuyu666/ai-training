@@ -1,0 +1,76 @@
+diff --git a/cosyvoice/cli/cosyvoice.py b/cosyvoice/cli/cosyvoice.py
+index 7ab04a7..21511d4 100644
+--- a/cosyvoice/cli/cosyvoice.py
++++ b/cosyvoice/cli/cosyvoice.py
+@@ -196,15 +196,27 @@ class CosyVoice3(CosyVoice2):
+         hyper_yaml_path = '{}/cosyvoice3.yaml'.format(model_dir)
+         if not os.path.exists(hyper_yaml_path):
+             raise ValueError('{} not found!'.format(hyper_yaml_path))
++        tokenizer_path = '{}/speech_tokenizer_v3.onnx'.format(model_dir)
++        campplus_path = '{}/campplus.onnx'.format(model_dir)
++        tokenizer_session = None
++        campplus_session = None
++        if os.getenv("COSYVOICE_LOW_MEMORY") == "1":
++            external_tokenizer = '{}/speech_tokenizer_v3.external.onnx'.format(model_dir)
++            if os.path.isfile(external_tokenizer):
++                tokenizer_path = external_tokenizer
++            tokenizer_session = CosyVoiceFrontEnd.load_low_memory_session(tokenizer_path)
++            campplus_session = CosyVoiceFrontEnd.load_low_memory_session(campplus_path)
+         with open(hyper_yaml_path, 'r') as f:
+             configs = load_hyperpyyaml(f, overrides={'qwen_pretrain_path': os.path.join(model_dir, 'CosyVoice-BlankEN')})
+         assert get_model_type(configs) == CosyVoice3Model, 'do not use {} for CosyVoice3 initialization!'.format(model_dir)
+         self.frontend = CosyVoiceFrontEnd(configs['get_tokenizer'],
+                                           configs['feat_extractor'],
+-                                          '{}/campplus.onnx'.format(model_dir),
+-                                          '{}/speech_tokenizer_v3.onnx'.format(model_dir),
++                                          campplus_path,
++                                          tokenizer_path,
+                                           '{}/spk2info.pt'.format(model_dir),
+-                                          configs['allowed_special'])
++                                          configs['allowed_special'],
++                                          speech_tokenizer_session=tokenizer_session,
++                                          campplus_session=campplus_session)
+         self.sample_rate = configs['sample_rate']
+         if torch.cuda.is_available() is False and (load_trt is True or fp16 is True):
+             load_trt, fp16 = False, False
+diff --git a/cosyvoice/cli/frontend.py b/cosyvoice/cli/frontend.py
+index 6d397cc..31f3e27 100644
+--- a/cosyvoice/cli/frontend.py
++++ b/cosyvoice/cli/frontend.py
+@@ -28,6 +28,15 @@ from cosyvoice.utils.frontend_utils import contains_chinese, replace_blank, repl
+ 
+ 
+ class CosyVoiceFrontEnd:
++    @staticmethod
++    def load_low_memory_session(path):
++        options = onnxruntime.SessionOptions()
++        options.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_DISABLE_ALL
++        options.intra_op_num_threads = 1
++        options.enable_cpu_mem_arena = False
++        options.enable_mem_pattern = False
++        options.add_session_config_entry("session.disable_prepacking", "1")
++        return onnxruntime.InferenceSession(path, sess_options=options, providers=["CPUExecutionProvider"])
+ 
+     def __init__(self,
+                  get_tokenizer: Callable,
+@@ -35,15 +44,17 @@ class CosyVoiceFrontEnd:
+                  campplus_model: str,
+                  speech_tokenizer_model: str,
+                  spk2info: str = '',
+-                 allowed_special: str = 'all'):
++                 allowed_special: str = 'all',
++                 speech_tokenizer_session=None,
++                 campplus_session=None):
+         self.tokenizer = get_tokenizer()
+         self.feat_extractor = feat_extractor
+         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+         option = onnxruntime.SessionOptions()
+         option.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_ENABLE_ALL
+         option.intra_op_num_threads = 1
+-        self.campplus_session = onnxruntime.InferenceSession(campplus_model, sess_options=option, providers=["CPUExecutionProvider"])
+-        self.speech_tokenizer_session = onnxruntime.InferenceSession(speech_tokenizer_model, sess_options=option,
++        self.campplus_session = campplus_session or onnxruntime.InferenceSession(campplus_model, sess_options=option, providers=["CPUExecutionProvider"])
++        self.speech_tokenizer_session = speech_tokenizer_session or onnxruntime.InferenceSession(speech_tokenizer_model, sess_options=option,
+                                                                      providers=["CUDAExecutionProvider" if torch.cuda.is_available() else
+                                                                                 "CPUExecutionProvider"])
+         if os.path.exists(spk2info):

@@ -1,0 +1,193 @@
+{
+  "job_id": "b74d845cd1f3fc01ac022cc3f40e76f39739e0895ff584275d9b429d89c8152e",
+  "state": "completed",
+  "cancel_requested": false,
+  "error": null,
+  "segments": [
+    {
+      "position": 0,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "char_001",
+        "delivery": null,
+        "emotion": "neutral",
+        "intensity": null,
+        "segment_id": "baseline_01",
+        "text": "你明明答应过我，为什么还要骗我！",
+        "voice_id": "aishell_ssb1020",
+        "voice_snapshot": [
+          1,
+          "bbd0b6ea629df44cabecab38d05a3bf0664b3dffbad2f87753c9eeaab3de1e04",
+          "3078b4366e747642884c549a2bf84d386bff2d6757387381a5e9e8a7b127e6b6"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "char_001",
+          "duration_seconds": 3.12,
+          "elapsed_seconds": 115.53,
+          "emotion": "neutral",
+          "instruction": null,
+          "mode": "zero_shot",
+          "model": "Fun-CosyVoice3-0.5B",
+          "peak_cuda_mib": 4287.3,
+          "reference_sha256": "bbd0b6ea629df44cabecab38d05a3bf0664b3dffbad2f87753c9eeaab3de1e04",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "baseline_01",
+          "synthesis_text": "你明明答应过我，为什么还要骗我！",
+          "text": "你明明答应过我，为什么还要骗我！",
+          "voice_id": "aishell_ssb1020",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": "aishell_ssb1020:v1:bbd0b6ea629df44cabecab38d05a3bf0664b3dffbad2f87753c9eeaab3de1e04",
+          "attempt": 0,
+          "review": null,
+          "url": "/jobs/b74d845cd1f3fc01ac022cc3f40e76f39739e0895ff584275d9b429d89c8152e/segments/0/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "char_002",
+        "delivery": null,
+        "emotion": "neutral",
+        "intensity": null,
+        "segment_id": "baseline_02",
+        "text": "你明明答应过我，为什么还要骗我！",
+        "voice_id": "aishell_ssb0590",
+        "voice_snapshot": [
+          1,
+          "2dfb2dfe324df3f14728628c90c15459bda30ac29976b87055c6e8a342176a57",
+          "ac9325ae4f1f530fcb846645c5c8ad8dad7b376904dc9500a1aea384a4715500"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "char_002",
+          "duration_seconds": 4.16,
+          "elapsed_seconds": 41.78,
+          "emotion": "neutral",
+          "instruction": null,
+          "mode": "zero_shot",
+          "model": "Fun-CosyVoice3-0.5B",
+          "peak_cuda_mib": 4310.5,
+          "reference_sha256": "2dfb2dfe324df3f14728628c90c15459bda30ac29976b87055c6e8a342176a57",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "baseline_02",
+          "synthesis_text": "你明明答应过我，为什么还要骗我！",
+          "text": "你明明答应过我，为什么还要骗我！",
+          "voice_id": "aishell_ssb0590",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": "aishell_ssb0590:v1:2dfb2dfe324df3f14728628c90c15459bda30ac29976b87055c6e8a342176a57",
+          "attempt": 0,
+          "review": null,
+          "url": "/jobs/b74d845cd1f3fc01ac022cc3f40e76f39739e0895ff584275d9b429d89c8152e/segments/1/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "char_003",
+        "delivery": null,
+        "emotion": "neutral",
+        "intensity": null,
+        "segment_id": "baseline_03",
+        "text": "你明明答应过我，为什么还要骗我！",
+        "voice_id": "aishell_ssb0863",
+        "voice_snapshot": [
+          1,
+          "b02a476abcb88e4f8d0d2bc6376f9f9a1a07072647e8c9ddabc930a5472e2179",
+          "0755d1ee9a6f8a1f998dec8ab08eff6284c6e7d229b7f502a3784938b6ae58e0"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "char_003",
+          "duration_seconds": 3.44,
+          "elapsed_seconds": 46.82,
+          "emotion": "neutral",
+          "instruction": null,
+          "mode": "zero_shot",
+          "model": "Fun-CosyVoice3-0.5B",
+          "peak_cuda_mib": 4311.0,
+          "reference_sha256": "b02a476abcb88e4f8d0d2bc6376f9f9a1a07072647e8c9ddabc930a5472e2179",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "baseline_03",
+          "synthesis_text": "你明明答应过我，为什么还要骗我！",
+          "text": "你明明答应过我，为什么还要骗我！",
+          "voice_id": "aishell_ssb0863",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": "aishell_ssb0863:v1:b02a476abcb88e4f8d0d2bc6376f9f9a1a07072647e8c9ddabc930a5472e2179",
+          "attempt": 0,
+          "review": null,
+          "url": "/jobs/b74d845cd1f3fc01ac022cc3f40e76f39739e0895ff584275d9b429d89c8152e/segments/2/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "char_004",
+        "delivery": null,
+        "emotion": "neutral",
+        "intensity": null,
+        "segment_id": "baseline_04",
+        "text": "你明明答应过我，为什么还要骗我！",
+        "voice_id": "aishell_ssb1593",
+        "voice_snapshot": [
+          1,
+          "eafd3c9aa1ae8a60e919fabde820cdd1e823c285c72561836e941c5de75b3eb9",
+          "3943d51943e4297f757a9d6bd003663170990aa43b90922b3a8c04b69f9e75e2"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "char_004",
+          "duration_seconds": 3.8,
+          "elapsed_seconds": 81.31,
+          "emotion": "neutral",
+          "instruction": null,
+          "mode": "zero_shot",
+          "model": "Fun-CosyVoice3-0.5B",
+          "peak_cuda_mib": 4313.8,
+          "reference_sha256": "eafd3c9aa1ae8a60e919fabde820cdd1e823c285c72561836e941c5de75b3eb9",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "baseline_04",
+          "synthesis_text": "你明明答应过我，为什么还要骗我！",
+          "text": "你明明答应过我，为什么还要骗我！",
+          "voice_id": "aishell_ssb1593",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": "aishell_ssb1593:v1:eafd3c9aa1ae8a60e919fabde820cdd1e823c285c72561836e941c5de75b3eb9",
+          "attempt": 0,
+          "review": null,
+          "url": "/jobs/b74d845cd1f3fc01ac022cc3f40e76f39739e0895ff584275d9b429d89c8152e/segments/3/candidates/0"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "generated_candidates": 4,
+    "cache_hits": 0,
+    "synthesis_seconds": 285.44,
+    "generated_audio_seconds": 14.52,
+    "rtf": 19.66,
+    "retry_synthesis_seconds": 0,
+    "peak_cuda_mib": 4313.8
+  }
+}
