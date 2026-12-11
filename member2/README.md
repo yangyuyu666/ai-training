@@ -19,7 +19,7 @@ member2/
     ├── test_service.py                 # 任务生命周期和断点恢复测试
     ├── profiles.example.json           # 演示音色配置和参考录音转写
     ├── segments.example.json           # 待合成的剧本片段示例
-    ├── references/                     # 4 位 AISHELL-3 说话人的参考 WAV
+    ├── references/                     # 4 份 AISHELL-3 角色参考 WAV 和 1 份旁白参考 WAV
     ├── requirements.win-cu121.lock.txt  # Windows CUDA 12.1 依赖锁
     ├── cosyvoice-low-memory.patch       # 本地 CosyVoice 的低内存补丁
     └── model.sha256                    # 模型文件校验摘要

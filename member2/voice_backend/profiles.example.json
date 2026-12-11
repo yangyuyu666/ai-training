@@ -1,6 +1,6 @@
 {
   "narrator": {
-    "reference_wav": "../CosyVoice/asset/zero_shot_prompt.wav",
+    "reference_wav": "references/zero_shot_prompt.wav",
     "transcript": "希望你以后能够做的比我还好呦。",
     "version": 1
   },

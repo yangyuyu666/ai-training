@@ -37,7 +37,7 @@ onnx.save_model(
 
 ## 声音档案
 
-`profiles.example.json` 默认注册五份演示档案。四份来自 AISHELL-3 的不同普通话说话人，使用 [FastSpeech2 演示页](https://github.com/ming024/FastSpeech2/blob/master/index.html) 中标记为 Ground-Truth 的录音和对应原文，数据来源及许可见 [AISHELL-3 发布页](https://www.openslr.org/93)。旁白沿用 CosyVoice 官方示例录音。
+`profiles.example.json` 默认注册五份演示档案，参考 WAV 都保存在 `references/`。四份来自 AISHELL-3 的不同普通话说话人，使用 [FastSpeech2 演示页](https://github.com/ming024/FastSpeech2/blob/master/index.html) 中标记为 Ground-Truth 的录音和对应原文，数据来源及许可见 [AISHELL-3 发布页](https://www.openslr.org/93)。旁白沿用 [CosyVoice 官方示例录音](https://github.com/QwenAudio/CosyVoice/blob/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc/asset/zero_shot_prompt.wav)，参考音频目录附有 Apache 2.0 许可文本。
 
 实际项目可复制该 JSON 并通过 `VOICE_BACKEND_PROFILES` 指向新文件。每条档案保存参考 WAV、逐字转写和正整数版本。改录音或转写时增加版本号并重启服务。短小的公开样本适合联调，正式挑选角色音色需要试听。
 
