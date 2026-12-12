@@ -12,6 +12,10 @@ member2/
 ├── DEPLOY.md                          # 环境安装、下载模型、启动和验收
 ├── 联调说明.md                         # A 的剧本输入、C 的候选读取与质检回写
 ├── demo/
+│   ├── four-voice-input.json           # 普通朗读基线输入
+│   ├── four-voice-fp16.json / .mp3     # 半精度补丁下的逐句指标和试听
+│   ├── scene-v1.mp3 / scene-v2.mp3     # 《迟到》两版成品
+│   ├── scene-v1.json / scene-v2.json   # 对应候选、审核回写与合成指标
 │   ├── four-voice-baseline.mp3          # 四个音色朗读同一句台词的成品
 │   ├── baseline-results.json           # 基线任务结果和耗时
 │   └── review-results.json             # 缓存复用与重生成的验收记录
@@ -20,6 +24,7 @@ member2/
     ├── service.py                      # FastAPI 接口、队列、质检回写和导出
     ├── synthesis.py                    # CosyVoice 适配、音色注册和逐句合成
     ├── test_service.py                 # 任务生命周期和断点恢复测试
+    ├── check_scene.py                  # 用 A 的两版样例跑真实合成，模拟质检
     ├── profiles.example.json           # 演示音色配置和参考录音转写
     ├── segments.example.json           # 待合成的剧本片段示例
     ├── references/                     # 4 份 AISHELL-3 角色参考 WAV 和 1 份旁白参考 WAV
@@ -30,9 +35,11 @@ member2/
 
 ## 联调与试听
 
+《迟到》含旁白、张三和李四。听第二句“你怎么才来”，对比[第一版](demo/scene-v1.mp3)和[第二版](demo/scene-v2.mp3)。两版都由本地 CosyVoice 合成，审核回写为模拟数据。复现命令和逐句耗时见[实测记录](voice_backend/README.md#迟到联调)。
+
 - [部署、测试与性能记录](voice_backend/README.md)
 - [与 A、C 的接口及联调说明](联调说明.md)
-- [四音色基线试听](demo/four-voice-baseline.mp3)
+- [四音色半精度试听](demo/four-voice-fp16.mp3)与[早期基线试听](demo/four-voice-baseline.mp3)
 - [基线数据](demo/baseline-results.json)与[重生成验证数据](demo/review-results.json)
 
 部署命令从 `member2/` 执行。`CosyVoice/`、模型权重和 `.cosyvoice-env/` 按部署文档在本地准备。启动服务后，运行数据默认写入本地 `voice-data/`，其中 `audio/` 存放逐句候选，`exports/` 存放导出成品。C 通过任务接口返回的候选 URL 读取新音频。

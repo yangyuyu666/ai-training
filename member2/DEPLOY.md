@@ -4,7 +4,7 @@
 
 ## 1. 首次准备
 
-以下按 Windows 64 位、NVIDIA 显卡和 PowerShell 编写。B 的测试机是 RTX 3050 Ti Laptop。建议先预留 30 GB 给环境、下载缓存和权重，章节音频另算。纯 CPU 和其他显卡配置未在这套环境验证。
+以下按 Windows 64 位、NVIDIA 显卡和 PowerShell 编写。测试机是 RTX 3050 Ti Laptop。建议先预留 30 GB 给环境、下载缓存和权重，章节音频另算。本机纯 CPU 推理在声学模型计算时发生访问冲突，未通过验收。下面的复现步骤使用 CUDA。
 
 安装 [Git](https://git-scm.com/downloads/win)、[Miniconda](https://www.anaconda.com/download/success) 和 [FFmpeg](https://ffmpeg.org/download.html)。将 FFmpeg 的 `bin` 目录加入 PATH。打开能运行 `conda` 的 PowerShell，在团队仓库根目录执行以下命令。之后所有命令都在 `member2` 执行。每步成功再继续。
 
@@ -30,7 +30,15 @@ git -C CosyVoice submodule status
 git -C CosyVoice apply ../voice_backend/cosyvoice-low-memory.patch
 ```
 
-Matcha-TTS 提交应为 `dd9105b34bf2be2230f4aa1e4769fb586a3c824e`。已打过补丁的目录不用重复应用。
+Matcha-TTS 提交应为 `dd9105b34bf2be2230f4aa1e4769fb586a3c824e`。新版补丁在低内存模式下逐个从 CPU 加载权重，CUDA 上的语言模型和声学模型使用半精度，声码器保留原精度。
+
+若已装过旧版补丁，且只有 `cosyvoice.py` 和 `frontend.py` 打过补丁，只补上第三个文件。全新安装跳过这条命令。
+
+```powershell
+git -C CosyVoice apply --include=cosyvoice/cli/model.py ../voice_backend/cosyvoice-low-memory.patch
+```
+
+可用 `git -C CosyVoice apply --reverse --check ../voice_backend/cosyvoice-low-memory.patch` 只读检查三个文件是否都已打补丁。成功时无输出。
 
 ```powershell
 $env:PYTHONUTF8 = '1'
@@ -112,6 +120,8 @@ if ($result.state -eq 'completed') {
 播放 `member2\voice-data\voice-check.wav`，确认台词清晰且完整。若状态为 `failed`，先读 `error` 和服务窗口日志。显存不足时关闭其他占显存的程序，确认补丁和低内存变量生效。重复提交相同请求会复用任务，想再次测试推理可修改台词并增加 `script_version`。
 
 ## 6. 接入整个平台
+
+已绑定角色并启动 A 后，可在 B 的接口页调用 `POST /chapters/{chapter_id}/jobs?expected_version=1`，把版本号替换成实际值。B 默认从 `http://127.0.0.1:8000` 读取剧本。若 A 在其他地址，启动 B 之前设置 `$env:VOICE_BACKEND_A_URL`。详见[章节版本与审核规则](联调说明.md#在线章节任务)。
 
 - 应用后端与语音合成服务 在同一台 Windows 主机上运行时，把语音合成服务的请求基地址配置为 `http://127.0.0.1:8001`。浏览器前端若在其他端口，建议经应用后端或开发代理转发请求和音频，避免跨域。其他电脑或容器里的 `127.0.0.1` 指向其自身。
 - 按[接口说明](voice_backend/README.md#接口联调)先绑定 A 的角色 ID，再提交剧本。正式联调保留默认 `require_review=true`，由 C 读取候选并回写判定。`awaiting_review` 表示正在等质检。客户端轮询到 `completed` 后再导出 WAV 或 MP3。

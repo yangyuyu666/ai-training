@@ -4,6 +4,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -14,11 +15,12 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Literal
 
+import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
-from .synthesis import ROOT, SegmentSynthesizer, read_profiles
+from .synthesis import ROOT, SegmentSynthesizer, publish, read_profiles
 
 DATA = Path(os.getenv("VOICE_BACKEND_DATA", ROOT / "voice-data")).resolve()
 MODEL = Path(os.getenv("VOICE_BACKEND_MODEL", ROOT / "CosyVoice/pretrained_models/Fun-CosyVoice3-0.5B")).resolve()
@@ -163,7 +165,9 @@ def _run_one(synth, engine=None):
 
     try:
         request = json.loads(row["request"])
-        if engine is not None and request["engine"] != engine:
+        # Older jobs predate loader metadata. Resume them against the same model files.
+        recorded_engine = request["engine"]
+        if engine is not None and any(engine.get(k) != v for k, v in recorded_engine.items()):
             raise ValueError("Model files changed since submission. Submit the script again.")
         segment = json.loads(row["input"])
         voice_id = segment.pop("voice_id")
@@ -172,7 +176,7 @@ def _run_one(synth, engine=None):
         if expected_voice != _voice_snapshot(profile):
             raise ValueError("Voice profile changed since submission. Submit the script again.")
         options = json.loads(row["options"])
-        key = fingerprint([segment, voice_id, expected_voice, request["engine"], attempt, options])
+        key = fingerprint([segment, voice_id, expected_voice, engine or recorded_engine, attempt, options])
         audio_file = _audio_file(key, segment["segment_id"])
         manifest = audio_file.parent / "metadata.json"
         cache_hit = manifest.is_file() and audio_file.is_file()
@@ -192,9 +196,14 @@ def _run_one(synth, engine=None):
                     raise RuntimeError(f"Existing cache entry is incomplete: {audio_file.parent}")
                 metadata["audio_path"] = str(audio_file)
                 (staged / "metadata.json").write_text(encode(metadata), encoding="utf-8")
-                staged.rename(audio_file.parent)
+                publish(staged, audio_file.parent)
         result = {
             **metadata,
+            "project_id": request["project_id"],
+            "intensity": segment.get("intensity"),
+            "speed": options.get("speed", 1.0),
+            "model_load_seconds": None if cache_hit else metadata.get("model_load_seconds"),
+            "peak_cuda_mib": None if cache_hit else metadata.get("peak_cuda_mib"),
             "text": segment["text"],
             "synthesis_text": metadata["text"],
             "character_id": segment["character_id"],
@@ -240,6 +249,8 @@ async def lifespan(app):
         _store_voice_profiles(app.state.profiles)
         app.state.engine = {
             "path": str(MODEL),
+            "low_memory": os.getenv("COSYVOICE_LOW_MEMORY") == "1",
+            "loader": "cosyvoice3-v2",
             "files": [[str(path.relative_to(MODEL)), path.stat().st_size, path.stat().st_mtime_ns]
                       for path in sorted(MODEL.rglob("*")) if path.is_file()],
         }
@@ -317,8 +328,54 @@ def bind(project_id: str, character_id: str, binding: Binding):
     return binding
 
 
+def _read_script(chapter_id, expected_version):
+    if not re.fullmatch("[a-f0-9]{32}", chapter_id):
+        raise HTTPException(422, "Invalid chapter ID")
+    base = os.getenv("VOICE_BACKEND_A_URL", "http://127.0.0.1:8000").rstrip("/")
+    try:
+        response = httpx.get(f"{base}/chapters/{chapter_id}/script", timeout=15, trust_env=False)
+        if response.status_code == 404:
+            raise HTTPException(404, "Chapter not found")
+        script = response.raise_for_status().json()
+        if not isinstance(script, dict) or script.get("chapter_id") != chapter_id:
+            raise ValueError("Wrong chapter")
+    except (httpx.HTTPError, ValueError) as exc:
+        raise HTTPException(502, "Cannot read chapter from A") from exc
+    if script.get("status") != "ready" or script.get("script_version") != expected_version:
+        raise HTTPException(409, "Script is not ready or version changed. Refresh the chapter.")
+    return script
+
+
+@app.post("/chapters/{chapter_id}/jobs", status_code=202)
+def submit_chapter(chapter_id: str, expected_version: int):
+    """Fetch a versioned snapshot. Do not start synthesis for unreviewed text."""
+    script = _read_script(chapter_id, expected_version)
+    try:
+        segments = []
+        for row in sorted(script["segments"], key=lambda item: item["ordinal"]):
+            if not row["speakable"] or not row["text"].strip():
+                continue
+            if row["needs_review"]:
+                raise HTTPException(409, f"Review segment {row['id']} in A first")
+            segments.append(Segment(
+                segment_id=row["id"], character_id=row["character_id"], text=row["text"],
+                emotion=row["emotion"], intensity=row["intensity"],
+                delivery=Delivery(instruction=row["instruction"]) if row["instruction"].strip() else None,
+            ))
+        if not segments:
+            raise HTTPException(422, "No speakable segments")
+        submission = Submission(project_id=script["project_id"], script_version=expected_version, segments=segments)
+    except (KeyError, TypeError, AttributeError, ValidationError) as exc:
+        raise HTTPException(502, "Invalid script from A") from exc
+    return _submit(submission, chapter_id)
+
+
 @app.post("/jobs", status_code=202)
 def submit(submission: Submission):
+    return _submit(submission)
+
+
+def _submit(submission, chapter_id=None):
     ids = [segment.segment_id.casefold() for segment in submission.segments]
     if len(ids) != len(set(ids)):
         raise HTTPException(422, "Segment IDs must be unique")
@@ -335,6 +392,8 @@ def submit(submission: Submission):
             profile = app.state.profiles[voice_id]
             segments.append({**segment.model_dump(), "voice_id": voice_id, "voice_snapshot": _voice_snapshot(profile)})
         request = {**submission.model_dump(exclude={"segments"}), "segments": segments, "engine": app.state.engine}
+        if chapter_id:
+            request["chapter_id"] = chapter_id
         job_id = fingerprint(request)
         if conn.execute("SELECT 1 FROM jobs WHERE id=?", (job_id,)).fetchone() is None:
             conn.execute("INSERT INTO jobs (id,request,state) VALUES (?,?,'queued')", (job_id, encode(request)))
@@ -349,6 +408,7 @@ def submit(submission: Submission):
 def status(job_id: str):
     with db() as conn:
         job = _job(conn, job_id)
+        request = json.loads(job["request"])
         segments = []
         for segment in conn.execute("SELECT * FROM segments WHERE job_id=? ORDER BY position", (job_id,)):
             position = segment["position"]
@@ -382,6 +442,8 @@ def status(job_id: str):
         "peak_cuda_mib": max((c["peak_cuda_mib"] for c in generated if c["peak_cuda_mib"] is not None), default=None),
     }
     return {"job_id": job_id, "state": job["state"], "cancel_requested": bool(job["cancel_requested"]),
+            "project_id": request["project_id"], "chapter_id": request.get("chapter_id"),
+            "script_version": request["script_version"],
             "error": job["error"], "segments": segments, "metrics": metrics}
 
 
@@ -474,13 +536,19 @@ def candidate_audio(job_id: str, position: int, attempt: int):
 @app.get("/jobs/{job_id}/export/{format}")
 def export(job_id: str, format: Literal["wav", "mp3"]):
     with db() as conn:
-        if _job(conn, job_id)["state"] != "completed":
+        job = _job(conn, job_id)
+        if job["state"] != "completed":
             raise HTTPException(409, "Job has not completed")
+        request = json.loads(job["request"])
         candidates = conn.execute("""
             SELECT c.metadata FROM segments s JOIN candidates c
             ON s.job_id=c.job_id AND s.position=c.position AND s.attempt=c.attempt
             WHERE s.job_id=? ORDER BY s.position
         """, (job_id,)).fetchall()
+    if request.get("chapter_id"):
+        current = _read_script(request["chapter_id"], request["script_version"])
+        if current.get("project_id") != request["project_id"]:
+            raise HTTPException(409, "Chapter project changed")
     paths = [Path(json.loads(row["metadata"])["audio_path"]) for row in candidates]
     destination = DATA / "exports" / job_id / f"audiobook.{format}"
     destination.parent.mkdir(exist_ok=True, parents=True)
@@ -513,7 +581,7 @@ def _assemble(paths, destination):
              "loudnorm=I=-18:TP=-2:LRA=11", "-ar", "24000", "-ac", "1", str(encoded)],
             check=True, capture_output=True,
         )
-        os.replace(encoded, destination)
+        publish(encoded, destination)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         raise HTTPException(500, f"Audio export failed: {error}") from error
     finally:

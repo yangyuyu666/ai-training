@@ -4,10 +4,11 @@ import json
 import os
 import re
 import sys
+import wave
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from time import perf_counter
+from time import perf_counter, sleep
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,19 @@ class VoiceProfile:
     transcript: str
     version: int
     reference_sha256: str
+
+
+def publish(source, destination):
+    """Wait briefly for a Windows reader to release a newly written file."""
+    for delay in (0.05, 0.1, 0.2, 0.4, 0.8, 1.6):
+        try:
+            os.replace(source, destination)
+            return
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33):
+                raise
+            sleep(delay)
+    os.replace(source, destination)
 
 
 def read_profiles(path):
@@ -90,7 +104,6 @@ class SegmentSynthesizer:
             load_seconds = round(perf_counter() - loading, 2)
 
         import torch
-        import torchaudio
 
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats()
@@ -127,11 +140,17 @@ class SegmentSynthesizer:
         output_dir = Path(output_dir).resolve()
         output_dir.mkdir(parents=True, exist_ok=True)
         audio_path = output_dir / f"{segment_id}.wav"
-        with NamedTemporaryFile(dir=output_dir, suffix=".wav", delete=False) as temp:
-            temporary_path = Path(temp.name)
+        if speech.ndim != 2 or speech.shape[0] != 1 or self.model.sample_rate != 24000:
+            raise RuntimeError(f"{segment_id}: expected mono 24 kHz audio")
+        pcm = (speech.float() * 32768).round().clamp(-32768, 32767).to(torch.int16)
+        temp = NamedTemporaryFile(dir=output_dir, suffix=".part", delete=False)
+        temporary_path = Path(temp.name)
         try:
-            torchaudio.save(str(temporary_path), speech, self.model.sample_rate, encoding="PCM_S", bits_per_sample=16)
-            os.replace(temporary_path, audio_path)
+            # Write to the existing handle. Reopening a new file can fail on Windows.
+            with temp, wave.open(temp, "wb") as wav:
+                wav.setparams((1, 2, self.model.sample_rate, 0, "NONE", "not compressed"))
+                wav.writeframes(pcm.numpy().astype("<i2", copy=False).tobytes())
+            publish(temporary_path, audio_path)
         finally:
             temporary_path.unlink(missing_ok=True)
         return {

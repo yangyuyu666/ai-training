@@ -1,0 +1,332 @@
+{
+  "job_id": "18c79dee301e8d98b85e56f09e7fd0cf2e273a2e0a96eec46bc629c795fb00a3",
+  "state": "completed",
+  "cancel_requested": false,
+  "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+  "chapter_id": null,
+  "script_version": 1,
+  "error": null,
+  "segments": [
+    {
+      "position": 0,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "9791109be72e4abeaca092c8585ce7b0",
+        "delivery": {
+          "instruction": "叙述中带出怒气与动作感"
+        },
+        "emotion": "angry",
+        "intensity": 0.5,
+        "segment_id": "219cf34388df4bb88d1a5b6d32077f2e",
+        "text": "张三推开门，怒道：",
+        "voice_id": "narrator",
+        "voice_snapshot": [
+          1,
+          "c7b31d6dbe7cc6a716dded00550db5b50940bf209e424e4ad207b12e657c8ff6",
+          "0a03e097d6e24a8acd05793fc75903a6ced9b052933babfac61a5f8c343d950c"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "9791109be72e4abeaca092c8585ce7b0",
+          "duration_seconds": 2.0,
+          "elapsed_seconds": 10.71,
+          "emotion": "angry",
+          "instruction": "叙述中带出怒气与动作感",
+          "intensity": 0.5,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": 33.15,
+          "peak_cuda_mib": 1739.4,
+          "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+          "reference_sha256": "c7b31d6dbe7cc6a716dded00550db5b50940bf209e424e4ad207b12e657c8ff6",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "219cf34388df4bb88d1a5b6d32077f2e",
+          "speed": 1.0,
+          "synthesis_text": "张三推开门，怒道：",
+          "text": "张三推开门，怒道：",
+          "voice_id": "narrator",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/18c79dee301e8d98b85e56f09e7fd0cf2e273a2e0a96eec46bc629c795fb00a3/segments/0/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "state": "accepted",
+      "attempt": 1,
+      "input": {
+        "character_id": "8e4e5cebd9db427682171a0e84d0d8c1",
+        "delivery": {
+          "instruction": "提高音量厉声质问"
+        },
+        "emotion": "angry",
+        "intensity": 0.8,
+        "segment_id": "3b19a3aa54d2406a88df1eaeffec66fb",
+        "text": "你怎么才来！",
+        "voice_id": "aishell_ssb1020",
+        "voice_snapshot": [
+          1,
+          "bbd0b6ea629df44cabecab38d05a3bf0664b3dffbad2f87753c9eeaab3de1e04",
+          "3078b4366e747642884c549a2bf84d386bff2d6757387381a5e9e8a7b127e6b6"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "8e4e5cebd9db427682171a0e84d0d8c1",
+          "duration_seconds": 0.92,
+          "elapsed_seconds": 5.2,
+          "emotion": "angry",
+          "instruction": "提高音量厉声质问",
+          "intensity": 0.8,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1744.9,
+          "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+          "reference_sha256": "bbd0b6ea629df44cabecab38d05a3bf0664b3dffbad2f87753c9eeaab3de1e04",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "3b19a3aa54d2406a88df1eaeffec66fb",
+          "speed": 1.0,
+          "synthesis_text": "你怎么才来！",
+          "text": "你怎么才来！",
+          "voice_id": "aishell_ssb1020",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "retry",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": 0.9,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "retry",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": 0.9,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/18c79dee301e8d98b85e56f09e7fd0cf2e273a2e0a96eec46bc629c795fb00a3/segments/1/candidates/0"
+        },
+        {
+          "cache_hit": false,
+          "character_id": "8e4e5cebd9db427682171a0e84d0d8c1",
+          "duration_seconds": 1.1,
+          "elapsed_seconds": 6.05,
+          "emotion": "angry",
+          "instruction": "提高音量厉声质问",
+          "intensity": 0.8,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1745.5,
+          "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+          "reference_sha256": "bbd0b6ea629df44cabecab38d05a3bf0664b3dffbad2f87753c9eeaab3de1e04",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "3b19a3aa54d2406a88df1eaeffec66fb",
+          "speed": 0.9,
+          "synthesis_text": "你怎么才来！",
+          "text": "你怎么才来！",
+          "voice_id": "aishell_ssb1020",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 1,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/18c79dee301e8d98b85e56f09e7fd0cf2e273a2e0a96eec46bc629c795fb00a3/segments/1/candidates/1"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "9791109be72e4abeaca092c8585ce7b0",
+        "delivery": {
+          "instruction": "低声平缓叙述"
+        },
+        "emotion": "neutral",
+        "intensity": 0.2,
+        "segment_id": "2ca49d31593e4bca9b5d8e028b33c06f",
+        "text": "李四低下头，小声说：",
+        "voice_id": "narrator",
+        "voice_snapshot": [
+          1,
+          "c7b31d6dbe7cc6a716dded00550db5b50940bf209e424e4ad207b12e657c8ff6",
+          "0a03e097d6e24a8acd05793fc75903a6ced9b052933babfac61a5f8c343d950c"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "9791109be72e4abeaca092c8585ce7b0",
+          "duration_seconds": 2.56,
+          "elapsed_seconds": 9.53,
+          "emotion": "neutral",
+          "instruction": "低声平缓叙述",
+          "intensity": 0.2,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1753.6,
+          "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+          "reference_sha256": "c7b31d6dbe7cc6a716dded00550db5b50940bf209e424e4ad207b12e657c8ff6",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "2ca49d31593e4bca9b5d8e028b33c06f",
+          "speed": 1.0,
+          "synthesis_text": "李四低下头，小声说：",
+          "text": "李四低下头，小声说：",
+          "voice_id": "narrator",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/18c79dee301e8d98b85e56f09e7fd0cf2e273a2e0a96eec46bc629c795fb00a3/segments/2/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "cb09f21f88f14610911a0324980b682c",
+        "delivery": {
+          "instruction": "压低声音怯怯解释"
+        },
+        "emotion": "fearful",
+        "intensity": 0.4,
+        "segment_id": "fe06dea27167420dafffe40487e163ed",
+        "text": "路上出了点事。",
+        "voice_id": "aishell_ssb0863",
+        "voice_snapshot": [
+          1,
+          "b02a476abcb88e4f8d0d2bc6376f9f9a1a07072647e8c9ddabc930a5472e2179",
+          "0755d1ee9a6f8a1f998dec8ab08eff6284c6e7d229b7f502a3784938b6ae58e0"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "cb09f21f88f14610911a0324980b682c",
+          "duration_seconds": 2.84,
+          "elapsed_seconds": 5.41,
+          "emotion": "fearful",
+          "instruction": "压低声音怯怯解释",
+          "intensity": 0.4,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1756.6,
+          "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+          "reference_sha256": "b02a476abcb88e4f8d0d2bc6376f9f9a1a07072647e8c9ddabc930a5472e2179",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "fe06dea27167420dafffe40487e163ed",
+          "speed": 1.0,
+          "synthesis_text": "路上出了点事。",
+          "text": "路上出了点事。",
+          "voice_id": "aishell_ssb0863",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/18c79dee301e8d98b85e56f09e7fd0cf2e273a2e0a96eec46bc629c795fb00a3/segments/3/candidates/0"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "generated_candidates": 5,
+    "cache_hits": 0,
+    "synthesis_seconds": 36.9,
+    "generated_audio_seconds": 9.42,
+    "rtf": 3.92,
+    "retry_synthesis_seconds": 6.05,
+    "peak_cuda_mib": 1756.6
+  }
+}

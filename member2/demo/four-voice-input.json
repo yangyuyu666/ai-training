@@ -1,0 +1,30 @@
+[
+  {
+    "segment_id": "baseline_01",
+    "character_id": "aishell_ssb1020",
+    "text": "你明明答应过我，为什么还要骗我！",
+    "emotion": "neutral",
+    "script_version": 1
+  },
+  {
+    "segment_id": "baseline_02",
+    "character_id": "aishell_ssb0590",
+    "text": "你明明答应过我，为什么还要骗我！",
+    "emotion": "neutral",
+    "script_version": 1
+  },
+  {
+    "segment_id": "baseline_03",
+    "character_id": "aishell_ssb0863",
+    "text": "你明明答应过我，为什么还要骗我！",
+    "emotion": "neutral",
+    "script_version": 1
+  },
+  {
+    "segment_id": "baseline_04",
+    "character_id": "aishell_ssb1593",
+    "text": "你明明答应过我，为什么还要骗我！",
+    "emotion": "neutral",
+    "script_version": 1
+  }
+]

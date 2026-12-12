@@ -74,3 +74,28 @@ index 6d397cc..31f3e27 100644
                                                                       providers=["CUDAExecutionProvider" if torch.cuda.is_available() else
                                                                                  "CPUExecutionProvider"])
          if os.path.exists(spk2info):
+diff --git a/cosyvoice/cli/model.py b/cosyvoice/cli/model.py
+index 92a15d9..f1dad0e 100644
+--- a/cosyvoice/cli/model.py
++++ b/cosyvoice/cli/model.py
+@@ -396,6 +396,20 @@ class CosyVoice2Model(CosyVoiceModel):
+
+ class CosyVoice3Model(CosyVoice2Model):
+
++    def load(self, llm_model, flow_model, hift_model):
++        if not self.fp16 or self.device.type != 'cuda' or os.getenv('COSYVOICE_LOW_MEMORY') != '1':
++            return super().load(llm_model, flow_model, hift_model)
++        # Stage one checkpoint at a time. Never keep a second copy on CUDA.
++        for module, path in ((self.llm, llm_model), (self.flow, flow_model), (self.hift, hift_model)):
++            if module is not self.hift:
++                module.half()
++            state = torch.load(path, map_location='cpu', weights_only=True)
++            if module is self.hift:
++                state = {k.removeprefix('generator.'): v for k, v in state.items()}
++            module.load_state_dict(state, strict=True)
++            del state
++            module.to(self.device).eval()
++
+     def __init__(self,
+                  llm: torch.nn.Module,
+                  flow: torch.nn.Module,

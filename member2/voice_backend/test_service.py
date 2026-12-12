@@ -4,6 +4,7 @@ import tempfile
 import time
 import unittest
 import wave
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -27,6 +28,95 @@ class FixtureSynthesizer:
 
 
 class JobLifecycleTest(unittest.TestCase):
+    def test_voice_binding_survives_restart_and_version_change_invalidates_cache(self):
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(service, "DATA", Path(temporary)), patch.object(service, "_worker"):
+            payload = {"project_id": "book", "script_version": 1, "require_review": False,
+                       "segments": [{"segment_id": "line", "character_id": "r", "text": "早。"}]}
+            with TestClient(service.app) as client:
+                client.put("/projects/book/bindings/r", json={"voice_id": "narrator"}).raise_for_status()
+                first = client.post("/jobs", json=payload).json()["job_id"]
+                service._run_one(FixtureSynthesizer(service.app.state.profiles, service.MODEL))
+                profile = service.app.state.profiles["narrator"]
+            edited = replace(profile, transcript=profile.transcript + "。")
+            with self.assertRaises(ValueError):
+                service._store_voice_profiles({"narrator": edited})
+            updated = {"narrator": replace(edited, version=profile.version + 1)}
+            with patch.object(service, "read_profiles", return_value=updated), TestClient(service.app) as client:
+                self.assertEqual(client.get("/projects/book/bindings").json(), {"r": "narrator"})
+                self.assertEqual(client.get("/projects/other/bindings").json(), {})
+                second = client.post("/jobs", json=payload).json()["job_id"]
+                self.assertNotEqual(first, second)
+                service._run_one(FixtureSynthesizer(updated, service.MODEL))
+                self.assertEqual(service.status(second)["metrics"]["generated_candidates"], 1)
+
+    def test_transient_windows_lock_retries_only_the_publish(self):
+        locked = PermissionError("sharing violation")
+        locked.winerror = 32
+        with patch("voice_backend.synthesis.os.replace", side_effect=[locked, None]) as replace, \
+             patch("voice_backend.synthesis.sleep") as wait:
+            service.publish("input.part", "candidate.wav")
+            self.assertEqual(replace.call_count, 2)
+            wait.assert_called_once()
+        with patch("voice_backend.synthesis.os.replace", side_effect=OSError("disk full")) as replace:
+            with self.assertRaises(OSError):
+                service.publish("input.part", "candidate.wav")
+            replace.assert_called_once()
+
+    def test_live_chapter_version_and_review_gate(self):
+        chapter = "a" * 32
+        line = dict(ordinal=1, speakable=True, id="s1", character_id="role", text="你好。",
+                    instruction="自然朗读", emotion="neutral", intensity=0.2, needs_review=True)
+        script = dict(project_id="demo", chapter_id=chapter, script_version=1, status="ready",
+                      segments=[line, dict(ordinal=0, speakable=False)])
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(service, "DATA", Path(temporary)), \
+             patch.object(service, "_worker"), patch.object(service.httpx, "get") as get, \
+             TestClient(service.app) as client:
+            get.return_value.raise_for_status.return_value.json.return_value = script
+            client.put("/projects/demo/bindings/role", json={"voice_id": "narrator"}).raise_for_status()
+            url = f"/chapters/{chapter}/jobs?expected_version=1"
+            self.assertEqual(client.post(url).status_code, 409)
+            line["needs_review"] = False
+            job_id = client.post(url).raise_for_status().json()["job_id"]
+            route = "/jobs/" + job_id
+            service._run_one(FixtureSynthesizer(service.app.state.profiles, service.MODEL))
+            job = client.get(route).json()
+            self.assertEqual(job["chapter_id"], chapter)
+            self.assertEqual(len(job["segments"]), 1)
+            self.assertEqual(job["segments"][0]["input"]["delivery"]["instruction"], "自然朗读")
+            client.post(route + "/segments/0/review/0", json={"action": "accept"}).raise_for_status()
+            client.get(route + "/export/wav").raise_for_status()
+            script["script_version"] = 2
+            self.assertEqual(client.get(route + "/export/wav").status_code, 409)
+            self.assertEqual(client.post(url).status_code, 409)
+            get.side_effect = service.httpx.ConnectError("offline")
+            self.assertEqual(client.get(route + "/export/mp3").status_code, 502)
+
+    def test_restart_after_audio_publish_before_database_commit(self):
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(service, "DATA", Path(temporary)), \
+             patch.object(service, "_worker"), TestClient(service.app) as client:
+            client.put("/projects/demo/bindings/role", json={"voice_id": "narrator"}).raise_for_status()
+            payload = {"project_id": "demo", "script_version": 1, "require_review": False,
+                       "segments": [{"segment_id": "line", "character_id": "role", "text": "天亮了。"}]}
+            job_id = client.post("/jobs", json=payload).raise_for_status().json()["job_id"]
+            synth = FixtureSynthesizer(service.app.state.profiles, service.MODEL)
+            engine = service.app.state.engine
+            # Abort the transaction after the candidate directory was atomically published.
+            with patch.object(service, "_refresh_job", side_effect=SystemExit), self.assertRaises(SystemExit):
+                service._run_one(synth, engine)
+            self.assertEqual(service.status(job_id)["state"], "running")
+            service.init_db()
+            with patch.object(synth, "synthesize_segment") as generate:
+                self.assertTrue(service._run_one(synth, engine))
+                generate.assert_not_called()
+            job = service.status(job_id)
+            self.assertEqual(job["state"], "completed")
+            self.assertEqual(job["metrics"]["cache_hits"], 1)
+            self.assertEqual(len(job["segments"][0]["candidates"]), 1)
+            self.assertEqual(len(list(Path(temporary).rglob("*.wav"))), 1)
+
     def test_restart_requeues_interrupted_work(self):
         with tempfile.TemporaryDirectory() as temporary, patch.object(service, "DATA", Path(temporary)):
             service.init_db()
@@ -98,6 +188,7 @@ class JobLifecycleTest(unittest.TestCase):
             review(1, 2, action="accept", selected_attempt=1)
             completed = wait_for(job_id, "completed")
             self.assertEqual(completed["segments"][1]["attempt"], 1)
+            self.assertEqual([c["speed"] for c in completed["segments"][1]["candidates"]], [1.0, 0.9, 0.8])
             self.assertEqual([entry["action"] for entry in completed["segments"][1]["candidates"][2]["review_history"]],
                              ["retry", "accept"])
             for format in ("wav", "mp3"):
