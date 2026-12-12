@@ -2,7 +2,7 @@
 
 ## 本机运行
 
-首次安装请先按 [D 的 Windows 部署指南](../DEPLOY.md) 下载源码和权重、配置依赖并验收。下文的工作目录均为团队仓库的 `member2/`。需要 Python 3.10、CUDA 版 torch 和 torchaudio 2.3.1、CosyVoice 及 Matcha-TTS 子模块、Fun-CosyVoice3-0.5B 权重，以及 PATH 中的 FFmpeg。
+首次安装请先按 [Windows 部署指南](../DEPLOY.md) 下载源码和权重、配置依赖并验收。下文的工作目录均为团队仓库的 `member2/`。需要 Python 3.10、CUDA 版 torch 和 torchaudio 2.3.1、CosyVoice 及 Matcha-TTS 子模块、Fun-CosyVoice3-0.5B 权重，以及 PATH 中的 FFmpeg。
 
 复现版本为 CosyVoice `074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc`、Matcha-TTS `dd9105b34bf2be2230f4aa1e4769fb586a3c824e`、[Fun-CosyVoice3-0.5B-2512 权重](https://modelscope.cn/models/FunAudioLLM/Fun-CosyVoice3-0.5B-2512)。原始权重文件摘要见 `model.sha256`，Windows CUDA 12.1 依赖见 `requirements.win-cu121.lock.txt`。重装旧版 Whisper 时，将构建依赖约束为 `setuptools<81`（pip 的 `--build-constraint`），运行环境也保留锁定的 setuptools 版本。
 
@@ -41,16 +41,16 @@ onnx.save_model(
 
 实际项目可复制该 JSON 并通过 `VOICE_BACKEND_PROFILES` 指向新文件。每条档案保存参考 WAV、逐字转写和正整数版本。改录音或转写时增加版本号并重启服务。短小的公开样本适合联调，正式挑选角色音色需要试听。
 
-## A、C、D 联调
+## 接口联调
 
-1. 用 `GET /voices` 查看音色，`GET /voices/{voice_id}/preview` 获取试听。D 用 `PUT /projects/{project_id}/bindings/{character_id}` 提交 `{"voice_id":"aishell_ssb1020"}`。绑定按项目和角色持久化，可跨章节复用。
+1. 用 `GET /voices` 查看音色，`GET /voices/{voice_id}/preview` 获取试听。客户端用 `PUT /projects/{project_id}/bindings/{character_id}` 提交 `{"voice_id":"aishell_ssb1020"}`。绑定按项目和角色持久化，可跨章节复用。
 2. A 的剧本按原顺序传给 `POST /jobs`，格式为 `{"project_id":"demo","script_version":1,"segments":[...]}`。片段字段见 `segments.example.json`。服务入口的 `character_id` 填 A 的角色 ID，CLI 示例可直接用声音档案 ID。显式 `delivery.instruction` 优先，系统可为常见情绪标签生成基本表达指令。
-3. D 轮询 `GET /jobs/{job_id}`。C 可从同一接口取得候选音频 URL、原文、角色 ID、音色和版本以及第几次生成，在 `POST /jobs/{job_id}/segments/{position}/review/{attempt}` 回传判定。序号与首次尝试均从 0 开始。
+3. 客户端轮询 `GET /jobs/{job_id}`。C 可从同一接口取得候选音频 URL、原文、角色 ID、音色和版本以及第几次生成，在 `POST /jobs/{job_id}/segments/{position}/review/{attempt}` 回传判定。序号与首次尝试均从 0 开始。
 4. C 回传 `{"action":"accept"}`、`{"action":"manual","reason":"归属可疑"}`，或 `{"action":"retry","reason":"语速过快","speed":0.9}`。每次自动重试调整一个参数，支持 `speed`、`instruction` 或 `synthesis_text`。第一次生成后最多重试两次，候选全部保留。接受时可用 `selected_attempt` 选历史候选。归属有误则由 A 修正后提交新版剧本。
-5. D 可调用 `POST /jobs/{job_id}/cancel` 和 `POST /jobs/{job_id}/resume`。取消在当前句结束时生效；恢复保留已完成候选。相同请求返回相同任务 ID。修订剧本后重新提交，未改动的片段可复用缓存。
+5. 客户端可调用 `POST /jobs/{job_id}/cancel` 和 `POST /jobs/{job_id}/resume`。取消在当前句结束时生效；恢复保留已完成候选。相同请求返回相同任务 ID。修订剧本后重新提交，未改动的片段可复用缓存。
 6. 完成后调用 `GET /jobs/{job_id}/export/wav` 或 `/export/mp3`。成品按剧本顺序拼接，句间追加 250 ms 停顿并进行整体响度处理。
 
-缺省等待 C 的结果。可为独立生成实验显式提交 `"require_review": false`，用于制作多角色无情绪基线。B 负责执行质检决定，C 的检测算法由 C 提供。A/C/D 正式接口地址未纳入本模块，联调时可直接使用上述 HTTP 契约或将路由适配到 A 的共同后端。
+缺省等待 C 的结果。可为独立生成实验显式提交 `"require_review": false`，用于制作多角色无情绪基线。B 负责执行质检决定，C 的检测算法由 C 提供。其他模块的正式接口地址未纳入本模块，联调时可直接使用上述 HTTP 契约或将路由适配到 A 的共同后端。
 
 ## 验证与性能
 

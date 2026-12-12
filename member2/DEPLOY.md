@@ -1,6 +1,6 @@
-# D 在 Windows 整合电脑上部署 B
+# 语音合成服务 Windows 部署指南
 
-目标是让 D 本机独立完成语音合成。团队仓库提供 B 服务、依赖清单、补丁、参考 WAV 和转写。CosyVoice 源码、权重及 Conda 环境由 D 在本地准备，无需百炼 API Key。只想先听效果可直接播放[四音色样例](demo/four-voice-baseline.mp3)。
+语音合成在本地运行。仓库提供服务代码、依赖清单、补丁、参考 WAV 和转写。CosyVoice 源码、权重及 Conda 环境需在本地准备，无需百炼 API Key。只想先听效果可直接播放[四音色样例](demo/four-voice-baseline.mp3)。
 
 ## 1. 首次准备
 
@@ -56,7 +56,7 @@ $model = Join-Path $PWD 'CosyVoice\pretrained_models\Fun-CosyVoice3-0.5B'
 & $py -c "import sys; from modelscope import snapshot_download; snapshot_download('FunAudioLLM/Fun-CosyVoice3-0.5B-2512', local_dir=sys.argv[1], allow_patterns=['campplus.onnx','cosyvoice3.yaml','flow.pt','hift.pt','llm.pt','speech_tokenizer_v3.onnx','CosyVoice-BlankEN/*'])" $model
 ```
 
-也可以直接从 B 电脑复制整个 `Fun-CosyVoice3-0.5B` 文件夹，跳过下载。确保 `$model\cosyvoice3.yaml` 和 `$model\CosyVoice-BlankEN\config.json` 都存在，中间不要多套一层目录。若放在其他盘，校验前将 `$model` 改成实际绝对路径，并在每次启动服务前设置 `$env:VOICE_BACKEND_MODEL = 'E:\models\Fun-CosyVoice3-0.5B'`（替换为实际路径）。
+也可以直接从已部署的机器复制整个 `Fun-CosyVoice3-0.5B` 文件夹，跳过下载。确保 `$model\cosyvoice3.yaml` 和 `$model\CosyVoice-BlankEN\config.json` 都存在，中间不要多套一层目录。若放在其他盘，校验前将 `$model` 改成实际绝对路径，并在每次启动服务前设置 `$env:VOICE_BACKEND_MODEL = 'E:\models\Fun-CosyVoice3-0.5B'`（替换为实际路径）。
 
 用[清单](voice_backend/model.sha256)核对 11 个原始文件。若缺少或不匹配，重新取得对应文件再继续。
 
@@ -93,8 +93,8 @@ $env:COSYVOICE_LOW_MEMORY = '1'
 ```powershell
 $base = 'http://127.0.0.1:8001'
 Invoke-RestMethod "$base/voices"
-Invoke-RestMethod "$base/projects/d-check/bindings/hero" -Method Put -ContentType 'application/json' -Body '{"voice_id":"aishell_ssb1020"}'
-$body = '{"project_id":"d-check","script_version":1,"require_review":false,"segments":[{"segment_id":"line1","character_id":"hero","text":"大家好，欢迎收听今天的故事。"}]}'
+Invoke-RestMethod "$base/projects/voice-check/bindings/hero" -Method Put -ContentType 'application/json' -Body '{"voice_id":"aishell_ssb1020"}'
+$body = '{"project_id":"voice-check","script_version":1,"require_review":false,"segments":[{"segment_id":"line1","character_id":"hero","text":"大家好，欢迎收听今天的故事。"}]}'
 $job = Invoke-RestMethod "$base/jobs" -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
 $url = "$base/jobs/$($job.job_id)"
 do {
@@ -103,16 +103,16 @@ do {
     $result.state
 } while ($result.state -in 'queued','running')
 if ($result.state -eq 'completed') {
-    Invoke-WebRequest "$url/export/wav" -UseBasicParsing -OutFile ".\voice-data\d-check.wav"
+    Invoke-WebRequest "$url/export/wav" -UseBasicParsing -OutFile ".\voice-data\voice-check.wav"
 } else {
     $result | ConvertTo-Json -Depth 8
 }
 ```
 
-播放 `member2\voice-data\d-check.wav`，确认台词清晰且完整。若状态为 `failed`，先读 `error` 和服务窗口日志。显存不足时关闭其他占显存的程序，确认补丁和低内存变量生效。重复提交相同请求会复用任务，想再次测试推理可修改台词并增加 `script_version`。
+播放 `member2\voice-data\voice-check.wav`，确认台词清晰且完整。若状态为 `failed`，先读 `error` 和服务窗口日志。显存不足时关闭其他占显存的程序，确认补丁和低内存变量生效。重复提交相同请求会复用任务，想再次测试推理可修改台词并增加 `script_version`。
 
 ## 6. 接入整个平台
 
-- D 的后端与 B 在同一台 Windows 主机上运行时，把 B 的请求基地址配置为 `http://127.0.0.1:8001`。浏览器前端若在其他端口，建议经 D 的后端或开发代理转发请求和音频，避免跨域。其他电脑或容器里的 `127.0.0.1` 指向其自身。
-- 按[接口说明](voice_backend/README.md#acd-联调)先绑定 A 的角色 ID，再提交剧本。正式联调保留默认 `require_review=true`，由 C 读取候选并回写判定。`awaiting_review` 表示正在等质检。D 轮询到 `completed` 后再导出 WAV 或 MP3。
+- 应用后端与语音合成服务 在同一台 Windows 主机上运行时，把语音合成服务的请求基地址配置为 `http://127.0.0.1:8001`。浏览器前端若在其他端口，建议经应用后端或开发代理转发请求和音频，避免跨域。其他电脑或容器里的 `127.0.0.1` 指向其自身。
+- 按[接口说明](voice_backend/README.md#接口联调)先绑定 A 的角色 ID，再提交剧本。正式联调保留默认 `require_review=true`，由 C 读取候选并回写判定。`awaiting_review` 表示正在等质检。客户端轮询到 `completed` 后再导出 WAV 或 MP3。
 - 默认参考音色见 [profiles.example.json](voice_backend/profiles.example.json)。任务库、候选和导出保存在 `member2/voice-data/`。如需换目录，启动前设置 `VOICE_BACKEND_DATA`。这些运行数据、模型和环境均不提交到 Git。
