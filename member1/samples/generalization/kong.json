@@ -1,0 +1,321 @@
+{
+  "code": "kong",
+  "title": "孔乙己",
+  "author": "鲁迅",
+  "genre": "现代白话短篇",
+  "part": "从喝过半碗酒到最后一次离店",
+  "url": "https://zh.wikisource.org/zh-hans/%E5%AD%94%E4%B9%99%E5%B7%B1",
+  "speaker_aliases": {
+    "孔乙己": [],
+    "掌柜": [
+      "掌柜的",
+      "酒店掌柜",
+      "咸亨酒店掌柜",
+      "店掌柜",
+      "老板"
+    ],
+    "小伙计": [
+      "我",
+      "伙计",
+      "酒店伙计",
+      "小伙计（我）",
+      "叙述者",
+      "店小二",
+      "小伙计（叙述者）"
+    ],
+    "旁人": [
+      "众人",
+      "旁人们",
+      "酒客们",
+      "众酒客",
+      "众人（酒客）",
+      "旁边的人"
+    ],
+    "喝酒的人": [
+      "一个喝酒的人",
+      "喝酒人",
+      "酒客",
+      "一位酒客",
+      "顾客",
+      "喝酒的客人",
+      "一个酒客",
+      "喝酒的",
+      "酒客甲"
+    ]
+  },
+  "status": "Codex 逐项独立初标，尚未由真人复核",
+  "length": 1401,
+  "source_sha256": "155015a4481b3fa705b2122201fc9e4aa50602782f5b15fa103a29df0b5b7ca5",
+  "labels": [
+    {
+      "no": 1,
+      "start": 27,
+      "end": 41,
+      "speaker": "旁人",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "群体发问，含戏谑",
+      "form": "引号"
+    },
+    {
+      "no": 2,
+      "start": 69,
+      "end": 85,
+      "speaker": "旁人",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "延续取笑，并无明确喜怒",
+      "form": "引号"
+    },
+    {
+      "no": 3,
+      "start": 239,
+      "end": 247,
+      "speaker": "孔乙己",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "转向店内伙计问话",
+      "form": "引号"
+    },
+    {
+      "no": 4,
+      "start": 258,
+      "end": 285,
+      "speaker": "孔乙己",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "承接上文，准备出题",
+      "form": "引号"
+    },
+    {
+      "no": 5,
+      "start": 327,
+      "end": 366,
+      "speaker": "孔乙己",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "恳切教导",
+      "form": "引号"
+    },
+    {
+      "no": 6,
+      "start": 413,
+      "end": 435,
+      "speaker": "小伙计",
+      "emotion": "angry",
+      "type": "dialogue",
+      "note": "不耐烦地拒绝，懒散兼不满",
+      "form": "引号"
+    },
+    {
+      "no": 7,
+      "start": 465,
+      "end": 487,
+      "speaker": "孔乙己",
+      "emotion": "happy",
+      "type": "dialogue",
+      "note": "作者明写极高兴",
+      "form": "引号"
+    },
+    {
+      "no": 8,
+      "start": 625,
+      "end": 638,
+      "speaker": "孔乙己",
+      "emotion": "fearful",
+      "type": "dialogue",
+      "note": "见孩子不散，慌忙护住食物",
+      "form": "引号"
+    },
+    {
+      "no": 9,
+      "start": 653,
+      "end": 668,
+      "speaker": "孔乙己",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "接着自语，有些自嘲",
+      "form": "引号"
+    },
+    {
+      "no": 10,
+      "start": 746,
+      "end": 766,
+      "speaker": "掌柜",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "取下账板时提及欠款",
+      "form": "引号"
+    },
+    {
+      "no": 11,
+      "start": 790,
+      "end": 807,
+      "speaker": "喝酒的人",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "一位特定酒客说明缘由",
+      "form": "引号"
+    },
+    {
+      "no": 12,
+      "start": 811,
+      "end": 815,
+      "speaker": "掌柜",
+      "emotion": "surprised",
+      "type": "dialogue",
+      "note": "听闻变故后短促回应",
+      "form": "引号"
+    },
+    {
+      "no": 13,
+      "start": 815,
+      "end": 856,
+      "speaker": "喝酒的人",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "接上文补充事由",
+      "form": "引号"
+    },
+    {
+      "no": 14,
+      "start": 856,
+      "end": 864,
+      "speaker": "掌柜",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "继续追问，后文可反证身份",
+      "form": "引号"
+    },
+    {
+      "no": 15,
+      "start": 864,
+      "end": 892,
+      "speaker": "喝酒的人",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "回答掌柜，讲述经过",
+      "form": "引号"
+    },
+    {
+      "no": 16,
+      "start": 892,
+      "end": 898,
+      "speaker": "掌柜",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "再次追问",
+      "form": "引号"
+    },
+    {
+      "no": 17,
+      "start": 898,
+      "end": 908,
+      "speaker": "喝酒的人",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "重复说明结果",
+      "form": "引号"
+    },
+    {
+      "no": 18,
+      "start": 908,
+      "end": 917,
+      "speaker": "掌柜",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "追问后果",
+      "form": "引号"
+    },
+    {
+      "no": 19,
+      "start": 917,
+      "end": 933,
+      "speaker": "喝酒的人",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "表示不知，引出掌柜停止发问",
+      "form": "引号"
+    },
+    {
+      "no": 20,
+      "start": 1021,
+      "end": 1028,
+      "speaker": "孔乙己",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "先闻声，后见人，低声点单",
+      "form": "引号"
+    },
+    {
+      "no": 21,
+      "start": 1125,
+      "end": 1132,
+      "speaker": "孔乙己",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "看见伙计后重复点单",
+      "form": "引号"
+    },
+    {
+      "no": 22,
+      "start": 1144,
+      "end": 1160,
+      "speaker": "掌柜",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "提醒欠款",
+      "form": "引号"
+    },
+    {
+      "no": 23,
+      "start": 1172,
+      "end": 1194,
+      "speaker": "孔乙己",
+      "emotion": "sad",
+      "type": "dialogue",
+      "note": "叙述明确写出颓唐",
+      "form": "引号"
+    },
+    {
+      "no": 24,
+      "start": 1210,
+      "end": 1224,
+      "speaker": "掌柜",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "笑着调侃，无明显快乐",
+      "form": "引号"
+    },
+    {
+      "no": 25,
+      "start": 1240,
+      "end": 1247,
+      "speaker": "孔乙己",
+      "emotion": "sad",
+      "type": "dialogue",
+      "note": "无力辩解，恳求停止嘲弄",
+      "form": "引号"
+    },
+    {
+      "no": 26,
+      "start": 1247,
+      "end": 1264,
+      "speaker": "掌柜",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "反问，承接上一轮",
+      "form": "引号"
+    },
+    {
+      "no": 27,
+      "start": 1272,
+      "end": 1282,
+      "speaker": "孔乙己",
+      "emotion": "sad",
+      "type": "dialogue",
+      "note": "低声掩饰伤情，羞惭恳求",
+      "form": "引号"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "request": 1,
+    "section": 1,
+    "changed": []
+  },
+  {
+    "request": 2,
+    "section": 2,
+    "changed": [
+      "「解尸法」"
+    ],
+    "original": "旁白与对白类型冲突",
+    "trial": "通过"
+  },
+  {
+    "request": 3,
+    "section": 2,
+    "changed": [
+      "「解尸法」"
+    ],
+    "original": "旁白与对白类型冲突",
+    "trial": "通过"
+  },
+  {
+    "request": 4,
+    "section": 2,
+    "changed": [
+      "「解尸法」"
+    ],
+    "original": "旁白与对白类型冲突",
+    "trial": "通过"
+  },
+  {
+    "request": 5,
+    "section": 3,
+    "changed": []
+  },
+  {
+    "request": 6,
+    "section": 4,
+    "changed": []
+  },
+  {
+    "request": 7,
+    "section": 5,
+    "changed": []
+  }
+]

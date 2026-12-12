@@ -1,0 +1,47 @@
+{
+  "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+  "script_version": 2,
+  "require_review": true,
+  "segments": [
+    {
+      "character_id": "9791109be72e4abeaca092c8585ce7b0",
+      "text": "张三推开门，怒道：",
+      "emotion": "angry",
+      "intensity": 0.5,
+      "segment_id": "219cf34388df4bb88d1a5b6d32077f2e",
+      "delivery": {
+        "instruction": "叙述中带出怒气与动作感"
+      }
+    },
+    {
+      "character_id": "8e4e5cebd9db427682171a0e84d0d8c1",
+      "text": "你怎么才来！",
+      "emotion": "angry",
+      "intensity": 0.8,
+      "segment_id": "3b19a3aa54d2406a88df1eaeffec66fb",
+      "delivery": {
+        "instruction": "生气地质问，重读“才”字。"
+      }
+    },
+    {
+      "character_id": "9791109be72e4abeaca092c8585ce7b0",
+      "text": "李四低下头，小声说：",
+      "emotion": "neutral",
+      "intensity": 0.2,
+      "segment_id": "2ca49d31593e4bca9b5d8e028b33c06f",
+      "delivery": {
+        "instruction": "低声平缓叙述"
+      }
+    },
+    {
+      "character_id": "cb09f21f88f14610911a0324980b682c",
+      "text": "路上出了点事。",
+      "emotion": "fearful",
+      "intensity": 0.4,
+      "segment_id": "fe06dea27167420dafffe40487e163ed",
+      "delivery": {
+        "instruction": "压低声音怯怯解释"
+      }
+    }
+  ]
+}

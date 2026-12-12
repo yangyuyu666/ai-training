@@ -1,0 +1,11 @@
+{
+  "sample_sha256": "c979efb3a4888bf796ec9fb2ee3397d6faefd7b2197568e86488f06d62be2568",
+  "gold_sha256": "40f678247023e32150239cfbaf42327fb62f8306986ddd11c1f7ba282db1da86",
+  "model": "qwen4-max",
+  "prompt": "script-v1.3",
+  "batch_chars": 3000,
+  "response_format": "json_schema",
+  "enable_thinking": false,
+  "timeout": 90.0,
+  "retries": 2
+}

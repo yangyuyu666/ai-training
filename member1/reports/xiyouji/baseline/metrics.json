@@ -1,0 +1,221 @@
+{
+  "backend": {
+    "literal": {
+      "source_characters": 5416,
+      "text_coverage": 0.850074,
+      "duplicate_characters": 0,
+      "out_of_bounds_segments": 0,
+      "raw_text_mismatches": 0,
+      "gold_dialogue_count": 76,
+      "speaker_correct": 41,
+      "speaker_accuracy": 0.539474,
+      "automatic_count": 54,
+      "automatic_coverage": 0.710526,
+      "automatic_speaker_accuracy": 0.648148,
+      "emotion_accuracy": 0.578947
+    },
+    "identity": {
+      "source_characters": 5416,
+      "text_coverage": 0.850074,
+      "duplicate_characters": 0,
+      "out_of_bounds_segments": 0,
+      "raw_text_mismatches": 0,
+      "gold_dialogue_count": 76,
+      "speaker_correct": 62,
+      "speaker_accuracy": 0.815789,
+      "automatic_count": 54,
+      "automatic_coverage": 0.710526,
+      "automatic_speaker_accuracy": 1.0,
+      "emotion_accuracy": 0.578947
+    }
+  },
+  "first_response": {
+    "literal": {
+      "source_characters": 5416,
+      "text_coverage": 1.0,
+      "duplicate_characters": 0,
+      "out_of_bounds_segments": 0,
+      "raw_text_mismatches": 0,
+      "gold_dialogue_count": 76,
+      "speaker_correct": 49,
+      "speaker_accuracy": 0.644737,
+      "automatic_count": 68,
+      "automatic_coverage": 0.894737,
+      "automatic_speaker_accuracy": 0.632353,
+      "emotion_accuracy": 0.723684
+    },
+    "identity": {
+      "source_characters": 5416,
+      "text_coverage": 1.0,
+      "duplicate_characters": 0,
+      "out_of_bounds_segments": 0,
+      "raw_text_mismatches": 0,
+      "gold_dialogue_count": 76,
+      "speaker_correct": 76,
+      "speaker_accuracy": 1.0,
+      "automatic_count": 68,
+      "automatic_coverage": 0.894737,
+      "automatic_speaker_accuracy": 1.0,
+      "emotion_accuracy": 0.723684
+    }
+  },
+  "requests": 7,
+  "usage": {
+    "prompt_tokens": 28276,
+    "completion_tokens": 18389,
+    "total_tokens": 46665
+  },
+  "http_seconds": 170.671,
+  "sections": [
+    {
+      "section": 1,
+      "status": "ready",
+      "attempts": 1,
+      "saved": 12,
+      "emotion": [
+        9,
+        12
+      ]
+    },
+    {
+      "section": 2,
+      "status": "failed",
+      "attempts": 3,
+      "saved": 0,
+      "emotion": [
+        11,
+        14
+      ]
+    },
+    {
+      "section": 3,
+      "status": "ready",
+      "attempts": 1,
+      "saved": 19,
+      "emotion": [
+        11,
+        19
+      ]
+    },
+    {
+      "section": 4,
+      "status": "ready",
+      "attempts": 1,
+      "saved": 12,
+      "emotion": [
+        7,
+        12
+      ]
+    },
+    {
+      "section": 5,
+      "status": "ready",
+      "attempts": 1,
+      "saved": 19,
+      "emotion": [
+        17,
+        19
+      ]
+    }
+  ],
+  "first_response_detail": {
+    "explicit_emotion": [
+      11,
+      13
+    ],
+    "implicit_emotion": [
+      44,
+      63
+    ],
+    "nonneutral_emotion": [
+      36,
+      43
+    ],
+    "emotions": {
+      "angry": [
+        17,
+        17
+      ],
+      "fearful": [
+        6,
+        9
+      ],
+      "happy": [
+        3,
+        3
+      ],
+      "neutral": [
+        19,
+        33
+      ],
+      "sad": [
+        8,
+        8
+      ],
+      "surprised": [
+        2,
+        6
+      ]
+    },
+    "speakers": {
+      "唐僧": [
+        27,
+        27
+      ],
+      "白骨精": [
+        6,
+        6
+      ],
+      "猪八戒": [
+        9,
+        9
+      ],
+      "孙悟空": [
+        34,
+        34
+      ]
+    },
+    "mismatch": [],
+    "type_conflict": [
+      13
+    ],
+    "review": [
+      3,
+      13,
+      28,
+      56,
+      57,
+      62,
+      65,
+      66,
+      68
+    ],
+    "emotion_agreement": [
+      55,
+      76
+    ],
+    "emotion_diff": [
+      2,
+      11,
+      12,
+      14,
+      19,
+      27,
+      29,
+      30,
+      31,
+      33,
+      37,
+      39,
+      41,
+      42,
+      47,
+      50,
+      54,
+      55,
+      56,
+      59,
+      63
+    ]
+  }
+}

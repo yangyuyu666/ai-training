@@ -1,0 +1,7 @@
+{
+  "source_text": "张三说：“出发。”",
+  "segments": [
+    {"start": 0, "end": 4, "type": "narration", "speaker": "旁白", "emotion": "neutral"},
+    {"start": 4, "end": 9, "type": "dialogue", "speaker": "张三", "emotion": "neutral"}
+  ]
+}

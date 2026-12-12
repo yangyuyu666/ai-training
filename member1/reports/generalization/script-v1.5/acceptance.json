@@ -1,0 +1,278 @@
+[
+  {
+    "prompt": "script-v1.3",
+    "summary": {
+      "books": 4,
+      "success": 3,
+      "requests": 7,
+      "tokens": 53675,
+      "seconds": 219.688,
+      "chars": 5037,
+      "saved_chars": 3488,
+      "first": {
+        "n": 85,
+        "handled": 84,
+        "correct": 77,
+        "literal": 69,
+        "emotion": 72,
+        "joint": 65,
+        "unknown": 0,
+        "automatic": 70,
+        "auto_correct": 70,
+        "review": 24,
+        "terms": 10,
+        "false_dialogue": 1,
+        "missed": 1,
+        "term_correct": 9,
+        "absent": 0,
+        "baseline_neutral": 64,
+        "non_neutral_correct": 18
+      },
+      "saved": {
+        "n": 85,
+        "handled": 68,
+        "correct": 61,
+        "literal": 53,
+        "emotion": 58,
+        "joint": 51,
+        "unknown": 0,
+        "automatic": 48,
+        "auto_correct": 48,
+        "review": 22,
+        "terms": 10,
+        "false_dialogue": 1,
+        "missed": 1,
+        "term_correct": 0,
+        "absent": 16,
+        "baseline_neutral": 64,
+        "non_neutral_correct": 13
+      }
+    },
+    "criteria": [
+      {
+        "name": "首轮人物归属",
+        "n": 77,
+        "total": 85,
+        "minimum": 90,
+        "excellent": 95,
+        "result": "合格"
+      },
+      {
+        "name": "首轮主情绪",
+        "n": 72,
+        "total": 85,
+        "minimum": 80,
+        "excellent": 90,
+        "result": "合格"
+      },
+      {
+        "name": "章节成功保存",
+        "n": 3,
+        "total": 4,
+        "minimum": 95,
+        "excellent": 100,
+        "result": "未达标"
+      },
+      {
+        "name": "成功剧本原文完整",
+        "n": 3,
+        "total": 3,
+        "minimum": 100,
+        "excellent": 100,
+        "result": "优秀"
+      },
+      {
+        "name": "保存且人物正确",
+        "n": 61,
+        "total": 85,
+        "minimum": 90,
+        "excellent": 95,
+        "result": "未达标"
+      }
+    ]
+  },
+  {
+    "prompt": "script-v1.4",
+    "summary": {
+      "books": 4,
+      "success": 4,
+      "requests": 6,
+      "tokens": 44037,
+      "seconds": 166.75,
+      "chars": 5037,
+      "saved_chars": 5037,
+      "first": {
+        "n": 85,
+        "handled": 70,
+        "correct": 70,
+        "literal": 61,
+        "emotion": 63,
+        "joint": 63,
+        "unknown": 0,
+        "automatic": 57,
+        "auto_correct": 57,
+        "review": 15,
+        "terms": 10,
+        "false_dialogue": 0,
+        "missed": 0,
+        "term_correct": 2,
+        "absent": 15,
+        "baseline_neutral": 64,
+        "non_neutral_correct": 14
+      },
+      "saved": {
+        "n": 85,
+        "handled": 85,
+        "correct": 85,
+        "literal": 76,
+        "emotion": 73,
+        "joint": 73,
+        "unknown": 0,
+        "automatic": 70,
+        "auto_correct": 70,
+        "review": 25,
+        "terms": 10,
+        "false_dialogue": 0,
+        "missed": 0,
+        "term_correct": 10,
+        "absent": 0,
+        "baseline_neutral": 64,
+        "non_neutral_correct": 17
+      }
+    },
+    "criteria": [
+      {
+        "name": "首轮人物归属",
+        "n": 70,
+        "total": 85,
+        "minimum": 90,
+        "excellent": 95,
+        "result": "未达标"
+      },
+      {
+        "name": "首轮主情绪",
+        "n": 63,
+        "total": 85,
+        "minimum": 80,
+        "excellent": 90,
+        "result": "未达标"
+      },
+      {
+        "name": "章节成功保存",
+        "n": 4,
+        "total": 4,
+        "minimum": 95,
+        "excellent": 100,
+        "result": "优秀"
+      },
+      {
+        "name": "成功剧本原文完整",
+        "n": 4,
+        "total": 4,
+        "minimum": 100,
+        "excellent": 100,
+        "result": "优秀"
+      },
+      {
+        "name": "保存且人物正确",
+        "n": 85,
+        "total": 85,
+        "minimum": 90,
+        "excellent": 95,
+        "result": "优秀"
+      }
+    ]
+  },
+  {
+    "prompt": "script-v1.5",
+    "summary": {
+      "books": 4,
+      "success": 4,
+      "requests": 4,
+      "tokens": 29814,
+      "seconds": 116.125,
+      "chars": 5037,
+      "saved_chars": 5037,
+      "first": {
+        "n": 85,
+        "handled": 85,
+        "correct": 85,
+        "literal": 76,
+        "emotion": 76,
+        "joint": 76,
+        "unknown": 0,
+        "automatic": 81,
+        "auto_correct": 81,
+        "review": 14,
+        "terms": 10,
+        "false_dialogue": 0,
+        "missed": 0,
+        "term_correct": 10,
+        "absent": 0,
+        "baseline_neutral": 64,
+        "non_neutral_correct": 19
+      },
+      "saved": {
+        "n": 85,
+        "handled": 85,
+        "correct": 85,
+        "literal": 76,
+        "emotion": 76,
+        "joint": 76,
+        "unknown": 0,
+        "automatic": 81,
+        "auto_correct": 81,
+        "review": 14,
+        "terms": 10,
+        "false_dialogue": 0,
+        "missed": 0,
+        "term_correct": 10,
+        "absent": 0,
+        "baseline_neutral": 64,
+        "non_neutral_correct": 19
+      }
+    },
+    "criteria": [
+      {
+        "name": "首轮人物归属",
+        "n": 85,
+        "total": 85,
+        "minimum": 90,
+        "excellent": 95,
+        "result": "优秀"
+      },
+      {
+        "name": "首轮主情绪",
+        "n": 76,
+        "total": 85,
+        "minimum": 80,
+        "excellent": 90,
+        "result": "合格"
+      },
+      {
+        "name": "章节成功保存",
+        "n": 4,
+        "total": 4,
+        "minimum": 95,
+        "excellent": 100,
+        "result": "优秀"
+      },
+      {
+        "name": "成功剧本原文完整",
+        "n": 4,
+        "total": 4,
+        "minimum": 100,
+        "excellent": 100,
+        "result": "优秀"
+      },
+      {
+        "name": "保存且人物正确",
+        "n": 85,
+        "total": 85,
+        "minimum": 90,
+        "excellent": 95,
+        "result": "优秀"
+      }
+    ]
+  }
+]

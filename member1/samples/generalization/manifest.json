@@ -1,0 +1,22 @@
+{
+  "kong": {
+    "source": "155015a4481b3fa705b2122201fc9e4aa50602782f5b15fa103a29df0b5b7ca5",
+    "gold": "9d64ce1ad7f44cfd87eb67d4ec7a21324151993e4cc534cbe428962fe3f9fb7c",
+    "labels": "d16a32c2ad174b812c412e0e354e374429e2c3b952a1fcc10fbb156c4ab1d09a"
+  },
+  "jian": {
+    "source": "b47b7a1f558f5d3eb89215375748c6ed2122367461bbb0367b73084b9641a09c",
+    "gold": "e0d29fd7823c7c2e2ff58a7e5e1fb92623f1f1d3f5b3d40b596ded5eb47b38ba",
+    "labels": "3c75df5e3bb00588f18d4cfb6ef1c58ab2047376610529486ed5e2b200470606"
+  },
+  "wei": {
+    "source": "b168e569b60dec539c3c0f2ac9b319fcebc9dbafc79683db1bbccb4451271ed7",
+    "gold": "94aed868e99aa470b2531817bb6df41a00f985b8a82d89d87fd0754fc68978ef",
+    "labels": "5e4520ed87850e925011a403fb3dc1f2a55a0dacf1d31ca7170ee49e1e77123c"
+  },
+  "sa": {
+    "source": "d6c62708304c037c35dd55257925b1b120d685f949d4641c14f4d56a14113df7",
+    "gold": "0bbf806520f285cec086949a6e4908cd214ca9cc50770d512ff42fef4a6e77c3",
+    "labels": "82134d3f272db96913b9fc4bc7ed7756da6aaec577dabbbedc563618914d4a9b"
+  }
+}

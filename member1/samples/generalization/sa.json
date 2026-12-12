@@ -1,0 +1,327 @@
+{
+  "code": "sa",
+  "title": "撒野",
+  "author": "巫哲",
+  "genre": "当代青春网文",
+  "part": "第一章车站问路至电话里约定接人",
+  "url": "https://www.jjwxc.net/onebook.php?novelid=2956313&chapterid=1",
+  "speaker_aliases": {
+    "蒋丞": [
+      "路人",
+      "蒋丞（路人）"
+    ],
+    "顾飞": [
+      "顾淼哥哥",
+      "顾淼的哥哥",
+      "哥哥",
+      "大眼睛的哥哥",
+      "大眼睛哥哥",
+      "女孩的哥哥",
+      "小姑娘的哥哥",
+      "电话里的男声",
+      "电话那头的男声",
+      "电话那头的男人",
+      "电话男声",
+      "男声",
+      "电话那头的哥哥",
+      "男声（哥哥）",
+      "男声（顾淼的哥哥）",
+      "顾飞（顾淼的哥哥）"
+    ]
+  },
+  "status": "Codex 逐项独立初标，尚未由真人复核",
+  "length": 761,
+  "source_sha256": "d6c62708304c037c35dd55257925b1b120d685f949d4641c14f4d56a14113df7",
+  "labels": [
+    {
+      "no": 1,
+      "start": 38,
+      "end": 53,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "叹气后向女孩确认情况",
+      "form": "引号"
+    },
+    {
+      "no": 2,
+      "start": 63,
+      "end": 71,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "由后置提示确定",
+      "form": "引号"
+    },
+    {
+      "no": 3,
+      "start": 80,
+      "end": 95,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "递手机并提出建议",
+      "form": "引号"
+    },
+    {
+      "no": 4,
+      "start": 141,
+      "end": 148,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "看见没有拨出的号码后疑问",
+      "form": "引号"
+    },
+    {
+      "no": 5,
+      "start": 169,
+      "end": 176,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "插入叙述后接上同一发言",
+      "form": "引号"
+    },
+    {
+      "no": 6,
+      "start": 181,
+      "end": 185,
+      "speaker": "蒋丞",
+      "emotion": "angry",
+      "type": "dialogue",
+      "note": "皱眉抱怨",
+      "form": "引号"
+    },
+    {
+      "no": 7,
+      "start": 213,
+      "end": 224,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "继续询问号码归属",
+      "form": "引号"
+    },
+    {
+      "no": 8,
+      "start": 261,
+      "end": 264,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "对电话发出招呼，确实有声",
+      "form": "引号"
+    },
+    {
+      "no": 9,
+      "start": 269,
+      "end": 273,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "电话另一端男声，后文证实为哥哥",
+      "form": "引号"
+    },
+    {
+      "no": 10,
+      "start": 282,
+      "end": 287,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "自报临时身份",
+      "form": "引号"
+    },
+    {
+      "no": 11,
+      "start": 299,
+      "end": 312,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "介绍情况，话未说完",
+      "form": "引号"
+    },
+    {
+      "no": 12,
+      "start": 313,
+      "end": 318,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "冷淡回应后挂断",
+      "form": "引号"
+    },
+    {
+      "no": 13,
+      "start": 339,
+      "end": 346,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "转头问女孩",
+      "form": "引号"
+    },
+    {
+      "no": 14,
+      "start": 358,
+      "end": 372,
+      "speaker": "蒋丞",
+      "emotion": "angry",
+      "type": "dialogue",
+      "note": "明言失去耐心",
+      "form": "引号"
+    },
+    {
+      "no": 15,
+      "start": 400,
+      "end": 403,
+      "speaker": "旁白",
+      "emotion": "neutral",
+      "type": "narration",
+      "note": "女孩写下的单字，未出声",
+      "form": "引号"
+    },
+    {
+      "no": 16,
+      "start": 414,
+      "end": 423,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "看懂后回应",
+      "form": "引号"
+    },
+    {
+      "no": 17,
+      "start": 468,
+      "end": 472,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "接起第二通电话",
+      "form": "引号"
+    },
+    {
+      "no": 18,
+      "start": 482,
+      "end": 493,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "说明与女孩的关系",
+      "form": "引号"
+    },
+    {
+      "no": 19,
+      "start": 494,
+      "end": 500,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "冷淡玩笑，再次挂断",
+      "form": "引号"
+    },
+    {
+      "no": 20,
+      "start": 514,
+      "end": 519,
+      "speaker": "蒋丞",
+      "emotion": "angry",
+      "type": "dialogue",
+      "note": "叙述明确写出想砸手机",
+      "form": "引号"
+    },
+    {
+      "no": 21,
+      "start": 536,
+      "end": 542,
+      "speaker": "蒋丞",
+      "emotion": "angry",
+      "type": "dialogue",
+      "note": "承接怒意，催问姓名",
+      "form": "引号"
+    },
+    {
+      "no": 22,
+      "start": 594,
+      "end": 604,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "短信单独一行，按人物通信计入",
+      "form": "短信"
+    },
+    {
+      "no": 23,
+      "start": 628,
+      "end": 639,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "接听回电时讽刺回应",
+      "form": "引号"
+    },
+    {
+      "no": 24,
+      "start": 640,
+      "end": 647,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "先道歉",
+      "form": "引号"
+    },
+    {
+      "no": 25,
+      "start": 651,
+      "end": 675,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "继续询问地点",
+      "form": "引号"
+    },
+    {
+      "no": 26,
+      "start": 676,
+      "end": 692,
+      "speaker": "蒋丞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "回答地点",
+      "form": "引号"
+    },
+    {
+      "no": 27,
+      "start": 698,
+      "end": 717,
+      "speaker": "蒋丞",
+      "emotion": "angry",
+      "type": "dialogue",
+      "note": "皱眉催促，显出不耐烦",
+      "form": "引号"
+    },
+    {
+      "no": 28,
+      "start": 718,
+      "end": 728,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "回应并致谢",
+      "form": "引号"
+    },
+    {
+      "no": 29,
+      "start": 733,
+      "end": 761,
+      "speaker": "顾飞",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "接着说明接人安排",
+      "form": "引号"
+    }
+  ]
+}

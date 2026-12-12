@@ -1,0 +1,165 @@
+{
+  "code": "jian",
+  "title": "剑来",
+  "author": "烽火戏诸侯",
+  "genre": "古典仙侠网文",
+  "part": "第一章《惊蛰》院墙边的交谈至宋集薪取笑陈平安",
+  "url": "https://read.zongheng.com/chapter/672340/36898237.html",
+  "speaker_aliases": {
+    "锦衣少年": [
+      "那少年",
+      "锦衣公子",
+      "锦衣少年（陌生少年）",
+      "华服少年",
+      "陌生少年",
+      "锦衣小公子"
+    ],
+    "宋集薪": [],
+    "陈平安": []
+  },
+  "status": "Codex 逐项独立初标，尚未由真人复核",
+  "length": 1326,
+  "source_sha256": "b47b7a1f558f5d3eb89215375748c6ed2122367461bbb0367b73084b9641a09c",
+  "labels": [
+    {
+      "no": 1,
+      "start": 37,
+      "end": 47,
+      "speaker": "锦衣少年",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "院门传来的问话，由后续还价反推",
+      "form": "引号"
+    },
+    {
+      "no": 2,
+      "start": 191,
+      "end": 200,
+      "speaker": "宋集薪",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "斜眼应答，带调侃",
+      "form": "引号"
+    },
+    {
+      "no": 3,
+      "start": 208,
+      "end": 216,
+      "speaker": "锦衣少年",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "微笑询价，未明示喜悦",
+      "form": "引号"
+    },
+    {
+      "no": 4,
+      "start": 265,
+      "end": 273,
+      "speaker": "宋集薪",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "翻白眼后报出夸张价格",
+      "form": "引号"
+    },
+    {
+      "no": 5,
+      "start": 287,
+      "end": 291,
+      "speaker": "锦衣少年",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "神态如常，简短同意",
+      "form": "引号"
+    },
+    {
+      "no": 6,
+      "start": 315,
+      "end": 323,
+      "speaker": "宋集薪",
+      "emotion": "surprised",
+      "type": "dialogue",
+      "note": "发觉对方当真，匆忙改价",
+      "form": "引号"
+    },
+    {
+      "no": 7,
+      "start": 335,
+      "end": 342,
+      "speaker": "锦衣少年",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "揭示戏弄，语带揶揄",
+      "form": "引号"
+    },
+    {
+      "no": 8,
+      "start": 375,
+      "end": 435,
+      "speaker": "锦衣少年",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "转向另一人致谢",
+      "form": "引号"
+    },
+    {
+      "no": 9,
+      "start": 460,
+      "end": 475,
+      "speaker": "锦衣少年",
+      "emotion": "happy",
+      "type": "dialogue",
+      "note": "笑容明显，交代酬谢",
+      "form": "引号"
+    },
+    {
+      "no": 10,
+      "start": 828,
+      "end": 845,
+      "speaker": "宋集薪",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "目送来人走远，转问旧事",
+      "form": "引号"
+    },
+    {
+      "no": 11,
+      "start": 1175,
+      "end": 1194,
+      "speaker": "宋集薪",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "换话题说明去向",
+      "form": "引号"
+    },
+    {
+      "no": 12,
+      "start": 1203,
+      "end": 1210,
+      "speaker": "陈平安",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "叹气并叮嘱，情绪含蓄",
+      "form": "引号"
+    },
+    {
+      "no": 13,
+      "start": 1220,
+      "end": 1252,
+      "speaker": "宋集薪",
+      "emotion": "neutral",
+      "type": "dialogue",
+      "note": "半真半假的警告",
+      "form": "引号"
+    },
+    {
+      "no": 14,
+      "start": 1288,
+      "end": 1326,
+      "speaker": "宋集薪",
+      "emotion": "happy",
+      "type": "dialogue",
+      "note": "放声大笑并调侃，兼有讥讽",
+      "form": "引号"
+    }
+  ]
+}

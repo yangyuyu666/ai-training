@@ -1,0 +1,2411 @@
+{
+  "run": {
+    "model": "qwen4-max",
+    "prompt": "script-v1.5",
+    "source": "9d9964364e9de0291f163c98e4f8d46b479c4b823986511654dda935dac77ef1",
+    "reference": "c2bf7cf77d6c305662a20633ffb36dd3869c3e03f859e511cec32d7a2a9e72af"
+  },
+  "chapters": [
+    {
+      "title": "第1章",
+      "length": 1554,
+      "state": "ready",
+      "covered": 1554,
+      "segments": 78,
+      "speeches": 16,
+      "recognized": 16,
+      "correct": 16,
+      "to_review": 10,
+      "requests": 1,
+      "errors": [],
+      "tokens": 8733,
+      "seconds": 32.062
+    },
+    {
+      "title": "第2章",
+      "length": 1780,
+      "state": "failed",
+      "covered": 0,
+      "segments": 0,
+      "speeches": 20,
+      "recognized": 0,
+      "correct": 0,
+      "to_review": 0,
+      "requests": 3,
+      "errors": [
+        "片段 11 为旁白，必须使用 narrator",
+        "角色 key 或姓名无效",
+        "片段 11 为旁白，必须使用 narrator"
+      ],
+      "tokens": 34567,
+      "seconds": 134.218
+    },
+    {
+      "title": "第3章",
+      "length": 1759,
+      "state": "ready",
+      "covered": 1759,
+      "segments": 104,
+      "speeches": 25,
+      "recognized": 25,
+      "correct": 25,
+      "to_review": 4,
+      "requests": 3,
+      "errors": [
+        "片段 61 为对白，请指定人物或 unknown"
+      ],
+      "tokens": 25479,
+      "seconds": 91.843
+    }
+  ],
+  "context": [
+    {
+      "chapter": 1,
+      "batch": [
+        0,
+        77
+      ],
+      "prior_characters": 0,
+      "prior_roles_passed": true,
+      "summaries": [],
+      "summary_hash_match": true,
+      "previous_batch": false,
+      "before": 0,
+      "after": 500
+    },
+    {
+      "chapter": 2,
+      "batch": [
+        0,
+        66
+      ],
+      "prior_characters": 4,
+      "prior_roles_passed": true,
+      "summaries": [
+        "第1章"
+      ],
+      "summary_hash_match": true,
+      "previous_batch": false,
+      "before": 500,
+      "after": 500
+    },
+    {
+      "chapter": 3,
+      "batch": [
+        0,
+        99
+      ],
+      "prior_characters": 4,
+      "prior_roles_passed": true,
+      "summaries": [
+        "第1章"
+      ],
+      "summary_hash_match": true,
+      "previous_batch": false,
+      "before": 500,
+      "after": 28
+    },
+    {
+      "chapter": 3,
+      "batch": [
+        100,
+        103
+      ],
+      "prior_characters": 4,
+      "prior_roles_passed": true,
+      "summaries": [
+        "第1章"
+      ],
+      "summary_hash_match": true,
+      "previous_batch": true,
+      "before": 500,
+      "after": 0
+    }
+  ],
+  "cross": [
+    {
+      "role": "贝微微",
+      "chapter": 1,
+      "total": 7,
+      "same": 7,
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "later": false,
+      "passed": true
+    },
+    {
+      "role": "贝微微",
+      "chapter": 2,
+      "total": 1,
+      "same": 0,
+      "ids": [],
+      "later": true,
+      "passed": false
+    },
+    {
+      "role": "贝微微",
+      "chapter": 3,
+      "total": 13,
+      "same": 13,
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "later": true,
+      "passed": true
+    },
+    {
+      "role": "真水无香",
+      "chapter": 1,
+      "total": 2,
+      "same": 2,
+      "ids": [
+        "bba43a6caad74e4e908bf7a79d242c2a"
+      ],
+      "later": false,
+      "passed": true
+    },
+    {
+      "role": "真水无香",
+      "chapter": 2,
+      "total": 1,
+      "same": 0,
+      "ids": [],
+      "later": true,
+      "passed": false
+    }
+  ],
+  "labels": [
+    {
+      "chapter": 1,
+      "start": 4,
+      "end": 21,
+      "role": "真水无香",
+      "kind": "引号发言",
+      "no": 1,
+      "status": "对白",
+      "names": [
+        "真水无香"
+      ],
+      "ids": [
+        "bba43a6caad74e4e908bf7a79d242c2a"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 37,
+      "end": 41,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 2,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 93,
+      "end": 97,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 3,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 110,
+      "end": 117,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 4,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 123,
+      "end": 153,
+      "role": "真水无香",
+      "kind": "引号发言",
+      "no": 5,
+      "status": "对白",
+      "names": [
+        "真水无香"
+      ],
+      "ids": [
+        "bba43a6caad74e4e908bf7a79d242c2a"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 167,
+      "end": 174,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 6,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 347,
+      "end": 356,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 7,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 365,
+      "end": 371,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 8,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 385,
+      "end": 391,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 9,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 642,
+      "end": 648,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 10,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 649,
+      "end": 655,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 11,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 765,
+      "end": 800,
+      "role": "雷神妮妮",
+      "kind": "引号发言",
+      "no": 12,
+      "status": "对白",
+      "names": [
+        "雷神妮妮"
+      ],
+      "ids": [
+        "3fd25cea0a414b3695729a76bd0d1804"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 804,
+      "end": 808,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 13,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 814,
+      "end": 822,
+      "role": "雷神妮妮",
+      "kind": "引号发言",
+      "no": 14,
+      "status": "对白",
+      "names": [
+        "雷神妮妮"
+      ],
+      "ids": [
+        "3fd25cea0a414b3695729a76bd0d1804"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 826,
+      "end": 831,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 15,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 837,
+      "end": 879,
+      "role": "雷神妮妮",
+      "kind": "引号发言",
+      "no": 16,
+      "status": "对白",
+      "names": [
+        "雷神妮妮"
+      ],
+      "ids": [
+        "3fd25cea0a414b3695729a76bd0d1804"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 1005,
+      "end": 1009,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 17,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 1065,
+      "end": 1083,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 18,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 1121,
+      "end": 1152,
+      "role": "上铺室友",
+      "kind": "引号发言",
+      "no": 19,
+      "status": "对白",
+      "names": [
+        "上铺室友"
+      ],
+      "ids": [
+        "d1ba7102c6394f05948f04abfb39801c"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 1356,
+      "end": 1406,
+      "role": "雷神妮妮",
+      "kind": "引号发言",
+      "no": 20,
+      "status": "对白",
+      "names": [
+        "雷神妮妮"
+      ],
+      "ids": [
+        "3fd25cea0a414b3695729a76bd0d1804"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 1420,
+      "end": 1424,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 21,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 1,
+      "start": 1442,
+      "end": 1461,
+      "role": "雷神妮妮",
+      "kind": "引号发言",
+      "no": 22,
+      "status": "对白",
+      "names": [
+        "雷神妮妮"
+      ],
+      "ids": [
+        "3fd25cea0a414b3695729a76bd0d1804"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 1462,
+      "end": 1469,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 23,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 1490,
+      "end": 1537,
+      "role": "雷神妮妮",
+      "kind": "引号发言",
+      "no": 24,
+      "status": "对白",
+      "names": [
+        "雷神妮妮"
+      ],
+      "ids": [
+        "3fd25cea0a414b3695729a76bd0d1804"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 1,
+      "start": 1538,
+      "end": 1542,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 25,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 2,
+      "start": 1879,
+      "end": 1903,
+      "role": "花吹花雨",
+      "kind": "频道消息",
+      "no": 1,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 1914,
+      "end": 1923,
+      "role": "莪愛伱",
+      "kind": "频道消息",
+      "no": 2,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 1938,
+      "end": 1976,
+      "role": "伤心桥下春波绿",
+      "kind": "频道消息",
+      "no": 3,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 1987,
+      "end": 2004,
+      "role": "哦呵呵",
+      "kind": "频道消息",
+      "no": 4,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2017,
+      "end": 2050,
+      "role": "◎olo◎",
+      "kind": "频道消息",
+      "no": 5,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2063,
+      "end": 2084,
+      "role": "一贱九州寒",
+      "kind": "频道消息",
+      "no": 6,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2095,
+      "end": 2116,
+      "role": "莪愛伱",
+      "kind": "频道消息",
+      "no": 7,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2129,
+      "end": 2154,
+      "role": "巧克力奶茶",
+      "kind": "频道消息",
+      "no": 8,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2165,
+      "end": 2167,
+      "role": "哦呵呵",
+      "kind": "频道消息",
+      "no": 9,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2191,
+      "end": 2234,
+      "role": "anny",
+      "kind": "频道消息",
+      "no": 10,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2246,
+      "end": 2263,
+      "role": "霹雳叫哇",
+      "kind": "频道消息",
+      "no": 11,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2278,
+      "end": 2293,
+      "role": "伤心桥下春波绿",
+      "kind": "频道消息",
+      "no": 12,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2306,
+      "end": 2325,
+      "role": "稻草520",
+      "kind": "频道消息",
+      "no": 13,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2343,
+      "end": 2416,
+      "role": "小雨妖妖不要脸108",
+      "kind": "频道消息",
+      "no": 14,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2419,
+      "end": 2431,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 15,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2541,
+      "end": 2586,
+      "role": "小雨霏霏",
+      "kind": "频道消息",
+      "no": 16,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2598,
+      "end": 2640,
+      "role": "小雨青青",
+      "kind": "频道消息",
+      "no": 17,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2651,
+      "end": 2674,
+      "role": "wsn",
+      "kind": "频道消息",
+      "no": 18,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 2805,
+      "end": 2879,
+      "role": "围观玩家",
+      "kind": "引号发言",
+      "no": 19,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 3256,
+      "end": 3290,
+      "role": "真水无香",
+      "kind": "引号发言",
+      "no": 20,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 2,
+      "start": 3307,
+      "end": 3333,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 21,
+      "status": "未保存",
+      "names": [],
+      "ids": [],
+      "correct": false,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 3440,
+      "end": 3447,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 1,
+      "status": "旁白",
+      "names": [
+        "旁白"
+      ],
+      "ids": [
+        "e5f713b3f51b482fb093333535958108"
+      ],
+      "correct": true,
+      "review": true
+    },
+    {
+      "chapter": 3,
+      "start": 3477,
+      "end": 3505,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 2,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 3815,
+      "end": 3822,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 3,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4118,
+      "end": 4132,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 4,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4137,
+      "end": 4140,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 5,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4246,
+      "end": 4259,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 6,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4284,
+      "end": 4291,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 7,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4297,
+      "end": 4314,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 8,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4325,
+      "end": 4333,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 9,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4430,
+      "end": 4445,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 10,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4469,
+      "end": 4472,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 11,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": false,
+      "review": true
+    },
+    {
+      "chapter": 3,
+      "start": 4476,
+      "end": 4501,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 12,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4505,
+      "end": 4515,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 13,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4530,
+      "end": 4538,
+      "role": "旁白",
+      "kind": "非发言",
+      "no": 14,
+      "status": "对白",
+      "names": [
+        "未知"
+      ],
+      "ids": [
+        "9334edb789f04fa0a8be88dba6e42a23"
+      ],
+      "correct": false,
+      "review": true
+    },
+    {
+      "chapter": 3,
+      "start": 4672,
+      "end": 4690,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 15,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4696,
+      "end": 4700,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 16,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4704,
+      "end": 4715,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 17,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4725,
+      "end": 4742,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 18,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4900,
+      "end": 4905,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 19,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4920,
+      "end": 4933,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 20,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4934,
+      "end": 4939,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 21,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4940,
+      "end": 4945,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 22,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 4988,
+      "end": 5005,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 23,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 5016,
+      "end": 5023,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 24,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 5024,
+      "end": 5029,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 25,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 5033,
+      "end": 5059,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 26,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 5065,
+      "end": 5085,
+      "role": "一笑奈何",
+      "kind": "引号发言",
+      "no": 27,
+      "status": "对白",
+      "names": [
+        "一笑奈何"
+      ],
+      "ids": [
+        "5bdb0c50a0bf4b8ea6199203d869dce9"
+      ],
+      "correct": true,
+      "review": false
+    },
+    {
+      "chapter": 3,
+      "start": 5089,
+      "end": 5093,
+      "role": "贝微微",
+      "kind": "引号发言",
+      "no": 28,
+      "status": "对白",
+      "names": [
+        "贝微微"
+      ],
+      "ids": [
+        "47797784b63f40b7b889feaf9e8e5693"
+      ],
+      "correct": true,
+      "review": true
+    }
+  ],
+  "responses": [
+    {
+      "chapter": 1,
+      "batch": 0,
+      "error": null,
+      "total": 16,
+      "correct": 16,
+      "items": [
+        {
+          "start": 4,
+          "role": "真水无香",
+          "name": "真水无香",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "zhenshui"
+        },
+        {
+          "start": 110,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "weiwei"
+        },
+        {
+          "start": 123,
+          "role": "真水无香",
+          "name": "真水无香",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "zhenshui"
+        },
+        {
+          "start": 167,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "weiwei"
+        },
+        {
+          "start": 347,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "weiwei"
+        },
+        {
+          "start": 765,
+          "role": "雷神妮妮",
+          "name": "雷神妮妮",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "nini"
+        },
+        {
+          "start": 804,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "weiwei"
+        },
+        {
+          "start": 814,
+          "role": "雷神妮妮",
+          "name": "雷神妮妮",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "nini"
+        },
+        {
+          "start": 826,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "weiwei"
+        },
+        {
+          "start": 837,
+          "role": "雷神妮妮",
+          "name": "雷神妮妮",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "nini"
+        },
+        {
+          "start": 1065,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "weiwei"
+        },
+        {
+          "start": 1121,
+          "role": "上铺室友",
+          "name": "上铺室友",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "shangpu"
+        },
+        {
+          "start": 1356,
+          "role": "雷神妮妮",
+          "name": "雷神妮妮",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "nini"
+        },
+        {
+          "start": 1442,
+          "role": "雷神妮妮",
+          "name": "雷神妮妮",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "nini"
+        },
+        {
+          "start": 1462,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "weiwei"
+        },
+        {
+          "start": 1490,
+          "role": "雷神妮妮",
+          "name": "雷神妮妮",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "nini"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "batch": 0,
+      "error": "片段 11 为旁白，必须使用 narrator",
+      "total": 20,
+      "correct": 20,
+      "items": [
+        {
+          "start": 1879,
+          "role": "花吹花雨",
+          "name": "花吹花雨",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 1914,
+          "role": "莪愛伱",
+          "name": "莪愛伱",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_2"
+        },
+        {
+          "start": 1938,
+          "role": "伤心桥下春波绿",
+          "name": "伤心桥下春波绿",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_3"
+        },
+        {
+          "start": 1987,
+          "role": "哦呵呵",
+          "name": "哦呵呵",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_4"
+        },
+        {
+          "start": 2017,
+          "role": "◎olo◎",
+          "name": "◎olo◎",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_5"
+        },
+        {
+          "start": 2063,
+          "role": "一贱九州寒",
+          "name": "一贱九州寒",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_6"
+        },
+        {
+          "start": 2095,
+          "role": "莪愛伱",
+          "name": "莪愛伱",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_2"
+        },
+        {
+          "start": 2129,
+          "role": "巧克力奶茶",
+          "name": "巧克力奶茶",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_7"
+        },
+        {
+          "start": 2165,
+          "role": "哦呵呵",
+          "name": "哦呵呵",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_4"
+        },
+        {
+          "start": 2191,
+          "role": "anny",
+          "name": "anny",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_8"
+        },
+        {
+          "start": 2246,
+          "role": "霹雳叫哇",
+          "name": "霹雳叫哇",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_9"
+        },
+        {
+          "start": 2278,
+          "role": "伤心桥下春波绿",
+          "name": "伤心桥下春波绿",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_3"
+        },
+        {
+          "start": 2306,
+          "role": "稻草520",
+          "name": "稻草520",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_10"
+        },
+        {
+          "start": 2343,
+          "role": "小雨妖妖不要脸108",
+          "name": "小雨妖妖不要脸108",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_11"
+        },
+        {
+          "start": 2541,
+          "role": "小雨霏霏",
+          "name": "小雨霏霏",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_12"
+        },
+        {
+          "start": 2598,
+          "role": "小雨青青",
+          "name": "小雨青青",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_13"
+        },
+        {
+          "start": 2651,
+          "role": "wsn",
+          "name": "wsn",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_14"
+        },
+        {
+          "start": 2805,
+          "role": "围观玩家",
+          "name": "围观玩家",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_15"
+        },
+        {
+          "start": 3256,
+          "role": "真水无香",
+          "name": "真水无香",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "bba43a6caad74e4e908bf7a79d242c2a"
+        },
+        {
+          "start": 3307,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "batch": 0,
+      "error": "角色 key 或姓名无效",
+      "total": 20,
+      "correct": 2,
+      "items": [
+        {
+          "start": 1879,
+          "role": "花吹花雨",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 1914,
+          "role": "莪愛伱",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 1938,
+          "role": "伤心桥下春波绿",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 1987,
+          "role": "哦呵呵",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2017,
+          "role": "◎olo◎",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2063,
+          "role": "一贱九州寒",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2095,
+          "role": "莪愛伱",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2129,
+          "role": "巧克力奶茶",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2165,
+          "role": "哦呵呵",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2191,
+          "role": "anny",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2246,
+          "role": "霹雳叫哇",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2278,
+          "role": "伤心桥下春波绿",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2306,
+          "role": "稻草520",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2343,
+          "role": "小雨妖妖不要脸108",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2541,
+          "role": "小雨霏霏",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2598,
+          "role": "小雨青青",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2651,
+          "role": "wsn",
+          "name": "旁白",
+          "kind": "频道消息",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 2805,
+          "role": "围观玩家",
+          "name": "旁白",
+          "kind": "引号发言",
+          "correct": false,
+          "key": "narrator"
+        },
+        {
+          "start": 3256,
+          "role": "真水无香",
+          "name": "真水无香",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "bba43a6caad74e4e908bf7a79d242c2a"
+        },
+        {
+          "start": 3307,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "batch": 0,
+      "error": "片段 11 为旁白，必须使用 narrator",
+      "total": 20,
+      "correct": 20,
+      "items": [
+        {
+          "start": 1879,
+          "role": "花吹花雨",
+          "name": "花吹花雨",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 1914,
+          "role": "莪愛伱",
+          "name": "莪愛伱",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_2"
+        },
+        {
+          "start": 1938,
+          "role": "伤心桥下春波绿",
+          "name": "伤心桥下春波绿",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_3"
+        },
+        {
+          "start": 1987,
+          "role": "哦呵呵",
+          "name": "哦呵呵",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_4"
+        },
+        {
+          "start": 2017,
+          "role": "◎olo◎",
+          "name": "◎olo◎",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_5"
+        },
+        {
+          "start": 2063,
+          "role": "一贱九州寒",
+          "name": "一贱九州寒",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_6"
+        },
+        {
+          "start": 2095,
+          "role": "莪愛伱",
+          "name": "莪愛伱",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_2"
+        },
+        {
+          "start": 2129,
+          "role": "巧克力奶茶",
+          "name": "巧克力奶茶",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_7"
+        },
+        {
+          "start": 2165,
+          "role": "哦呵呵",
+          "name": "哦呵呵",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_4"
+        },
+        {
+          "start": 2191,
+          "role": "anny",
+          "name": "anny",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_8"
+        },
+        {
+          "start": 2246,
+          "role": "霹雳叫哇",
+          "name": "霹雳叫哇",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_9"
+        },
+        {
+          "start": 2278,
+          "role": "伤心桥下春波绿",
+          "name": "伤心桥下春波绿",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_3"
+        },
+        {
+          "start": 2306,
+          "role": "稻草520",
+          "name": "稻草520",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_10"
+        },
+        {
+          "start": 2343,
+          "role": "小雨妖妖不要脸108",
+          "name": "小雨妖妖不要脸108",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_11"
+        },
+        {
+          "start": 2541,
+          "role": "小雨霏霏",
+          "name": "小雨霏霏",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_12"
+        },
+        {
+          "start": 2598,
+          "role": "小雨青青",
+          "name": "小雨青青",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_13"
+        },
+        {
+          "start": 2651,
+          "role": "wsn",
+          "name": "wsn",
+          "kind": "频道消息",
+          "correct": true,
+          "key": "new_14"
+        },
+        {
+          "start": 2805,
+          "role": "围观玩家",
+          "name": "围观玩家",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_15"
+        },
+        {
+          "start": 3256,
+          "role": "真水无香",
+          "name": "真水无香",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "bba43a6caad74e4e908bf7a79d242c2a"
+        },
+        {
+          "start": 3307,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "batch": 0,
+      "error": "片段 61 为对白，请指定人物或 unknown",
+      "total": 23,
+      "correct": 23,
+      "items": [
+        {
+          "start": 3477,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 3815,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4118,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4137,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4246,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4284,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4297,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4325,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4430,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4476,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4505,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4672,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4696,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4704,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4725,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4900,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4920,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4934,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4940,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4988,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 5016,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 5024,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 5033,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "batch": 0,
+      "error": null,
+      "total": 23,
+      "correct": 23,
+      "items": [
+        {
+          "start": 3477,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 3815,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4118,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4137,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4246,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4284,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4297,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4325,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4430,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4476,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4505,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4672,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4696,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4704,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4725,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4900,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4920,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4934,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 4940,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 4988,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 5016,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        },
+        {
+          "start": 5024,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "new_1"
+        },
+        {
+          "start": 5033,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "batch": 100,
+      "error": null,
+      "total": 2,
+      "correct": 2,
+      "items": [
+        {
+          "start": 5065,
+          "role": "一笑奈何",
+          "name": "一笑奈何",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "5bdb0c50a0bf4b8ea6199203d869dce9"
+        },
+        {
+          "start": 5089,
+          "role": "贝微微",
+          "name": "贝微微",
+          "kind": "引号发言",
+          "correct": true,
+          "key": "47797784b63f40b7b889feaf9e8e5693"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>中文接口调试 · 小说剧本后端</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23136962'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='26' fill='white'%3E文%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./docs-assets/docs.css?v=1">
+  <script defer src="./docs-assets/docs.js?v=1"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./docs"><span class="brand-icon">文</span><span>小说剧本后端<small>A 模块 · 开发调试</small></span></a>
+    <label class="search-label" for="search">查找接口</label>
+    <input id="search" type="search" placeholder="输入名称或接口路径…" autocomplete="off">
+    <nav id="navigation" aria-label="接口列表"><p class="loading">正在加载接口…</p></nav>
+    <div class="sidebar-footer"><span class="dot"></span>本地接口调试页<a href="./openapi.json" target="_blank" rel="noopener">查看 OpenAPI 定义 ↗</a></div>
+  </aside>
+  <main id="api-console">
+    <header class="topbar"><div><span class="eyebrow">文字处理 / 接口文档</span><h1>中文接口调试</h1></div><div id="health-status" class="health-status" role="status">正在检查服务…</div></header>
+    <section class="guide" aria-label="操作指引"><strong>第一次使用？</strong><span>导入小说 → 查看章节 → AI 分析 → 查询与修改剧本</span><button id="start-import" type="button">从上传小说开始 →</button></section>
+    <div id="load-error" class="alert hidden" role="alert"></div>
+    <section id="endpoint" class="hidden">
+      <div class="endpoint-heading"><div><p id="endpoint-group" class="eyebrow"></p><h2 id="endpoint-title"></h2></div><span id="endpoint-method" class="method"></span></div>
+      <div id="endpoint-path" class="endpoint-path"></div>
+      <p id="endpoint-description" class="description"></p>
+      <div id="analysis-notice" class="notice hidden">此操作会调用当前配置的模型并消耗对应模型额度。分析期间请等待；已有剧本需要明确开启强制重新分析。</div>
+      <div class="workspace">
+        <section class="panel request-panel"><div class="panel-heading"><h3>请求参数</h3><span>带 <b class="required">*</b> 为必填项</span></div>
+          <form id="request-form"><div id="parameter-fields"></div><div id="request-body"></div><div class="request-actions"><button id="send-request" class="primary" type="submit">发送请求</button><button id="reset-form" class="secondary" type="button">重置参数</button></div><p id="form-error" class="form-error hidden" role="alert"></p></form>
+        </section>
+        <section class="panel response-panel"><div class="panel-heading"><h3>响应结果</h3><button id="copy-response" class="text-button" type="button" disabled>复制结果</button></div><div id="response-meta" class="response-meta hidden" role="status"></div><div id="request-url" class="request-url hidden"></div><div id="empty-response" class="empty-response"><div class="empty-symbol">{ }</div><strong>等待发送请求</strong><p>填写左侧参数，点击“发送请求”<br>即可在这里查看真实接口返回结果。</p></div><pre id="response-body" class="response-body hidden" tabindex="0" aria-label="接口响应正文"></pre><details id="response-headers" class="headers hidden"><summary>查看响应头</summary><pre></pre></details></section>
+      </div>
+      <section id="field-reference" class="panel field-reference hidden"><div class="panel-heading"><h3>请求字段说明</h3><span>接口字段名按开发约定保留</span></div><div class="table-scroll"><table><thead><tr><th>字段名</th><th>中文含义</th><th>要求</th><th>说明</th></tr></thead><tbody id="field-rows"></tbody></table></div></section>
+    </section>
+    <footer class="page-footer">仅用于 A 模块后端联调 · 文本分析、角色管理与剧本修正</footer>
+  </main>
+</body>
+</html>

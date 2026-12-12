@@ -1,0 +1,18 @@
+{
+  "reference_sha256": "c2bf7cf77d6c305662a20633ffb36dd3869c3e03f859e511cec32d7a2a9e72af",
+  "description": "依各章非旁白标注顺序。第一章沿用 wei，后两章由 Codex 按原文初标，未独立人工复核。群体助威按 happy，斥骂按 angry，同情与叹惋按 sad，普通问答、讽刺和无明确情绪的省略号按 neutral。",
+  "1": ["neutral","surprised","neutral","neutral","neutral","surprised","neutral","surprised","neutral","sad","angry","angry","neutral","neutral","neutral","neutral"],
+  "2": [
+    "surprised","neutral","sad","angry","happy",
+    "happy","angry","happy","neutral","neutral",
+    "neutral","sad","sad","angry","angry",
+    "angry","neutral","happy","angry","neutral"
+  ],
+  "3": [
+    "happy","neutral","neutral","neutral","neutral",
+    "neutral","neutral","neutral","surprised","neutral",
+    "neutral","neutral","neutral","neutral","neutral",
+    "neutral","neutral","neutral","neutral","neutral",
+    "surprised","neutral","neutral","neutral","neutral"
+  ]
+}

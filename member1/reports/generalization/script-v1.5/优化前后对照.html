@@ -1,0 +1,313 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四部小说 · 优化前后对照</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183c37;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main,header div{width:min(1150px,94%);margin:auto}header{padding:30px 0;background:#123b37;border-bottom:4px solid #ca9951;color:white}
+h1{font:700 clamp(24px,4vw,36px)/1.5 SimSun,serif;margin:7px 0}article,.panel{background:white;border:1px solid #dbe4de;border-radius:10px;margin:16px 0;padding:16px 20px}
+.panel{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:7px 12px;border-bottom:1px solid #e3e9e4;text-align:center}th:first-child{text-align:left}td:nth-child(5),section div:last-child{background:#e7f5ef}
+nav{position:sticky;top:0;padding:12px 0;background:#f6f5ef;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{padding:7px;border-radius:5px;border:1px solid #bdccc6;font:inherit;background:white}
+small{font-size:14px;color:#5c726e}span{color:#90401b;background:#fff0da;padding:3px 7px;margin-right:5px;font-size:13px;border-radius:6px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}section div{background:#f6f7f6;padding:10px 13px;border-radius:5px}
+p{margin:10px 0}a{color:#155848}@media(max-width:720px){section{grid-template-columns:1fr}nav{position:static}}@media print{nav{display:none}article{break-inside:avoid}}
+</style><header><div>AI 多角色有声小说平台　 /　 文字后端　 /　 qwen4-max
+<h1>四部小说 · 优化与验收对照</h1>4 篇节选　·　5,037 个字符　·　85 段发言　·　10 处特殊非发言</div></header><main>
+<div class="panel"><table><thead><tr><th>指标</th><th>建议合格线</th><th>原版 1.3</th><th>中间版 1.4</th><th>最终版 1.5</th><th>最终判定</th></tr></thead>
+<tbody><tr><th>首轮人物归属</th><td>≥ 90%</td><td>77/85（90.6%）</td><td>70/85（82.4%）</td><td>85/85（100.0%）</td><td><b>优秀</b></td></tr><tr><th>首轮主情绪</th><td>≥ 80%</td><td>72/85（84.7%）</td><td>63/85（74.1%）</td><td>76/85（89.4%）</td><td><b>合格</b></td></tr><tr><th>章节成功保存</th><td>≥ 95%</td><td>3/4（75.0%）</td><td>4/4（100.0%）</td><td>4/4（100.0%）</td><td><b>优秀</b></td></tr><tr><th>成功剧本原文完整</th><td>≥ 100%</td><td>3/3（100.0%）</td><td>4/4（100.0%）</td><td>4/4（100.0%）</td><td><b>优秀</b></td></tr><tr><th>保存且人物正确</th><td>≥ 90%</td><td>61/85（71.8%）</td><td>85/85（100.0%）</td><td>85/85（100.0%）</td><td><b>优秀</b></td></tr><tr><th>两项一致且已保存</th><td>—</td><td>51/85（60.0%）</td><td>73/85（85.9%）</td><td>76/85（89.4%）</td><td>—</td></tr><tr><th>原文总覆盖</th><td>—</td><td>3488/5037（69.2%）</td><td>5037/5037（100.0%）</td><td>5037/5037（100.0%）</td><td>—</td></tr><tr><th>实际请求次数</th><td>—</td><td>7</td><td>6</td><td>4</td><td>—</td></tr><tr><th>用量（tokens）</th><td>—</td><td>53,675</td><td>44,037</td><td>29,814</td><td>—</td></tr></tbody></table>
+<p>首轮只用每篇第一次返回，缺失项保留在分母中。保存结果取后端完成重试后实际写入的剧本。原文完整按已成功保存的篇数统计，总覆盖以全部字符为分母。</p>
+<small>参考答案为首次测试前独立初标，尚未经真人签审。建议合格线用于组内自查。本次是同一批作品的回归测试，未覆盖长篇跨章记忆、人工修改及团队联调。</small></div>
+<h2>逐项追踪</h2>情绪变化比较原版与最终版的首轮回答。待复核和归属不符按最终保存结果筛选。可在<a href="四部小说逐项复核.html">复核页</a>加载本地原文核对。
+<nav><select id="book" aria-label="作品"><option value="">四部作品</option><option>孔乙己</option><option>剑来</option><option>微微一笑很倾城</option><option>撒野</option></select>
+<select id="tag" aria-label="筛选"><option value="">全部项目</option><option>恢复保存</option><option>情绪分歧</option><option>情绪改善</option><option>新增分歧</option><option>待复核</option><option>归属不符</option><option>非发言</option></select><b id="total">95 项</b></nav>
+<article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#01</b>　<small>原文 [27, 41)</small>　
+            
+            <p>初标　<b>旁人 · 中性</b>　群体发问，含戏谑</p><section><div><small>版本 1.3　首轮</small><br>喝酒的众人 · 中性<br><small>保存</small>　喝酒的众人 · 中性</div><div><small>版本 1.4　首轮</small><br>旁人 · 中性<br><small>保存</small>　旁人 · 中性</div><div><small>版本 1.5　首轮</small><br>旁人 · 中性<br><small>保存</small>　旁人 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#02</b>　<small>原文 [69, 85)</small>　
+            
+            <p>初标　<b>旁人 · 中性</b>　延续取笑，并无明确喜怒</p><section><div><small>版本 1.3　首轮</small><br>喝酒的众人 · 中性<br><small>保存</small>　喝酒的众人 · 中性</div><div><small>版本 1.4　首轮</small><br>旁人 · 中性<br><small>保存</small>　旁人 · 中性</div><div><small>版本 1.5　首轮</small><br>旁人 · 中性<br><small>保存</small>　旁人 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#03</b>　<small>原文 [239, 247)</small>　
+            
+            <p>初标　<b>孔乙己 · 中性</b>　转向店内伙计问话</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div></section></article><article data-title="孔乙己" data-mark="情绪改善">
+            <b>孔乙己　#04</b>　<small>原文 [258, 285)</small>　
+            <span>情绪改善</span>
+            <p>初标　<b>孔乙己 · 中性</b>　承接上文，准备出题</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 喜悦<br><small>保存</small>　孔乙己 · 喜悦</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 喜悦<br><small>保存</small>　孔乙己 · 喜悦</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#05</b>　<small>原文 [327, 366)</small>　
+            
+            <p>初标　<b>孔乙己 · 中性</b>　恳切教导</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div></section></article><article data-title="孔乙己" data-mark="情绪分歧">
+            <b>孔乙己　#06</b>　<small>原文 [413, 435)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>小伙计 · 愤怒</b>　不耐烦地拒绝，懒散兼不满</p><section><div><small>版本 1.3　首轮</small><br>小伙计 · 中性<br><small>保存</small>　小伙计 · 中性</div><div><small>版本 1.4　首轮</small><br>我 · 中性<br><small>保存</small>　我 · 中性</div><div><small>版本 1.5　首轮</small><br>小伙计 · 中性<br><small>保存</small>　小伙计 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#07</b>　<small>原文 [465, 487)</small>　
+            
+            <p>初标　<b>孔乙己 · 喜悦</b>　作者明写极高兴</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 喜悦<br><small>保存</small>　孔乙己 · 喜悦</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 喜悦<br><small>保存</small>　孔乙己 · 喜悦</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 喜悦<br><small>保存</small>　孔乙己 · 喜悦</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#08</b>　<small>原文 [625, 638)</small>　
+            
+            <p>初标　<b>孔乙己 · 害怕</b>　见孩子不散，慌忙护住食物</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 害怕<br><small>保存</small>　孔乙己 · 害怕</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 害怕<br><small>保存</small>　孔乙己 · 害怕</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 害怕<br><small>保存</small>　孔乙己 · 害怕</div></section></article><article data-title="孔乙己" data-mark="情绪分歧">
+            <b>孔乙己　#09</b>　<small>原文 [653, 668)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>孔乙己 · 中性</b>　接着自语，有些自嘲</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#10</b>　<small>原文 [746, 766)</small>　
+            
+            <p>初标　<b>掌柜 · 中性</b>　取下账板时提及欠款</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.4　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.5　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#11</b>　<small>原文 [790, 807)</small>　
+            
+            <p>初标　<b>喝酒的人 · 中性</b>　一位特定酒客说明缘由</p><section><div><small>版本 1.3　首轮</small><br>喝酒的众人 · 中性<br><small>保存</small>　喝酒的众人 · 中性</div><div><small>版本 1.4　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div><div><small>版本 1.5　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#12</b>　<small>原文 [811, 815)</small>　
+            
+            <p>初标　<b>掌柜 · 惊讶</b>　听闻变故后短促回应</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 惊讶<br><small>保存</small>　掌柜 · 惊讶</div><div><small>版本 1.4　首轮</small><br>掌柜 · 惊讶<br><small>保存</small>　掌柜 · 惊讶</div><div><small>版本 1.5　首轮</small><br>掌柜 · 惊讶<br><small>保存</small>　掌柜 · 惊讶</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#13</b>　<small>原文 [815, 856)</small>　
+            
+            <p>初标　<b>喝酒的人 · 中性</b>　接上文补充事由</p><section><div><small>版本 1.3　首轮</small><br>喝酒的众人 · 中性<br><small>保存</small>　喝酒的众人 · 中性</div><div><small>版本 1.4　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div><div><small>版本 1.5　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#14</b>　<small>原文 [856, 864)</small>　
+            
+            <p>初标　<b>掌柜 · 中性</b>　继续追问，后文可反证身份</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.4　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.5　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#15</b>　<small>原文 [864, 892)</small>　
+            
+            <p>初标　<b>喝酒的人 · 中性</b>　回答掌柜，讲述经过</p><section><div><small>版本 1.3　首轮</small><br>喝酒的众人 · 中性<br><small>保存</small>　喝酒的众人 · 中性</div><div><small>版本 1.4　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div><div><small>版本 1.5　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#16</b>　<small>原文 [892, 898)</small>　
+            
+            <p>初标　<b>掌柜 · 中性</b>　再次追问</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.4　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.5　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#17</b>　<small>原文 [898, 908)</small>　
+            
+            <p>初标　<b>喝酒的人 · 中性</b>　重复说明结果</p><section><div><small>版本 1.3　首轮</small><br>喝酒的众人 · 中性<br><small>保存</small>　喝酒的众人 · 中性</div><div><small>版本 1.4　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div><div><small>版本 1.5　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#18</b>　<small>原文 [908, 917)</small>　
+            
+            <p>初标　<b>掌柜 · 中性</b>　追问后果</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.4　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.5　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#19</b>　<small>原文 [917, 933)</small>　
+            
+            <p>初标　<b>喝酒的人 · 中性</b>　表示不知，引出掌柜停止发问</p><section><div><small>版本 1.3　首轮</small><br>喝酒的众人 · 中性<br><small>保存</small>　喝酒的众人 · 中性</div><div><small>版本 1.4　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div><div><small>版本 1.5　首轮</small><br>喝酒的人 · 中性<br><small>保存</small>　喝酒的人 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#20</b>　<small>原文 [1021, 1028)</small>　
+            
+            <p>初标　<b>孔乙己 · 中性</b>　先闻声，后见人，低声点单</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#21</b>　<small>原文 [1125, 1132)</small>　
+            
+            <p>初标　<b>孔乙己 · 中性</b>　看见伙计后重复点单</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 中性<br><small>保存</small>　孔乙己 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#22</b>　<small>原文 [1144, 1160)</small>　
+            
+            <p>初标　<b>掌柜 · 中性</b>　提醒欠款</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.4　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.5　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#23</b>　<small>原文 [1172, 1194)</small>　
+            
+            <p>初标　<b>孔乙己 · 悲伤</b>　叙述明确写出颓唐</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#24</b>　<small>原文 [1210, 1224)</small>　
+            
+            <p>初标　<b>掌柜 · 中性</b>　笑着调侃，无明显快乐</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.4　首轮</small><br>掌柜 · 喜悦<br><small>保存</small>　掌柜 · 喜悦</div><div><small>版本 1.5　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#25</b>　<small>原文 [1240, 1247)</small>　
+            
+            <p>初标　<b>孔乙己 · 悲伤</b>　无力辩解，恳求停止嘲弄</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div></section></article><article data-title="孔乙己" data-mark="待复核">
+            <b>孔乙己　#26</b>　<small>原文 [1247, 1264)</small>　
+            <span>待复核</span>
+            <p>初标　<b>掌柜 · 中性</b>　反问，承接上一轮</p><section><div><small>版本 1.3　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.4　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div><div><small>版本 1.5　首轮</small><br>掌柜 · 中性<br><small>保存</small>　掌柜 · 中性</div></section></article><article data-title="孔乙己" data-mark="">
+            <b>孔乙己　#27</b>　<small>原文 [1272, 1282)</small>　
+            
+            <p>初标　<b>孔乙己 · 悲伤</b>　低声掩饰伤情，羞惭恳求</p><section><div><small>版本 1.3　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div><div><small>版本 1.4　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div><div><small>版本 1.5　首轮</small><br>孔乙己 · 悲伤<br><small>保存</small>　孔乙己 · 悲伤</div></section></article><article data-title="剑来" data-mark="待复核">
+            <b>剑来　#01</b>　<small>原文 [37, 47)</small>　
+            <span>待复核</span>
+            <p>初标　<b>锦衣少年 · 中性</b>　院门传来的问话，由后续还价反推</p><section><div><small>版本 1.3　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.4　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.5　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div></section></article><article data-title="剑来" data-mark="情绪分歧">
+            <b>剑来　#02</b>　<small>原文 [191, 200)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>宋集薪 · 中性</b>　斜眼应答，带调侃</p><section><div><small>版本 1.3　首轮</small><br>宋集薪 · 愤怒<br><small>保存</small>　宋集薪 · 愤怒</div><div><small>版本 1.4　首轮</small><br>宋集薪 · 愤怒<br><small>保存</small>　宋集薪 · 愤怒</div><div><small>版本 1.5　首轮</small><br>宋集薪 · 愤怒<br><small>保存</small>　宋集薪 · 愤怒</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#03</b>　<small>原文 [208, 216)</small>　
+            
+            <p>初标　<b>锦衣少年 · 中性</b>　微笑询价，未明示喜悦</p><section><div><small>版本 1.3　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.4　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.5　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div></section></article><article data-title="剑来" data-mark="情绪分歧">
+            <b>剑来　#04</b>　<small>原文 [265, 273)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>宋集薪 · 中性</b>　翻白眼后报出夸张价格</p><section><div><small>版本 1.3　首轮</small><br>宋集薪 · 愤怒<br><small>保存</small>　宋集薪 · 愤怒</div><div><small>版本 1.4　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 愤怒</div><div><small>版本 1.5　首轮</small><br>宋集薪 · 愤怒<br><small>保存</small>　宋集薪 · 愤怒</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#05</b>　<small>原文 [287, 291)</small>　
+            
+            <p>初标　<b>锦衣少年 · 中性</b>　神态如常，简短同意</p><section><div><small>版本 1.3　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.4　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.5　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div></section></article><article data-title="剑来" data-mark="情绪改善">
+            <b>剑来　#06</b>　<small>原文 [315, 323)</small>　
+            <span>情绪改善</span>
+            <p>初标　<b>宋集薪 · 惊讶</b>　发觉对方当真，匆忙改价</p><section><div><small>版本 1.3　首轮</small><br>宋集薪 · 害怕<br><small>保存</small>　宋集薪 · 害怕</div><div><small>版本 1.4　首轮</small><br>宋集薪 · 惊讶<br><small>保存</small>　宋集薪 · 惊讶</div><div><small>版本 1.5　首轮</small><br>宋集薪 · 惊讶<br><small>保存</small>　宋集薪 · 惊讶</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#07</b>　<small>原文 [335, 342)</small>　
+            
+            <p>初标　<b>锦衣少年 · 中性</b>　揭示戏弄，语带揶揄</p><section><div><small>版本 1.3　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.4　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div><div><small>版本 1.5　首轮</small><br>锦衣少年 · 中性<br><small>保存</small>　锦衣少年 · 中性</div></section></article><article data-title="剑来" data-mark="情绪分歧">
+            <b>剑来　#08</b>　<small>原文 [375, 435)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>锦衣少年 · 中性</b>　转向另一人致谢</p><section><div><small>版本 1.3　首轮</small><br>锦衣少年 · 喜悦<br><small>保存</small>　锦衣少年 · 喜悦</div><div><small>版本 1.4　首轮</small><br>锦衣少年 · 喜悦<br><small>保存</small>　锦衣少年 · 喜悦</div><div><small>版本 1.5　首轮</small><br>锦衣少年 · 喜悦<br><small>保存</small>　锦衣少年 · 喜悦</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#09</b>　<small>原文 [460, 475)</small>　
+            
+            <p>初标　<b>锦衣少年 · 喜悦</b>　笑容明显，交代酬谢</p><section><div><small>版本 1.3　首轮</small><br>锦衣少年 · 喜悦<br><small>保存</small>　锦衣少年 · 喜悦</div><div><small>版本 1.4　首轮</small><br>锦衣少年 · 喜悦<br><small>保存</small>　锦衣少年 · 喜悦</div><div><small>版本 1.5　首轮</small><br>锦衣少年 · 喜悦<br><small>保存</small>　锦衣少年 · 喜悦</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#10</b>　<small>原文 [828, 845)</small>　
+            
+            <p>初标　<b>宋集薪 · 中性</b>　目送来人走远，转问旧事</p><section><div><small>版本 1.3　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div><div><small>版本 1.4　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div><div><small>版本 1.5　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#11</b>　<small>原文 [1175, 1194)</small>　
+            
+            <p>初标　<b>宋集薪 · 中性</b>　换话题说明去向</p><section><div><small>版本 1.3　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div><div><small>版本 1.4　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div><div><small>版本 1.5　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div></section></article><article data-title="剑来" data-mark="情绪分歧">
+            <b>剑来　#12</b>　<small>原文 [1203, 1210)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>陈平安 · 中性</b>　叹气并叮嘱，情绪含蓄</p><section><div><small>版本 1.3　首轮</small><br>陈平安 · 悲伤<br><small>保存</small>　陈平安 · 悲伤</div><div><small>版本 1.4　首轮</small><br>陈平安 · 中性<br><small>保存</small>　陈平安 · 悲伤</div><div><small>版本 1.5　首轮</small><br>陈平安 · 悲伤<br><small>保存</small>　陈平安 · 悲伤</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#13</b>　<small>原文 [1220, 1252)</small>　
+            
+            <p>初标　<b>宋集薪 · 中性</b>　半真半假的警告</p><section><div><small>版本 1.3　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div><div><small>版本 1.4　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div><div><small>版本 1.5　首轮</small><br>宋集薪 · 中性<br><small>保存</small>　宋集薪 · 中性</div></section></article><article data-title="剑来" data-mark="">
+            <b>剑来　#14</b>　<small>原文 [1288, 1326)</small>　
+            
+            <p>初标　<b>宋集薪 · 喜悦</b>　放声大笑并调侃，兼有讥讽</p><section><div><small>版本 1.3　首轮</small><br>宋集薪 · 喜悦<br><small>保存</small>　宋集薪 · 喜悦</div><div><small>版本 1.4　首轮</small><br>宋集薪 · 喜悦<br><small>保存</small>　宋集薪 · 中性</div><div><small>版本 1.5　首轮</small><br>宋集薪 · 喜悦<br><small>保存</small>　宋集薪 · 喜悦</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#01</b>　<small>原文 [0, 17)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>真水无香 · 中性</b>　首条聊天消息由后文交代发送者</p><section><div><small>版本 1.3　首轮</small><br>真水无香 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>真水无香 · 中性<br><small>保存</small>　真水无香 · 中性</div><div><small>版本 1.5　首轮</small><br>真水无香 · 中性<br><small>保存</small>　真水无香 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#02</b>　<small>原文 [33, 37)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　关系称谓</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>旁白<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#03</b>　<small>原文 [89, 93)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　叙述中强调的词语</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#04</b>　<small>原文 [106, 113)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>贝微微 · 惊讶</b>　看到意外消息后发问</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 惊讶<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　贝微微 · 惊讶</div><div><small>版本 1.5　首轮</small><br>贝微微 · 惊讶<br><small>保存</small>　贝微微 · 惊讶</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#05</b>　<small>原文 [119, 149)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>真水无香 · 中性</b>　表达歉意并提出补偿</p><section><div><small>版本 1.3　首轮</small><br>真水无香 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　真水无香 · 中性</div><div><small>版本 1.5　首轮</small><br>真水无香 · 中性<br><small>保存</small>　真水无香 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#06</b>　<small>原文 [163, 170)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>贝微微 · 中性</b>　有些尴尬，婉拒</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　贝微微 · 中性</div><div><small>版本 1.5　首轮</small><br>贝微微 · 中性<br><small>保存</small>　贝微微 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#07</b>　<small>原文 [343, 352)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>贝微微 · 中性</b>　直接回复安排</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　贝微微 · 中性</div><div><small>版本 1.5　首轮</small><br>贝微微 · 中性<br><small>保存</small>　贝微微 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#08</b>　<small>原文 [361, 367)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　叙述中的游戏角色名</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#09</b>　<small>原文 [381, 387)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　段首游戏角色名</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#10</b>　<small>原文 [638, 644)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　系统通告里提及的账号</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#11</b>　<small>原文 [645, 651)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　同一系统通告中另一账号</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#12</b>　<small>原文 [761, 796)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>雷神妮妮 · 惊讶</b>　聊天中连问朋友的变故</p><section><div><small>版本 1.3　首轮</small><br>雷神妮妮 · 惊讶<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　雷神妮妮 · 惊讶</div><div><small>版本 1.5　首轮</small><br>雷神妮妮 · 惊讶<br><small>保存</small>　雷神妮妮 · 惊讶</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#13</b>　<small>原文 [800, 804)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>贝微微 · 中性</b>　聊天框内的沉默回应，记为消息</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　贝微微 · 中性</div><div><small>版本 1.5　首轮</small><br>贝微微 · 中性<br><small>保存</small>　贝微微 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#14</b>　<small>原文 [810, 818)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>雷神妮妮 · 惊讶</b>　追问不敢相信的消息</p><section><div><small>版本 1.3　首轮</small><br>雷神妮妮 · 惊讶<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　雷神妮妮 · 惊讶</div><div><small>版本 1.5　首轮</small><br>雷神妮妮 · 惊讶<br><small>保存</small>　雷神妮妮 · 惊讶</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#15</b>　<small>原文 [822, 827)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>贝微微 · 中性</b>　简短确认</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　贝微微 · 中性</div><div><small>版本 1.5　首轮</small><br>贝微微 · 中性<br><small>保存</small>　贝微微 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 情绪分歧">
+            <b>微微一笑很倾城　#16</b>　<small>原文 [833, 875)</small>　
+            <span>恢复保存</span><span>情绪分歧</span>
+            <p>初标　<b>雷神妮妮 · 悲伤</b>　表达惋惜</p><section><div><small>版本 1.3　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　雷神妮妮 · 中性</div><div><small>版本 1.5　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　雷神妮妮 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#17</b>　<small>原文 [1001, 1005)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　对关系的称呼</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#18</b>　<small>原文 [1061, 1079)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>贝微微 · 愤怒</b>　在宿舍大声抱怨，直接抒发不满</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 愤怒<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　贝微微 · 悲伤</div><div><small>版本 1.5　首轮</small><br>贝微微 · 愤怒<br><small>保存</small>　贝微微 · 愤怒</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核">
+            <b>微微一笑很倾城　#19</b>　<small>原文 [1117, 1148)</small>　
+            <span>恢复保存</span><span>待复核</span>
+            <p>初标　<b>上铺室友 · 愤怒</b>　室友用枕头回应后打趣抱怨</p><section><div><small>版本 1.3　首轮</small><br>上铺室友 · 愤怒<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　上铺室友 · 愤怒</div><div><small>版本 1.5　首轮</small><br>上铺同学 · 愤怒<br><small>保存</small>　上铺同学 · 愤怒</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#20</b>　<small>原文 [1352, 1402)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>雷神妮妮 · 中性</b>　回到线上八卦</p><section><div><small>版本 1.3　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　雷神妮妮 · 中性</div><div><small>版本 1.5　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　雷神妮妮 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#21</b>　<small>原文 [1416, 1420)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　带调侃色彩的名词</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#22</b>　<small>原文 [1438, 1457)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>雷神妮妮 · 中性</b>　接续线上话题，试探开口</p><section><div><small>版本 1.3　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　雷神妮妮 · 中性</div><div><small>版本 1.5　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　雷神妮妮 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#23</b>　<small>原文 [1458, 1465)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>贝微微 · 中性</b>　追问尚未说完的内容</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　贝微微 · 中性</div><div><small>版本 1.5　首轮</small><br>贝微微 · 中性<br><small>保存</small>　贝微微 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存">
+            <b>微微一笑很倾城　#24</b>　<small>原文 [1486, 1533)</small>　
+            <span>恢复保存</span>
+            <p>初标　<b>雷神妮妮 · 中性</b>　解释猜测，略带调侃</p><section><div><small>版本 1.3　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　雷神妮妮 · 中性</div><div><small>版本 1.5　首轮</small><br>雷神妮妮 · 中性<br><small>保存</small>　雷神妮妮 · 中性</div></section></article><article data-title="微微一笑很倾城" data-mark="恢复保存 待复核 非发言">
+            <b>微微一笑很倾城　#25</b>　<small>原文 [1534, 1538)</small>　
+            <span>恢复保存</span><span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　喷水拟声，按非语言声响处理</p><section><div><small>版本 1.3　首轮</small><br>贝微微 · 惊讶<br><small>保存</small>　缺失</div><div><small>版本 1.4　首轮</small><br>缺失<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#01</b>　<small>原文 [38, 53)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　叹气后向女孩确认情况</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#02</b>　<small>原文 [63, 71)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　由后置提示确定</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#03</b>　<small>原文 [80, 95)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　递手机并提出建议</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="情绪改善">
+            <b>撒野　#04</b>　<small>原文 [141, 148)</small>　
+            <span>情绪改善</span>
+            <p>初标　<b>蒋丞 · 中性</b>　看见没有拨出的号码后疑问</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 惊讶<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#05</b>　<small>原文 [169, 176)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　插入叙述后接上同一发言</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#06</b>　<small>原文 [181, 185)</small>　
+            
+            <p>初标　<b>蒋丞 · 愤怒</b>　皱眉抱怨</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#07</b>　<small>原文 [213, 224)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　继续询问号码归属</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#08</b>　<small>原文 [261, 264)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　对电话发出招呼，确实有声</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="待复核">
+            <b>撒野　#09</b>　<small>原文 [269, 273)</small>　
+            <span>待复核</span>
+            <p>初标　<b>顾飞 · 中性</b>　电话另一端男声，后文证实为哥哥</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#10</b>　<small>原文 [282, 287)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　自报临时身份</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#11</b>　<small>原文 [299, 312)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　介绍情况，话未说完</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#12</b>　<small>原文 [313, 318)</small>　
+            
+            <p>初标　<b>顾飞 · 中性</b>　冷淡回应后挂断</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article><article data-title="撒野" data-mark="情绪分歧">
+            <b>撒野　#13</b>　<small>原文 [339, 346)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>蒋丞 · 中性</b>　转头问女孩</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#14</b>　<small>原文 [358, 372)</small>　
+            
+            <p>初标　<b>蒋丞 · 愤怒</b>　明言失去耐心</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div></section></article><article data-title="撒野" data-mark="待复核 非发言">
+            <b>撒野　#15</b>　<small>原文 [400, 403)</small>　
+            <span>待复核</span><span>非发言</span>
+            <p>初标　<b>旁白</b>　女孩写下的单字，未出声</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　顾淼 · 中性</div><div><small>版本 1.4　首轮</small><br>旁白<br><small>保存</small>　旁白</div><div><small>版本 1.5　首轮</small><br>旁白<br><small>保存</small>　旁白</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#16</b>　<small>原文 [414, 423)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　看懂后回应</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#17</b>　<small>原文 [468, 472)</small>　
+            
+            <p>初标　<b>顾飞 · 中性</b>　接起第二通电话</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#18</b>　<small>原文 [482, 493)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　说明与女孩的关系</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#19</b>　<small>原文 [494, 500)</small>　
+            
+            <p>初标　<b>顾飞 · 中性</b>　冷淡玩笑，再次挂断</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#20</b>　<small>原文 [514, 519)</small>　
+            
+            <p>初标　<b>蒋丞 · 愤怒</b>　叙述明确写出想砸手机</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#21</b>　<small>原文 [536, 542)</small>　
+            
+            <p>初标　<b>蒋丞 · 愤怒</b>　承接怒意，催问姓名</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div></section></article><article data-title="撒野" data-mark="情绪改善">
+            <b>撒野　#22</b>　<small>原文 [594, 604)</small>　
+            <span>情绪改善</span>
+            <p>初标　<b>蒋丞 · 中性</b>　短信单独一行，按人物通信计入</p><section><div><small>版本 1.3　首轮</small><br>旁白<br><small>保存</small>　旁白</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="情绪分歧">
+            <b>撒野　#23</b>　<small>原文 [628, 639)</small>　
+            <span>情绪分歧</span>
+            <p>初标　<b>蒋丞 · 中性</b>　接听回电时讽刺回应</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#24</b>　<small>原文 [640, 647)</small>　
+            
+            <p>初标　<b>顾飞 · 中性</b>　先道歉</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#25</b>　<small>原文 [651, 675)</small>　
+            
+            <p>初标　<b>顾飞 · 中性</b>　继续询问地点</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#26</b>　<small>原文 [676, 692)</small>　
+            
+            <p>初标　<b>蒋丞 · 中性</b>　回答地点</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 中性<br><small>保存</small>　蒋丞 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#27</b>　<small>原文 [698, 717)</small>　
+            
+            <p>初标　<b>蒋丞 · 愤怒</b>　皱眉催促，显出不耐烦</p><section><div><small>版本 1.3　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.4　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div><div><small>版本 1.5　首轮</small><br>蒋丞 · 愤怒<br><small>保存</small>　蒋丞 · 愤怒</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#28</b>　<small>原文 [718, 728)</small>　
+            
+            <p>初标　<b>顾飞 · 中性</b>　回应并致谢</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article><article data-title="撒野" data-mark="">
+            <b>撒野　#29</b>　<small>原文 [733, 761)</small>　
+            
+            <p>初标　<b>顾飞 · 中性</b>　接着说明接人安排</p><section><div><small>版本 1.3　首轮</small><br>顾淼的哥哥 · 中性<br><small>保存</small>　顾淼的哥哥 · 中性</div><div><small>版本 1.4　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div><div><small>版本 1.5　首轮</small><br>电话那头的男声 · 中性<br><small>保存</small>　电话那头的男声 · 中性</div></section></article></main><script>
+const el=id=>document.getElementById(id),cards=document.querySelectorAll('article');
+function filter(){let n=0;const b=el('book').value,t=el('tag').value;for(const c of cards){
+ c.hidden=Boolean((b&&b!==c.dataset.title)||(t&&!c.dataset.mark.split(' ').includes(t)));if(!c.hidden)n++;
+}el('total').textContent=n+' 项'}
+for(const k of ['book','tag'])el(k).onchange=filter;
+filter();
+</script></html>

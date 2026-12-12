@@ -1,0 +1,31 @@
+{
+  "project_id": "44a4e915ed4444e4a37345cb7d0cf7a9",
+  "chapter_id": "580ba9660e80427385bfbabbeb2e0785",
+  "roles": [
+    {
+      "character_id": "9791109be72e4abeaca092c8585ce7b0",
+      "name": "旁白",
+      "kind": "narrator",
+      "voice_id": "narrator"
+    },
+    {
+      "character_id": "8e4e5cebd9db427682171a0e84d0d8c1",
+      "name": "张三",
+      "kind": "person",
+      "voice_id": "aishell_ssb1020"
+    },
+    {
+      "character_id": "cb09f21f88f14610911a0324980b682c",
+      "name": "李四",
+      "kind": "person",
+      "voice_id": "aishell_ssb0863"
+    }
+  ],
+  "since_version": 1,
+  "script_version": 2,
+  "changed_segment_ids": [
+    "3b19a3aa54d2406a88df1eaeffec66fb"
+  ],
+  "invalidated_segment_ids": [],
+  "changed_position": 1
+}
