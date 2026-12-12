@@ -2,11 +2,14 @@
 
 B 模块使用本地 Fun-CosyVoice3-0.5B，负责角色声音档案、逐句配音、生成队列、质检后的重试及 WAV/MP3 导出。
 
+**D 首次整合请先看 [Windows 部署指南](DEPLOY.md)。** 仓库已带 5 份参考录音。D 需要在整合电脑上另装 CosyVoice 源码、模型权重和 Python 环境。部署后，D 的后端通过 `http://127.0.0.1:8001` 调用同机的 B 服务，B 同学的电脑可以关机。
+
 ## 目录结构
 
 ```text
 member2/
 ├── README.md
+├── DEPLOY.md                          # D 从零安装、下载模型、启动和验收
 ├── 联调说明.md                         # A 的剧本输入、C 的候选读取与质检回写
 ├── demo/
 │   ├── four-voice-baseline.mp3          # 四个音色朗读同一句台词的成品

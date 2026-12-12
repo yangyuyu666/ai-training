@@ -2,7 +2,7 @@
 
 ## 本机运行
 
-在项目根目录用现有 Miniconda 环境启动。需要 Python 3.10、CUDA 版 torch 和 torchaudio 2.3.1、CosyVoice 及 Matcha-TTS 子模块、Fun-CosyVoice3-0.5B 权重，以及 PATH 中的 FFmpeg。
+首次安装请先按 [D 的 Windows 部署指南](../DEPLOY.md) 下载源码和权重、配置依赖并验收。下文的工作目录均为团队仓库的 `member2/`。需要 Python 3.10、CUDA 版 torch 和 torchaudio 2.3.1、CosyVoice 及 Matcha-TTS 子模块、Fun-CosyVoice3-0.5B 权重，以及 PATH 中的 FFmpeg。
 
 复现版本为 CosyVoice `074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc`、Matcha-TTS `dd9105b34bf2be2230f4aa1e4769fb586a3c824e`、[Fun-CosyVoice3-0.5B-2512 权重](https://modelscope.cn/models/FunAudioLLM/Fun-CosyVoice3-0.5B-2512)。原始权重文件摘要见 `model.sha256`，Windows CUDA 12.1 依赖见 `requirements.win-cu121.lock.txt`。重装旧版 Whisper 时，将构建依赖约束为 `setuptools<81`（pip 的 `--build-constraint`），运行环境也保留锁定的 setuptools 版本。
 
@@ -18,7 +18,7 @@ $env:COSYVOICE_LOW_MEMORY = '1'
 
 模型目录可通过 `VOICE_BACKEND_MODEL` 设置。默认使用本地权重并在首个任务时加载。低内存模式使用本机 CosyVoice 副本中的可选改动，先打开 CPU 音频 tokenizer，再加载 PyTorch 模型。该模式可读取分离权重的 tokenizer 格式。WeText 下载失败时 CosyVoice 会降级，含数字、日期等的文本宜在剧本侧先写明读法。
 
-重新检出 CosyVoice 后，从项目根目录用 `git -C CosyVoice apply ../voice_backend/cosyvoice-low-memory.patch` 恢复低内存改动。若需要重新生成分离文件，使用该环境在模型目录运行下面的 Python 代码。当前机器已经生成过这两个文件。
+重新检出未打补丁的 CosyVoice 后，从 `member2/` 用 `git -C CosyVoice apply ../voice_backend/cosyvoice-low-memory.patch` 恢复低内存改动。若需生成分离文件，使用该环境在模型目录运行下面的 Python 代码。仅在两个输出文件均不存在时执行一次，保留原始 ONNX 文件。
 
 ```python
 import onnx
