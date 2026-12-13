@@ -1,0 +1,10 @@
+{
+  "segment_id": "official_demo_speaker1_b",
+  "character_id": "speaker1",
+  "audio_path": "../data/raw/speaker1_b_cn_16k.wav",
+  "voice_profile_version": "official-examples-v1.0.0",
+  "references": {
+    "speaker1": ["../data/raw/speaker1_a_cn_16k.wav"],
+    "speaker2": ["../data/raw/speaker2_a_cn_16k.wav"]
+  }
+}

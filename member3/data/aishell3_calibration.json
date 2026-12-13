@@ -1,0 +1,1606 @@
+{
+  "source": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/f20d5db4a31fe779ef07bb1af4ea92da5c786622/",
+  "seed": 20261212,
+  "records": [
+    {
+      "path": "train/wav/SSB0379/SSB03790078.wav",
+      "speaker": "SSB0379",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "81c1fa42c58e0f6771807847b2ccfe755f45cec709c0640107935c2506605629",
+      "sha256": "2ff7ce698659dca4b2845a50d7295a56bcc9079576a7983f7f54bd065ca30e81"
+    },
+    {
+      "path": "train/wav/SSB0379/SSB03790044.wav",
+      "speaker": "SSB0379",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "31af89a952376f05d11dbd5893e3c1e79a8345df7c9be8090e711b392456cf9a",
+      "sha256": "600883d07ab0b581f4b1e86daa35c5b7830fc99536f203393fda6c14a8904049"
+    },
+    {
+      "path": "train/wav/SSB0379/SSB03790087.wav",
+      "speaker": "SSB0379",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "71967aee69a130a9d61d1d8c5ccf79d23b9b4994a8a2b841d593fc70ed96ce6b",
+      "sha256": "cf9216cd040b130c33c0581af94af353b3296e4310a80f3b6b926325350cc558"
+    },
+    {
+      "path": "train/wav/SSB0379/SSB03790086.wav",
+      "speaker": "SSB0379",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "e042e45d57e67edc26c952df00968248ec1687079b5c087da07b5698a693e789",
+      "sha256": "21d036590ea6aac82818e66395bb611a237874010a28b9db5e78f95b74394202"
+    },
+    {
+      "path": "train/wav/SSB0379/SSB03790025.wav",
+      "speaker": "SSB0379",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "51bffc51e77f55586de44bef1ca44cddc98502f13fba60bef8c429e0be6dea19",
+      "sha256": "2566ced7edc1deb1ec04abc470171204ac40e88cdae97ba79604f3776e73c506"
+    },
+    {
+      "path": "train/wav/SSB0379/SSB03790054.wav",
+      "speaker": "SSB0379",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "baa14f577c88bd608fed4391c4f63545533decc0ac02164857467237f83befbf",
+      "sha256": "bf6cb96e96c474dde73117e7c49fc1765c4cd74bbeb14c003923ee22800ce42a"
+    },
+    {
+      "path": "train/wav/SSB0393/SSB03930004.wav",
+      "speaker": "SSB0393",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "3efbe4ad1dfc928de34e976474cdc6f8567e6ac2b5e686430d6bc2622bbab288",
+      "sha256": "ff1a719b702096de4eb950cc0e0ece9145e2f4c8fe6a79b406cd270bb5ee0829"
+    },
+    {
+      "path": "train/wav/SSB0393/SSB03930012.wav",
+      "speaker": "SSB0393",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "b5e4d0fdd8a3623ae17a0788ebeaa5340dce19093564a641f0d721d058cd1d24",
+      "sha256": "7ace844a989e48b7e3ea413221105b412e2c9fd541d44b1b07b264a2de47c140"
+    },
+    {
+      "path": "train/wav/SSB0393/SSB03930003.wav",
+      "speaker": "SSB0393",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "f657c0606d70cf4e8ff01a2482b4ceb9de8f7ca81ed1ee6ca4f0c0ad7cc39234",
+      "sha256": "acf581d5514607ed170c5b54d18db6f9343737d6122b3a3b1692f8aa4f122ed3"
+    },
+    {
+      "path": "train/wav/SSB0393/SSB03930042.wav",
+      "speaker": "SSB0393",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "d912cabf952086cc965ae15f2027580034563063fe4a2919b4fed01ce4101f19",
+      "sha256": "71284d133012a23251117f5e4bbe31990e7f631b6a0a404e3107768be28e25a6"
+    },
+    {
+      "path": "train/wav/SSB0393/SSB03930017.wav",
+      "speaker": "SSB0393",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "f933cdf6257ba78dbad80f46684c7be6e753bc41cc33f09a423f1778a8b909f6",
+      "sha256": "dc4323ab1127ef044c0863b21ddd0989e73c7dc12617033e41430d8109519d07"
+    },
+    {
+      "path": "train/wav/SSB0393/SSB03930094.wav",
+      "speaker": "SSB0393",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "3edfec8566bd73cc10f2ac31a8f8710d509df7d243235322cc7e9f3981293557",
+      "sha256": "e6cd182f1ad34f6a5c6b366c3bdfafe9b7aca30368333e86bfc6d67e9e81c2e4"
+    },
+    {
+      "path": "train/wav/SSB0382/SSB03820097.wav",
+      "speaker": "SSB0382",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "3a825476ad9e83065a4b5a82a148c942251bda4d898843e5e65606fd360c12a8",
+      "sha256": "d40cd5c9775ccc67b498c1cd173faf52fd11fc3699b683afe0e5a77a25db80bf"
+    },
+    {
+      "path": "train/wav/SSB0382/SSB03820069.wav",
+      "speaker": "SSB0382",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "b08431edf7c0d309cda1105c9a6f3a90858799883b95b1d16040c457d0064980",
+      "sha256": "b62d582a93bee174e1bdcf50ed5d6e072cab68cc3e7472f4df1195345e0e65f3"
+    },
+    {
+      "path": "train/wav/SSB0382/SSB03820035.wav",
+      "speaker": "SSB0382",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "54f2629bc5acc092a8d595c09fcfc7a5ce9c7f8ad5f353cf08102629f0ba46a9",
+      "sha256": "03d5def5a501df003de935dab5adeeda48544622167efca995d9bcc3d941782f"
+    },
+    {
+      "path": "train/wav/SSB0382/SSB03820100.wav",
+      "speaker": "SSB0382",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "ceaae0b172a67d5dcd9827bc5638942f2e20ff32d3a9ed4b0d62ff6abf80df6f",
+      "sha256": "066363df0877ff4b4ee4b9138d70666e883385b55913cd989d4ddbbe199d100e"
+    },
+    {
+      "path": "train/wav/SSB0382/SSB03820008.wav",
+      "speaker": "SSB0382",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "24d066e6bae63bc4d3acca967d56e99541babdc4636c08d840bda25bf394de18",
+      "sha256": "b8c19ca9995e01fd020cb75ce618fcef645ba25aa8bef3c2e73b181a8f12f5f2"
+    },
+    {
+      "path": "train/wav/SSB0382/SSB03820021.wav",
+      "speaker": "SSB0382",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "67901adec19c2d0e490a2bc22ffc88c746e5fcfa7bd04befd1c67d685b5c478b",
+      "sha256": "82fc0701545a9cb18699c46fd94863945fd1e7686f3b4125e799a1108a0324eb"
+    },
+    {
+      "path": "train/wav/SSB0122/SSB01220089.wav",
+      "speaker": "SSB0122",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "d5d2a6442a81f5b380cb83c2753a2999b192460c93cebee474b364e508425686",
+      "sha256": "f8d51e664b041cb84953e09a6e24883758dbdc9f1591e52fa508ff70a65e4544"
+    },
+    {
+      "path": "train/wav/SSB0122/SSB01220057.wav",
+      "speaker": "SSB0122",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "cacbf5ec6567a188cc72a422102c5c47e160cccc35ba4a3361771a2cfa08fa90",
+      "sha256": "0c976594f27aa8f920eeab3da6fba47467f2539d09d00c75f535266ed1be4067"
+    },
+    {
+      "path": "train/wav/SSB0122/SSB01220012.wav",
+      "speaker": "SSB0122",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "b3f8baf1703ebbe02ae5c910aa2198371fbe703d6017736f01eb3a7a7a9c7957",
+      "sha256": "5c633fabdef9897fe3e1f6c9e1ae028aeae215a80d30150b5d23fa73f5ce862d"
+    },
+    {
+      "path": "train/wav/SSB0122/SSB01220035.wav",
+      "speaker": "SSB0122",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "a737cc3228c1226ba9fbcbc88cf2caa0ab39d0cbfeeb23456c808218c6ba4779",
+      "sha256": "06dc78cee63c8fe7df376a5a0803bbd83d77f30310e7b7968ddcb4ef3b05882d"
+    },
+    {
+      "path": "train/wav/SSB0122/SSB01220068.wav",
+      "speaker": "SSB0122",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "e60c04dcd54cf67828a83b07fa0efe9cc5797289383a6c71bff208f8e68ff3a4",
+      "sha256": "f8c9819421618773d85e9d6ae24aa80dae2e36351a1e8c0116d7ac8c63c9191c"
+    },
+    {
+      "path": "train/wav/SSB0122/SSB01220015.wav",
+      "speaker": "SSB0122",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "262ea9f2bb7de2da9c29e2ef8862d98d84ad7d4f0479408a6dbc645ba383143e",
+      "sha256": "c115124e6c68c7da597490724bd366fa7834d0a0a41253ff8b495c501996acba"
+    },
+    {
+      "path": "train/wav/SSB0267/SSB02670006.wav",
+      "speaker": "SSB0267",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "be6e80a2716bc9bfc3cf8d97b185f1e739716601d4c0403d84cae776fe191af0",
+      "sha256": "ec9bb65b83ecc1822ca647807b0907b76905f411a38e46f98e2b8cb4706839e4"
+    },
+    {
+      "path": "train/wav/SSB0267/SSB02670093.wav",
+      "speaker": "SSB0267",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "96c016bdf03852622624cdee6940694c9106cc04554f27138fde26650548cfef",
+      "sha256": "1e390e843b47a1facabef825def0e2b4de98608147cb96dfd8bcdb23aa3e0bc3"
+    },
+    {
+      "path": "train/wav/SSB0267/SSB02670060.wav",
+      "speaker": "SSB0267",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "096f2cedc679c149ed6f9105b2643ab01127e61bead67e6b1482558fdc506bae",
+      "sha256": "8790be82a08be7bb8c3fd71f25adf9bd37e8ce962f0f1c4c80e86951652ab781"
+    },
+    {
+      "path": "train/wav/SSB0267/SSB02670108.wav",
+      "speaker": "SSB0267",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "ef8212db34cea7d382f7c8c1dd668ffc8eeee7e78df1df91967e7158f28088f2",
+      "sha256": "893660bc9cd93166359d278a21fcaa382bdecae396958b338ad970c3c9f0006a"
+    },
+    {
+      "path": "train/wav/SSB0267/SSB02670087.wav",
+      "speaker": "SSB0267",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "20273390b04d7c4fd324816c1696bba5a3a3aa73968ab4b0dacbcbeadb5cafa2",
+      "sha256": "519eb5571fbf3bcaadbc19e6276c4620d43847505b46e43e9169298a44542496"
+    },
+    {
+      "path": "train/wav/SSB0267/SSB02670066.wav",
+      "speaker": "SSB0267",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "917868a96c885345ec2328bac44f0bf09678b0ea8c6b577b65392ffc93c45fab",
+      "sha256": "326d2115b92aeee7c36f0ee89235a69677b80452acea950f101d0fcdd7220e07"
+    },
+    {
+      "path": "train/wav/SSB0671/SSB06710080.wav",
+      "speaker": "SSB0671",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "70c76849ce25f27d4aa6f58fa978f7500522d91be206e05b8f5cdfee308609c0",
+      "sha256": "1e246d8f6e440b68119a3bcdc848030bfa27a2c19a50a5f99593375b3305d5ae"
+    },
+    {
+      "path": "train/wav/SSB0671/SSB06710095.wav",
+      "speaker": "SSB0671",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "a7f29433339707da8ca374536926db3b3476c1e5d083c42d750c975d18c78861",
+      "sha256": "6e6de5affaee93f9664480ca6e9b78228539ed75ccb00dec6fef7b4d8b30131d"
+    },
+    {
+      "path": "train/wav/SSB0671/SSB06710024.wav",
+      "speaker": "SSB0671",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "eec427ead093545f1abcee5f19da9d065ac7f08a3b1eb06b7664aeec54b7d66b",
+      "sha256": "275a1a31c7b287c9cfc1521bf2405719367153ee49e4e29f3c9f6e9f5689dc24"
+    },
+    {
+      "path": "train/wav/SSB0671/SSB06710053.wav",
+      "speaker": "SSB0671",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "7a7ccb30d1915b395cc9c98dc6ee71e31b0ff7e6290b02f446be653aa4e5b2b8",
+      "sha256": "e49bfbe5ebb0945413ff442e3763d6ec557a7fcb3c1e654bdc6be9102a602268"
+    },
+    {
+      "path": "train/wav/SSB0671/SSB06710092.wav",
+      "speaker": "SSB0671",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "c1a971f74318edb3e3078320d3aab9eb1a8ec514df9e0007fca673e53472c205",
+      "sha256": "8f0b07de2a4bd72c64675af6107c69abbf9d409b4af2d37fedcfbe1d1e4162fe"
+    },
+    {
+      "path": "train/wav/SSB0671/SSB06710021.wav",
+      "speaker": "SSB0671",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "99882935cfa95bad9c53e936886417de6156b457f131ac2f8014a3f94105854a",
+      "sha256": "7ca24bd34e3488ce3c2f26ac6480cae66fd1b374efa74e337b9d57a33e54d975"
+    },
+    {
+      "path": "train/wav/SSB0748/SSB07480024.wav",
+      "speaker": "SSB0748",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "e2b4eef87745b11c2e59dc524274a548a0257d17b9fb4a42a78ea5a72ffd2ae8",
+      "sha256": "eea079c53e021f9a031489a5ff9f00a5e18d10f3002a26c8863bdb8a1233cea3"
+    },
+    {
+      "path": "train/wav/SSB0748/SSB07480008.wav",
+      "speaker": "SSB0748",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "c50bb337c3c9b4dc50a5c70300c6b152b31f00fcab8bb753da12ae9854998eed",
+      "sha256": "e05e47576aefe3fa82e4a84a4ccd1f7d4b0b040b0c3be0974abe8f4c96df525b"
+    },
+    {
+      "path": "train/wav/SSB0748/SSB07480051.wav",
+      "speaker": "SSB0748",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "6f66f95ffa108f77abd397a31230b8d1193d3c80f3bec213f0dbf2ba77d8a35b",
+      "sha256": "877e68d782d219810887f06da1c04202779fbbf58ba36a627f5a15eda43874cf"
+    },
+    {
+      "path": "train/wav/SSB0748/SSB07480031.wav",
+      "speaker": "SSB0748",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "13db8baac7dd445886134b6d659ba0c8a2c957411ca50996d13bc6672bbb5179",
+      "sha256": "78c0ca74b2440b739c9a0c3c9800b53c6dd1f4cc0a75107a1363ca354033dd4e"
+    },
+    {
+      "path": "train/wav/SSB0748/SSB07480037.wav",
+      "speaker": "SSB0748",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "5712f4f00b41234f46119f2472e168a6b4ea33aad6f611f1e8b2e7063b8106e0",
+      "sha256": "dbdd26f8bdfa119cf632562072ed467e2bf8861ecba5ba58bd2d38336697cccd"
+    },
+    {
+      "path": "train/wav/SSB0009/SSB00090081.wav",
+      "speaker": "SSB0009",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "96a069113cd404d39b3fd58b6d89d61ecd71093f845c85278a445d40f48e7ddf",
+      "sha256": "c1364ba2f9f936a9457b9eae6d5ba9f22740453e1dabcbeb0a8e365bba4c3ca7"
+    },
+    {
+      "path": "train/wav/SSB0009/SSB00090040.wav",
+      "speaker": "SSB0009",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "b2f782874a9fdab75053a2194245b07ddcec7e8367e0a3020a15e81347492aca",
+      "sha256": "108435b33b5c9e6ae46ee87b4853fd21f281872152bdb29c87413cfa019b0614"
+    },
+    {
+      "path": "train/wav/SSB0009/SSB00090034.wav",
+      "speaker": "SSB0009",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "338905781b3b97cd26d27d02622c1444209b8055681249968e74dfe25e6e659a",
+      "sha256": "09084dbb86783538889839a8925214caa05dd95192bd5cd3b87a95576dcf782b"
+    },
+    {
+      "path": "train/wav/SSB0009/SSB00090047.wav",
+      "speaker": "SSB0009",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "465f1b268fc71ef0f1da744acbd67f7ef392bcdd94ae90a5aae57c07d5566d54",
+      "sha256": "6089ba82136f61b0c74c85076c66ea675be3030cf862f84f16a068df954a6e0e"
+    },
+    {
+      "path": "train/wav/SSB0009/SSB00090091.wav",
+      "speaker": "SSB0009",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "6bddf20353c9bad05f6ab811fe83b0673936a560d2ec28eccbf2dd523f4e3eba",
+      "sha256": "7921e2216c9a77280b2a22a3b9e61f8c1b0172a5564b261bc462d22f2816e850"
+    },
+    {
+      "path": "train/wav/SSB0080/SSB00800026.wav",
+      "speaker": "SSB0080",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "3b8f7048269f7091a7a202b0fdf1816c6fef0b0ea493342fa7646e570f7068f8",
+      "sha256": "817681c00b11e16d07deb456ec3e11aac6d90677b5a930b44df26d7f0c08d3f8"
+    },
+    {
+      "path": "train/wav/SSB0080/SSB00800075.wav",
+      "speaker": "SSB0080",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "ced7370d77546638a479f988d3f2986738996f7730f119f8e74880bce1d50a3e",
+      "sha256": "933b6cce90c24fb76466ae95493631ef47d1c5dbf2fb7f1fa64fe7dac6aefd00"
+    },
+    {
+      "path": "train/wav/SSB0080/SSB00800013.wav",
+      "speaker": "SSB0080",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "fb411dc21cd094355b01eacc7803d809310dce757db7f3bfabbf998c8a211423",
+      "sha256": "442c3d093d815910fcc1e2f397cce62fc0731cbf23ad852f1cee06bbbaf6d314"
+    },
+    {
+      "path": "train/wav/SSB0080/SSB00800051.wav",
+      "speaker": "SSB0080",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "6b650117879af9863b3fdc23b131d476333d26e1060f3998b0151aa18b828cb2",
+      "sha256": "462cc4fb0ffed9ce717d93585d9fc5fc3af6ccaab863409ed7ec40fe30c4d74e"
+    },
+    {
+      "path": "train/wav/SSB0080/SSB00800052.wav",
+      "speaker": "SSB0080",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "a1fc3d2567bbdef18d293afaf8e3732aef1ccd3c36cc4ce43d2f7d23d6e82f90",
+      "sha256": "ed3eff3bfe1b088fed6dd8fe28e53d4bbb37747fea6d1e639227a43bd1eb7ed4"
+    },
+    {
+      "path": "train/wav/SSB0080/SSB00800019.wav",
+      "speaker": "SSB0080",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "bb396256dff882c05df4e609dd1e0fc3bce0315caad5d82860a323466c05bcf3",
+      "sha256": "f5fb87aa4a55a4310086544627aea9fd41c6461448df0a49f69abae7029dc016"
+    },
+    {
+      "path": "train/wav/SSB0193/SSB01930022.wav",
+      "speaker": "SSB0193",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "2237808e4a83661f309cb790aec4f10205d59dc5f1dbcf4081fa2ceebc5f0f53",
+      "sha256": "dd90afc1c05bd844544ac3cd2bc5f35a0c0d4408bf415cddf6c3fd6dbb51832e"
+    },
+    {
+      "path": "train/wav/SSB0193/SSB01930090.wav",
+      "speaker": "SSB0193",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "fcdf60041356a49124f74b0ec48e615993837562613ff619dca9e95522972515",
+      "sha256": "661acb961ecd27b8680cf32dc4551594a4e4d22253d1dfd565c77071962dd87c"
+    },
+    {
+      "path": "train/wav/SSB0193/SSB01930046.wav",
+      "speaker": "SSB0193",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "05a88f506a6cdfbdef0bcc374e5e08294b4953500cca33bb1fc0405beb4c31c4",
+      "sha256": "40d1d24c58981a95e6885da628de64e4d746c3f5917b03f8fc5c6c0c7d21bceb"
+    },
+    {
+      "path": "train/wav/SSB0193/SSB01930054.wav",
+      "speaker": "SSB0193",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "3e426e272f77ef16c5fce491dd6d557cf39f424e54679212eb795db0c1f9beee",
+      "sha256": "b9ea7b2fdc9bc8968953b94b5b6b6132887a6a90ab546f1078960d2906c3d0af"
+    },
+    {
+      "path": "train/wav/SSB0193/SSB01930105.wav",
+      "speaker": "SSB0193",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "642026936750c106bd9a1060667c17cd5fb7dd4e24fce71fe7ea35560625497e",
+      "sha256": "e3dc5f83fe1239247e611da98298a0f0909cbca6c297377b44d20ac3fe202f6a"
+    },
+    {
+      "path": "train/wav/SSB0193/SSB01930059.wav",
+      "speaker": "SSB0193",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "d6b4e29b1c0d235ce7cc137c81937887616668282a2ae3dbf6f448c664e7eb94",
+      "sha256": "d62638a0f043083abd63e36c6651206d5b383d558499e0ea94b80a68d327390b"
+    },
+    {
+      "path": "train/wav/SSB0502/SSB05020074.wav",
+      "speaker": "SSB0502",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "db148daf718d9c11ca75e22e6873ff7b6df84422e1261e8bc18a03883d685310",
+      "sha256": "211d0b11ba2d50a84c53a7ac5f8ca3762a5df985b20bcd6f8eb5b8dd16b66707"
+    },
+    {
+      "path": "train/wav/SSB0502/SSB05020018.wav",
+      "speaker": "SSB0502",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "7783a31a5c4f3172d512016bb38600721c4c3c2dcdd8977e2d8a7ddc2649f1a2",
+      "sha256": "72e1857c6f1ce9ac0de0803c48af8932dae63b241b9c1e05d2f0a0d57eff50fb"
+    },
+    {
+      "path": "train/wav/SSB0502/SSB05020022.wav",
+      "speaker": "SSB0502",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "c13160cdd686086fa33f4be46cfbf51b239614092c4e18bce5342a1a64be4bf5",
+      "sha256": "570fd37f3c3f5653f2f557246cf1e57c60cfbe937d6eb745300fd580f34ef506"
+    },
+    {
+      "path": "train/wav/SSB0502/SSB05020069.wav",
+      "speaker": "SSB0502",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "61182e8249fab80156e74b4a2304f3086f6bc3c846eebeb3d84179b5f9003086",
+      "sha256": "d8da85c259a4f01921cfb96b43c79866331b059dc616348d40be29173d16d3aa"
+    },
+    {
+      "path": "train/wav/SSB0502/SSB05020012.wav",
+      "speaker": "SSB0502",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "21ff8f930e6856f2d0b3b64829c40f361ac53a45418fa4e5266edd4d5d442dc5",
+      "sha256": "220293ae1d0cffb75e56eec3868848792913fbe2ee90c593ce5bf93e1dd2f94e"
+    },
+    {
+      "path": "train/wav/SSB0502/SSB05020068.wav",
+      "speaker": "SSB0502",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "86ccbcdb9b9a37bf258f3f6ac03b0715adfcc55cc34411baa40586ff5cae5eea",
+      "sha256": "74efd71130aed24004c16b3ae51cb6e15becc0a919f643090a6fceedd79d34df"
+    },
+    {
+      "path": "train/wav/SSB0632/SSB06320066.wav",
+      "speaker": "SSB0632",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "f76d06dc8e453011e32b94468d42b431dee2810cc452e4b57f0f57c1d589b184",
+      "sha256": "0ab6fbc498a78964b4bf4555bf5d851d1d798fb6091bffad7c54aa08c03b3d00"
+    },
+    {
+      "path": "train/wav/SSB0632/SSB06320084.wav",
+      "speaker": "SSB0632",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "884aac66c235310a7b4b6fa5b44d9ebf5006010aaeabe77efd5084745b681a6b",
+      "sha256": "dba77577a155039f674123907c8609621f852ac5adf155883e83da1e815f976d"
+    },
+    {
+      "path": "train/wav/SSB0632/SSB06320093.wav",
+      "speaker": "SSB0632",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "e7979ef4b3a1c442a446c1888522b2af0c7145ee43afc6bdadf01c78dff97226",
+      "sha256": "60a2ad3b6339f3d3e8b32e10eeef41b554034e92772721ff44fdb586cf5317d7"
+    },
+    {
+      "path": "train/wav/SSB0632/SSB06320057.wav",
+      "speaker": "SSB0632",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "98e924548793cbf2d0d6939b8adef6e43cbf3e24a667e18862fa1df5b0641594",
+      "sha256": "8b118ab2e1a36de84cae958ce49cf9da467008f9a8277f005a68acb49a01d8ee"
+    },
+    {
+      "path": "train/wav/SSB0632/SSB06320060.wav",
+      "speaker": "SSB0632",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "2d3ed103ef7f87b37d5a7f58cfb36c4fed6e1e156f0533eaae0ed2027d7b8c71",
+      "sha256": "97740c8ced066d00a4c253ee22e9981c63b93875bcadab27521d7a69a717c01e"
+    },
+    {
+      "path": "train/wav/SSB0632/SSB06320101.wav",
+      "speaker": "SSB0632",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "90518c9e16479ae8352fb80b772f2dd480bae1d41a8b92ff16254733ce5fb5de",
+      "sha256": "15b1282e8f8aba909487ff08806b360f4598c3ca08c249811c99d782fc362d21"
+    },
+    {
+      "path": "train/wav/SSB0339/SSB03390062.wav",
+      "speaker": "SSB0339",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "7c236e4fe7b5b47e14e204f368b052caf67b521f0534185b0a1ff2de5685d468",
+      "sha256": "a3e925d29ab2eb31077086c4964444c13167fd85a87cb6fb533f2b30b652b802"
+    },
+    {
+      "path": "train/wav/SSB0339/SSB03390083.wav",
+      "speaker": "SSB0339",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "02c6e6843804f2ecabbd21d6a5d61c0e95dff6fa11e2639db136dbc34906d2e9",
+      "sha256": "b97e830eba7d735c35ce8ae20eaaf7b0434e4dd7029c917117336a4aa819838d"
+    },
+    {
+      "path": "train/wav/SSB0339/SSB03390099.wav",
+      "speaker": "SSB0339",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "60c06a2080398243a119d3af960ea46791b2da1da7e64bbd0bc53f0bbb48e5b7",
+      "sha256": "d7042c773a6a76b20c8d857314c6932826e055651ce61cf6527e1ac4d19f2255"
+    },
+    {
+      "path": "train/wav/SSB0339/SSB03390008.wav",
+      "speaker": "SSB0339",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "4c66feeec8ce3317860e68e1475b07852a67bdb278223a9646982b96a145d4c0",
+      "sha256": "9146971801eb12650f59ae5cade4238cc1fa4afe9e12fa2640361a8e8bf55914"
+    },
+    {
+      "path": "train/wav/SSB0339/SSB03390040.wav",
+      "speaker": "SSB0339",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "37191c92e9b3eea002d02e5e8f5cd2048d0c79daef0afabff53001322a88bf54",
+      "sha256": "114250937a1e86c49d35949df1a38284df1d94c6b15588db521c4926856e9fcf"
+    },
+    {
+      "path": "train/wav/SSB0339/SSB03390023.wav",
+      "speaker": "SSB0339",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "19663ddc6097a8b3d64cca1ce4b68003c95c0468daf8b09c8f2ce602c15d2b64",
+      "sha256": "6f33047fd6f36f211c9556d78610bff90ab7c493439a78ee9b40aa3ed3bd6a7f"
+    },
+    {
+      "path": "train/wav/SSB0686/SSB06860113.wav",
+      "speaker": "SSB0686",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "4aa359f384010fda30f1be189e511c6d7a65baf639fe9597376e4a4338bd7238",
+      "sha256": "cd7f5d0bcd7b7606af8e4ab09a89ffb9d142d92cac0352a71ab23eb445f4bc8a"
+    },
+    {
+      "path": "train/wav/SSB0686/SSB06860005.wav",
+      "speaker": "SSB0686",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "50cc3d5af97b94a78740ee8d0a4e17af5f2902d3d8a3ae0a9a41f02d67d52a14",
+      "sha256": "f297b06fccb7d728800123f2997e6175a8581df7a50fd8ea08162f817b488f62"
+    },
+    {
+      "path": "train/wav/SSB0686/SSB06860046.wav",
+      "speaker": "SSB0686",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "46fed8b8219648f8204676c89b15e0b43e8faffcd66be0013e18855ae19cf559",
+      "sha256": "6f420a5544bad859181531d17da38848ca129eec90a6ca61c95e35be0d493960"
+    },
+    {
+      "path": "train/wav/SSB0686/SSB06860011.wav",
+      "speaker": "SSB0686",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "7447e6377c6c56c05ce5fdbc526060ec7a58eead315a31778b644330c574d96c",
+      "sha256": "d78931e5977eb48303e7ac1773c48f576520fc597c0d3b747f265b760220693b"
+    },
+    {
+      "path": "train/wav/SSB0686/SSB06860080.wav",
+      "speaker": "SSB0686",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "229c834d22327da58769804976db17c1eb38a4d5db3258ea34bfd8c4596929f6",
+      "sha256": "b96f566c0d77243b2b22c3dd589ec96adaca2ee6e995fe1ff9e9e9f305e96eb8"
+    },
+    {
+      "path": "train/wav/SSB0686/SSB06860038.wav",
+      "speaker": "SSB0686",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "a55a177712234a62819a89d907a5d0d4a667f362584cd5cdbd9a206f4082cffc",
+      "sha256": "efb0b586d863730f6bef0006d49c3c74d2633f91eec3cf03c75a20d7499ff383"
+    },
+    {
+      "path": "train/wav/SSB0539/SSB05390095.wav",
+      "speaker": "SSB0539",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "14aee4123a138d7e409dda71e76b35d688b4ba3bf7ffc316b524892ab333b171",
+      "sha256": "56c345291287f22bbd3420395f530c8c83bc2b93165d852644daea5129c773b4"
+    },
+    {
+      "path": "train/wav/SSB0539/SSB05390054.wav",
+      "speaker": "SSB0539",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "973d816bea33315c9fd0f7fe4d2a5409efd9bd1600b06d5cbf609c151dbcb605",
+      "sha256": "b5e1f82efc389e614133319c7605a1bc9807b0dd785aa95f17e3e64417d203ae"
+    },
+    {
+      "path": "train/wav/SSB0539/SSB05390103.wav",
+      "speaker": "SSB0539",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "4d0899f95cce9c740f506f330b84c37623973afd118413c110fc56749ff64446",
+      "sha256": "871d557516f89be6bf5ba97c31bbbac59563a82a6fe8548093ef2f749537f1e3"
+    },
+    {
+      "path": "train/wav/SSB0539/SSB05390081.wav",
+      "speaker": "SSB0539",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "dec31d1bb752a77043ed6ff4516165e648ea106b1d968c27500da54d7a8e83b5",
+      "sha256": "97b77fecb57180530e68d1c8b45e2c93bae7928d63d836ee46a19f70cac6b777"
+    },
+    {
+      "path": "train/wav/SSB0539/SSB05390018.wav",
+      "speaker": "SSB0539",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "26c43b9b9e06870f90b7f4238081f8d72f60fb1c03bd7a670e151d331d6624cf",
+      "sha256": "ca6deaa5c57f9c18b75ffd6d03d1aa70297ebab171b55bfce11f6d4d9c9739e4"
+    },
+    {
+      "path": "train/wav/SSB0200/SSB02000052.wav",
+      "speaker": "SSB0200",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "614a28b2377c409dfaf03d0a2de3448c74cb1ebc4dece708d748a80a6127186a",
+      "sha256": "da601185e25a33458c62c336205d6479bc88b187f61c8544c13d9f504b5d12e4"
+    },
+    {
+      "path": "train/wav/SSB0200/SSB02000039.wav",
+      "speaker": "SSB0200",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "04725cc5367404c7510bff1e1a6a3605a7defff788491d0288ba9d5268c4190f",
+      "sha256": "d9d3de30317771865432aeec74f213d250cea625abba811907f6986ed49e2b6b"
+    },
+    {
+      "path": "train/wav/SSB0200/SSB02000064.wav",
+      "speaker": "SSB0200",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "6e0ab44badaf023153fe124446b5e9eb9ea0f936a388cd9109bf9648254ba4d4",
+      "sha256": "57f5d92bfc653132c79ac15d4d119303584b9371e86c0db25f7a95f56a9b1b3c"
+    },
+    {
+      "path": "train/wav/SSB0200/SSB02000041.wav",
+      "speaker": "SSB0200",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "fb142df4bcc307da185f24e4a002d822c98e10330e40f97bf694619c04cad504",
+      "sha256": "6bb5aa1e4e07f2727dd5bf417558c9238ca14115490bdcd064cc114621f8cc48"
+    },
+    {
+      "path": "train/wav/SSB0200/SSB02000049.wav",
+      "speaker": "SSB0200",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "13e488740288bae30dcb032469184f8727025dc4ca904f98c7e2c4c69e59f5ce",
+      "sha256": "50fb3ac86d9e7566a4b3011fe1133fce5542a023ae7093c6a8b0dd6b1de2c816"
+    },
+    {
+      "path": "train/wav/SSB0544/SSB05440091.wav",
+      "speaker": "SSB0544",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "47548e2b9880179cac9afdbef6413fd39f72a994e317e4529c94352acabc4675",
+      "sha256": "7f7e5719c2761d1abe1b3633537593919cced140366fa646bd4ec4782c1e856e"
+    },
+    {
+      "path": "train/wav/SSB0544/SSB05440039.wav",
+      "speaker": "SSB0544",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "790cb0175c23ae33996c21862cd88b90f6ac83487080e83af0412cbc5ea03d55",
+      "sha256": "3661596bf1047082d1c74c6e573e60226d6ede1314ea66bc4eb90b1acc8da3ce"
+    },
+    {
+      "path": "train/wav/SSB0544/SSB05440032.wav",
+      "speaker": "SSB0544",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "aae3b0f40015701e21d420ca3d53c44fb440633de3fb5fa440125f38d076f295",
+      "sha256": "63a97dd7b253fdf9fe674666a2e85e9e8e0b28ee983bd7fec085ae26dab8d96c"
+    },
+    {
+      "path": "train/wav/SSB0544/SSB05440070.wav",
+      "speaker": "SSB0544",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "42e30debdf7b548d616f03027d9203813703d04e02b4353bc3aebfbf2a21fde9",
+      "sha256": "b9256b4b147ddb72bfa2c31acf822496bcc0e6fcb854067465f18515fbf847d1"
+    },
+    {
+      "path": "train/wav/SSB0544/SSB05440007.wav",
+      "speaker": "SSB0544",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "0e0198796a6c4661c848ae19cab0439cfe64d278d35abe90ee20ac109674dba2",
+      "sha256": "48648688ebd1ac9f06ea54160096221575ba620c724d3e625216567cfd2b2690"
+    },
+    {
+      "path": "train/wav/SSB0544/SSB05440018.wav",
+      "speaker": "SSB0544",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "e7b139c669236186b9776e9aa3fded675f3ff43c268def17bfa44930aa37a484",
+      "sha256": "0978d45e12aede50ea2cf5dd056da19eba546b41d6e8539ea60bf3ac5b8bb099"
+    },
+    {
+      "path": "train/wav/SSB0261/SSB02610097.wav",
+      "speaker": "SSB0261",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "ebaaa4a0e900412246790586f111f36761081105452ac064ab86abcfaa2692bd",
+      "sha256": "3ccfb67fe4f4ac8b4c8cecf1ada9ec8862310071307c3305cee11d572d545810"
+    },
+    {
+      "path": "train/wav/SSB0261/SSB02610077.wav",
+      "speaker": "SSB0261",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "fdb863723ee0c93208ec5ce4fae504fa3683023746459cdf4e5b9145f915b1e0",
+      "sha256": "94a7b91efaf7578509179181e3927f07bebb9137c18780dbf43406978c81eea4"
+    },
+    {
+      "path": "train/wav/SSB0261/SSB02610054.wav",
+      "speaker": "SSB0261",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "a15e66df15057b8333f1244d9f7815af06c559172f05a38be2b6be15990db93a",
+      "sha256": "f77e66cb2953f42bb297780f2df773fe1d94e05d69ffa7f009e75c4d9fab373e"
+    },
+    {
+      "path": "train/wav/SSB0261/SSB02610059.wav",
+      "speaker": "SSB0261",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "933286eb81167882e210795dffe69bdef3d5e13cc1d6b2c8b7cc4624f1974f3a",
+      "sha256": "dc22860d23f771483832ff450ad8af646fd4bc1508ba2682df662531f9b9ec74"
+    },
+    {
+      "path": "train/wav/SSB0261/SSB02610066.wav",
+      "speaker": "SSB0261",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "8597d80bc637ac2453d45e058c3cd9ceebe12a4d3faee622914695b8dbaedaa0",
+      "sha256": "6b59437a9fafad168c2dc461e26faa45a7de9a7ebdfb73dd660a0da92c2c351a"
+    },
+    {
+      "path": "train/wav/SSB0261/SSB02610079.wav",
+      "speaker": "SSB0261",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "00ccf3ffa61da9aaa8747ae44aa5ed300f0e0dd9e9bb9c1b95d3fc72d44b3c6e",
+      "sha256": "c376eac6182ffe631d06c659a191d38b100aa7489b1512e28400daf5b63219f0"
+    },
+    {
+      "path": "train/wav/SSB0273/SSB02730012.wav",
+      "speaker": "SSB0273",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "769bacf03ec330b7d20c0bc1cf266cd4d9999719d5661a2ab48fdb56510c3eaf",
+      "sha256": "f8fd917123e493036e60f6c270a4f598d7e51932aac214456c1ba13844107a7b"
+    },
+    {
+      "path": "train/wav/SSB0273/SSB02730039.wav",
+      "speaker": "SSB0273",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "ab8193ac83910ff0eb52a3a442cc6be3bad63a58e8e3c76a990c15e6e6def4a4",
+      "sha256": "27323b8ab783e8fa625a192184a7a0e129ee6048b3eb3f54655ad1f7abb52e8d"
+    },
+    {
+      "path": "train/wav/SSB0273/SSB02730002.wav",
+      "speaker": "SSB0273",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "9c18af0d27c3053719c36d580e771273bb213bbafbd5f27624eada242fd6e325",
+      "sha256": "6494df6d705dee757a17c73c42b6dc7a133f61f068634e1acefee22ea8ff218e"
+    },
+    {
+      "path": "train/wav/SSB0273/SSB02730066.wav",
+      "speaker": "SSB0273",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "54e53d09ebe98fc5a9f6fde39cf62d5d95b619acefc1244bc9defff33f3e9bd5",
+      "sha256": "9bc2e93be51a25f09274a0a16a184e52de84e17f1e08a2d806c794753d13c8ed"
+    },
+    {
+      "path": "train/wav/SSB0273/SSB02730005.wav",
+      "speaker": "SSB0273",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "bf4d30a6f5b7e4a7e531a8dafce841007a2c945d611fa37b1ff1b7ba152f9088",
+      "sha256": "f70ddea838cc884ae9c46b2b3fde3469d153d774f908f11fa50838c51da7495e"
+    },
+    {
+      "path": "train/wav/SSB0273/SSB02730104.wav",
+      "speaker": "SSB0273",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "09c7c215d371d63f68e1b7989eec81b56e01c90d35ec893d5d4b615eb36167d6",
+      "sha256": "0aa6300aaae460602edd32348de71f973577c0f39efc517a7d8541488440e86c"
+    },
+    {
+      "path": "train/wav/SSB0375/SSB03750044.wav",
+      "speaker": "SSB0375",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "435550d09b93d6b42b5558037d69360a58a587cbff8a6ef971109fa9ec66726b",
+      "sha256": "40a398cfaaddfcce14cd0bf2a429b3dba6a98002977a96757ea74671b7505f2e"
+    },
+    {
+      "path": "train/wav/SSB0375/SSB03750029.wav",
+      "speaker": "SSB0375",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "acd9cc9ebbce2effc5181f803bbb19c9b83e32acc5d0692af7ed0ca23a5b07ac",
+      "sha256": "bc5facf4733a238e34de799f021d1d35df9dcd24ab4f56423268b5933e04a6bb"
+    },
+    {
+      "path": "train/wav/SSB0375/SSB03750008.wav",
+      "speaker": "SSB0375",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "48e8e2ddad1bc31c26086f7b4f2a7cf292a878f470de0055e2b0e864aa3b02f5",
+      "sha256": "817295945364aea0d6249579966bf3803bd42bb3726163b14e78402d171fa9e7"
+    },
+    {
+      "path": "train/wav/SSB0375/SSB03750089.wav",
+      "speaker": "SSB0375",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "03e2bcebbf128e61d2327fa96e31a6dce267fd097b5b452188935ccb5b4023a0",
+      "sha256": "bc3d61a530234432dd1ad136d621afb4f6e187835f1b0b9b67127975e02da3bd"
+    },
+    {
+      "path": "train/wav/SSB0375/SSB03750047.wav",
+      "speaker": "SSB0375",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "8800f435d2d41a20633e8a3a69eb57674edb41683921c2b1669dc9f1328c6b07",
+      "sha256": "a8d85204d92cecb4c422c5c803e6c9563156b7c29eb843c15622d4c62c955fcc"
+    },
+    {
+      "path": "train/wav/SSB0375/SSB03750035.wav",
+      "speaker": "SSB0375",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "d2ad38f565533de4d01456c31ff7e3947f185adccc74caff012e237cc3987d7d",
+      "sha256": "dee996aba6213a3d24051f1f43a3a2dc9eb57738bc61cbc7b2e75e3e3b56e2b5"
+    },
+    {
+      "path": "train/wav/SSB0784/SSB07840010.wav",
+      "speaker": "SSB0784",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "38c0e366c3d1f660a6c34e5e2df8dd3a081e503efd9e19d152c34fc7edc22fe1",
+      "sha256": "988ea905225982ed612187a1a11dfed1cb4f5e6dba6873b18cc780642924766b"
+    },
+    {
+      "path": "train/wav/SSB0784/SSB07840092.wav",
+      "speaker": "SSB0784",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "a8539a931b6d5758aa10b9eb30cb74ee3f7a559345096382f4ed70ba6401e5d6",
+      "sha256": "b25891c170a087c80074b7f07386e8a546bc8cb16284a9cc9b29600a27f16a14"
+    },
+    {
+      "path": "train/wav/SSB0784/SSB07840075.wav",
+      "speaker": "SSB0784",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "befa7ceda5476ccc30b8b3506f1a0d7895ae7073302c836fcbca9e6007475392",
+      "sha256": "25ba0f14a62f88d3bf4699b7c9434b5f27d23105eea1525a174cf8da12b0b88a"
+    },
+    {
+      "path": "train/wav/SSB0784/SSB07840060.wav",
+      "speaker": "SSB0784",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "90e8d709bacdf816ed765fc0b805d86625061ef111b1d785859f39f0b8c830bd",
+      "sha256": "279ab1e2e65875fe79356d73ae349a30a2f0293ed30e4e76f389afec1458c664"
+    },
+    {
+      "path": "train/wav/SSB0784/SSB07840023.wav",
+      "speaker": "SSB0784",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "0cb27509694406e20d1c2997b4d9dd8f79d75f426751e8cf5a124a8a7c8ae816",
+      "sha256": "3c3b1d0d9c6bc8006a7a4a015a29562cce7378e8b5fcdebc089e01e0c0f1bb88"
+    },
+    {
+      "path": "train/wav/SSB0784/SSB07840058.wav",
+      "speaker": "SSB0784",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "c82ddbbb6c1735ad5d75a04e0c07c3bbc9646e6eb0965c9c4885cedaf5c36f91",
+      "sha256": "e0c3b31665935014bb3ee42573a42233cf6e32c1873f3807137df07f7fce56ee"
+    },
+    {
+      "path": "train/wav/SSB0603/SSB06030052.wav",
+      "speaker": "SSB0603",
+      "split": "calibration",
+      "role": "reference",
+      "text_hash": "78d763c994123d3a1c10f592233fe261b4d568314819f6983ab7c59cac34182e",
+      "sha256": "27b2943f0f26ba43ed24c75b280bcd57d1932b4e977a4e1308a657f32b0ad979"
+    },
+    {
+      "path": "train/wav/SSB0603/SSB06030010.wav",
+      "speaker": "SSB0603",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "a0136140e13ab54b9d754deca832da5d3cc9569f3a81ff50ea38656089e1cacb",
+      "sha256": "fc547a5227117d0756c92dee4ba81f16fc1278a99cdb77aaf3c288b424197b26"
+    },
+    {
+      "path": "train/wav/SSB0603/SSB06030007.wav",
+      "speaker": "SSB0603",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "cf3de575a77f695d90b58177093b2913623a57928fd1f2ab353a3318ae917250",
+      "sha256": "e14cf4ee2d2ec50c7e366f99019654e579fde3f3632079dbc2cd185f1508f09f"
+    },
+    {
+      "path": "train/wav/SSB0603/SSB06030075.wav",
+      "speaker": "SSB0603",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "29e4594bccc703d73c29c1ac50887c0b9a008e431a886c26ac6a8f18eb38c4ad",
+      "sha256": "212adef190dae3326b1f095629da306d4cce541cff2aa159e3c3012a9c54fc87"
+    },
+    {
+      "path": "train/wav/SSB0603/SSB06030067.wav",
+      "speaker": "SSB0603",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "b7f0aef5b221a21d531bcf3a761c11ddda7e69a2204b9af24f3a838fb1496b6d",
+      "sha256": "60be3c0bbc1c88b6f8e107d1f6c14892d5bf3886f4bec9890d25fd115ff15b4e"
+    },
+    {
+      "path": "train/wav/SSB0603/SSB06030026.wav",
+      "speaker": "SSB0603",
+      "split": "calibration",
+      "role": "probe",
+      "text_hash": "7380a419ecb5ca0752e0a1cdf369a2f07801112636c3fa7a729dd135c0a8c013",
+      "sha256": "dab29fe21c1a8f34d5ed8f7788a844961153a84974bcdbe5f20ecdf7d56f52dc"
+    },
+    {
+      "path": "train/wav/SSB0609/SSB06090057.wav",
+      "speaker": "SSB0609",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "6f61e8b46ee9f274ab165ebe91f82637f5a822fc214c93df3581a6273363e395",
+      "sha256": "a4f4e0b562a2f545ee1d7d3eec590952a680ec558af2a3fd83bb3bcb507f1a77"
+    },
+    {
+      "path": "train/wav/SSB0609/SSB06090060.wav",
+      "speaker": "SSB0609",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "8fb1fdf0727a26ffa24b275079e45a1a60c4346f7a18f4d91309906e4d240825",
+      "sha256": "0eca55af1d1964281e4ce3bace9c39391c0eba515f9e4aa3e678e0855ac0ec6e"
+    },
+    {
+      "path": "train/wav/SSB0609/SSB06090021.wav",
+      "speaker": "SSB0609",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "ca90aef41d86b32ee629203d2ae29efaf096e97fb3103d3c2b007a231ab190be",
+      "sha256": "7741470fba93f4d57fc11f2eb54ea3e3f4ca575be055d9efb9f2bfb0343c13ee"
+    },
+    {
+      "path": "train/wav/SSB0609/SSB06090079.wav",
+      "speaker": "SSB0609",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "df990efdadeaba8709e5e6e0d9b05b163c38c00b35250926dd842f292e2b35e1",
+      "sha256": "9a6bc265438bba2bba5de943f7792d4015585583a7ade2c4f90dafce63dfab34"
+    },
+    {
+      "path": "train/wav/SSB0609/SSB06090028.wav",
+      "speaker": "SSB0609",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "7294d85ae2127ca71daeac722ea1dc231eaa0cf0d09eb564164798c691fb6e88",
+      "sha256": "52e4470f6399c413abb24ad7dc206d1991eb87edf2fb195f2f195f4e06dbabf2"
+    },
+    {
+      "path": "train/wav/SSB0434/SSB04340062.wav",
+      "speaker": "SSB0434",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "434c148b86100136dd02a718b9ebb57e085b573fd1289a600f4f6eb52c36956a",
+      "sha256": "f9ed6d1a083e2a3bc40cc8d799299ce8c87ea3224409d50935ed1b8427381e05"
+    },
+    {
+      "path": "train/wav/SSB0434/SSB04340081.wav",
+      "speaker": "SSB0434",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "9cea4d6641d76593d9297883d791e2fa541628961923242aab03bce8996fce14",
+      "sha256": "24c29db44d11126001e24d18b18cd9fceb6b9c1aa3005fc2c5dfe659852294ce"
+    },
+    {
+      "path": "train/wav/SSB0434/SSB04340050.wav",
+      "speaker": "SSB0434",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "cc88e724959916292e9c501bd0a4b80b6fbe6b838ef867168e0dcde1fe70803b",
+      "sha256": "dc363272058f52870c6a864d3954f9630676a8f10cc1d70515ab29f2af956617"
+    },
+    {
+      "path": "train/wav/SSB0434/SSB04340035.wav",
+      "speaker": "SSB0434",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "21af2564a3653ba75122e3d302b32720e9cfd3a9bd7a0ffe80faa72deb340c96",
+      "sha256": "edd8dbac7d869f05a344283eae784b8347b4c2548dcfd5d9718c162f9ab67c94"
+    },
+    {
+      "path": "train/wav/SSB0434/SSB04340080.wav",
+      "speaker": "SSB0434",
+      "split": "calibration",
+      "role": "outsider",
+      "text_hash": "71c099e099bf1225835b37c7ef642e3157e118c93f8c6c677d9dd300e3a47992",
+      "sha256": "0a4beff9b90df69b48f0a23483649985c1483e4a661a620c599eb56d6bf4d4dd"
+    },
+    {
+      "path": "train/wav/SSB0629/SSB06290009.wav",
+      "speaker": "SSB0629",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "7eb85709d048bcd6a61202545953565349f6b772f98fd28993ae63a6cc9bbd3b",
+      "sha256": "1628e3ea1fe7fae8e9468a6fd7b769ba091db07be4627a57cdd973b46f8f128f"
+    },
+    {
+      "path": "train/wav/SSB0629/SSB06290006.wav",
+      "speaker": "SSB0629",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "8463d5bfedd395e995ea3a78c94f185751e9ef5b6f63757c3c63007fb785fd48",
+      "sha256": "00944ede86d22d44fc8d3d87f6914ab9f09f4de2d8e61554228c0111f60d2a5b"
+    },
+    {
+      "path": "train/wav/SSB0629/SSB06290046.wav",
+      "speaker": "SSB0629",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "614b035f778cfe3feeeac30f00ea11ed1af5ff5b3f10eb0ffe9fae6570cf9e5f",
+      "sha256": "6e9731da26fa7a2645b49ea878a2218096af48a5b0d173dad75e233fa3581840"
+    },
+    {
+      "path": "train/wav/SSB0629/SSB06290099.wav",
+      "speaker": "SSB0629",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "c9c2021983dac1e1a40a9a8b70c60e9d04d42485451a678bfb426a9e63a98336",
+      "sha256": "0504e85f16b71ef4ca309e19e580b663c8bb299eeec95a9fbb92772be4df0993"
+    },
+    {
+      "path": "train/wav/SSB0629/SSB06290078.wav",
+      "speaker": "SSB0629",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "5dc39478ca6f8c2e237eb6c87f79e53d0b1c1322c15a553c1c5d086052f72227",
+      "sha256": "3627b706ab3cbc92e82480b46b88a580ec82419261ca0394baf8b5e225b3dffe"
+    },
+    {
+      "path": "train/wav/SSB0629/SSB06290095.wav",
+      "speaker": "SSB0629",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "07ac105172ee1e448c2840ba60a7ff65b7bb2d86f7a8093f29cbebecb136b644",
+      "sha256": "691efd4cc533268b4094492a8d24e0721011dcef7694e0837a79d65abda393a6"
+    },
+    {
+      "path": "train/wav/SSB0241/SSB02410059.wav",
+      "speaker": "SSB0241",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "4e56b352d8bc14f6801c0dc123390c656227a5385156b786fc97aa51685443ea",
+      "sha256": "033abc7382d03877b43f8f3897954c9a89ea16974ac94f846c9e124c294c171e"
+    },
+    {
+      "path": "train/wav/SSB0241/SSB02410079.wav",
+      "speaker": "SSB0241",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "681217efe02c4743b15db03ae53b1f3fd2e33854cf7343bbca2344eacb3adf71",
+      "sha256": "5ca1757b981a6d1be1c75a9307288cbcdb4f6d2b37e05922f84e1c48520c2642"
+    },
+    {
+      "path": "train/wav/SSB0241/SSB02410057.wav",
+      "speaker": "SSB0241",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "683023dd5a0b228e28bfeb994fc4afddf51315dc1b30682e7f8f4c5a1a75057f",
+      "sha256": "321e7dfc95a3531285ba3bc6c8735d67b46a757ac8c19a694120112f841e56a3"
+    },
+    {
+      "path": "train/wav/SSB0241/SSB02410097.wav",
+      "speaker": "SSB0241",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "01f8f2c33bdec104a52547429997e99af628664fb4107886a76b59f1d3c2c35e",
+      "sha256": "4b83d42d4f0ef9429fe1d6caedddf20b593e1f1ae4a3663d3fbd15b62adb87df"
+    },
+    {
+      "path": "train/wav/SSB0241/SSB02410040.wav",
+      "speaker": "SSB0241",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "02baf0e7b3b11fb1a2d8df0fc3db3f390fc624a77e95e357ec5469aeaf7013e5",
+      "sha256": "71ccb85214a1384a53db0d7b5cd642a060af2d0ba43645ccbbeb06b251e8ff3d"
+    },
+    {
+      "path": "train/wav/SSB0241/SSB02410021.wav",
+      "speaker": "SSB0241",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "5934e318d400104df3faff499046c5e68ec390a7c015b3d3d04df3287daa49c8",
+      "sha256": "60bbbffd007af7c7cf2681b6bb49b607aa79b0b935ceda1199b7fc97d5157ff7"
+    },
+    {
+      "path": "train/wav/SSB0316/SSB03160039.wav",
+      "speaker": "SSB0316",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "c00a45ef157e9ba7d278cc49508e70cf8482312e026e40dfa686d984bc027a87",
+      "sha256": "6b23ab0d73ade21f84aa9224d81e647480925ae98f079b74cd0cba4ed8b89812"
+    },
+    {
+      "path": "train/wav/SSB0316/SSB03160089.wav",
+      "speaker": "SSB0316",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "80f46ed6141645aa23ebc98aebe0153296f738e4a400ef40462e962fa10c9043",
+      "sha256": "6dcaea6b2fd34ff8e2ef31a7b8872b7b03c21d23494420632dce75bdb7753776"
+    },
+    {
+      "path": "train/wav/SSB0316/SSB03160055.wav",
+      "speaker": "SSB0316",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "14c09a71c02cccea70ec96f397368e19d92c559a6cbd4c6ecdc65480bfe321d8",
+      "sha256": "0d42881dae9fd5aeaad8b4da4f669da222247760fef3ffd453140c518b382f30"
+    },
+    {
+      "path": "train/wav/SSB0316/SSB03160076.wav",
+      "speaker": "SSB0316",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "2f22c08e991e7e1845bd7fffdf559a1448883c2069f30c386dc10cccee5d0be4",
+      "sha256": "2ca68c09a809185f39e443cc4e4b4b4334f2e68cde9ad258e4333d77f83a7ff8"
+    },
+    {
+      "path": "train/wav/SSB0316/SSB03160096.wav",
+      "speaker": "SSB0316",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "a3af9ff605e4fd209f98b66325e9e591574399ff894470bbca0f54dfca61a107",
+      "sha256": "6316df8e4a6a55161885d1eb2d5764b36058f065f3e0f3edb7c1e4a0a278b325"
+    },
+    {
+      "path": "train/wav/SSB0316/SSB03160042.wav",
+      "speaker": "SSB0316",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "37626a1dd2ef128ac03f3879984c718633263b55bc3f703efbffd836eb5d5ee4",
+      "sha256": "36dc2efe6c364fbe0177a8b8ed3c028408a171b7c90b1be63f6cc3980b43883e"
+    },
+    {
+      "path": "train/wav/SSB0407/SSB04070102.wav",
+      "speaker": "SSB0407",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "dd8d7cdb097a9b21da0ea8b51476b7bb5af5556d08684148c0d4abbd7c7420b5",
+      "sha256": "df643c77b3030047dc7390116cab660f453b961ac2303d3d246337f6989dfb7f"
+    },
+    {
+      "path": "train/wav/SSB0407/SSB04070090.wav",
+      "speaker": "SSB0407",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "422db0d71f29c5f3b6ebe04d6a1e3b54549bea7cc4b0cbf271370824b84ae781",
+      "sha256": "0f5b3c0f2de0e7a6f5c0d9dfd1e2e6a78e572ff1f61c40f014f928711028a830"
+    },
+    {
+      "path": "train/wav/SSB0407/SSB04070007.wav",
+      "speaker": "SSB0407",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "bd89cd977c05311e1199895141843ff3d7c0a28d7abf5c71640c849d85afd472",
+      "sha256": "4aa82da558e79362affca1dc320a6cc724fe5e0291842ba2290439e0f4f03e3c"
+    },
+    {
+      "path": "train/wav/SSB0407/SSB04070070.wav",
+      "speaker": "SSB0407",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "c43d7ea472e1c59fa774c20504c387f8cbc0ca294e641edd280da070a2e12daf",
+      "sha256": "98c7fe58eb0f7fd4cadff80fff98d8f51eef8977f9e635f34d921973612311d5"
+    },
+    {
+      "path": "train/wav/SSB0407/SSB04070017.wav",
+      "speaker": "SSB0407",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "2f743a4ebdb1bf01664e800a5f7f15e6e531cf80efbffddae599ecb035cd51b6",
+      "sha256": "0084cbfaa93309e36bdde8290ee83206d88734dc4e5bc48971ed5882f4c8ed36"
+    },
+    {
+      "path": "train/wav/SSB0407/SSB04070037.wav",
+      "speaker": "SSB0407",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "547dfb3b1dbeae132fb1c13f5b4d3e3576aa2d935cd3159442f84eeee51bcf69",
+      "sha256": "41831a7f53cb484033ad9364f65347f54a3038b6f59c5f4cdb0759e52af31fab"
+    },
+    {
+      "path": "train/wav/SSB0073/SSB00730079.wav",
+      "speaker": "SSB0073",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "7e6f23e757977bb0d9bef5a08eb008856f59103c1930ca1f14e497f0d87c2a8f",
+      "sha256": "028dd9b6b601f4dc84487fae3a849d5143841c8e28495e18e351d433e79c7bbc"
+    },
+    {
+      "path": "train/wav/SSB0073/SSB00730039.wav",
+      "speaker": "SSB0073",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "d1e7a2686f45e47aedd84828fd185bb5d8a111b7cb1cc1263978629248f92239",
+      "sha256": "8a5e125df1d48a847c372fd4fd349c3636675ebe15b2486aeee7e041e4cecfa2"
+    },
+    {
+      "path": "train/wav/SSB0073/SSB00730023.wav",
+      "speaker": "SSB0073",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "694d3210f9a667bd44cfa092beb36acf237fe20c4c35d1a17bcecc75f358f58f",
+      "sha256": "4d010d07a8b3b343986913ca948c879288f7ca8a1a6c151afaa4b33b15a52144"
+    },
+    {
+      "path": "train/wav/SSB0073/SSB00730084.wav",
+      "speaker": "SSB0073",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "e213f609a39337306bd6c307251ee26b3182eb95280346b57b3a5249800e8c77",
+      "sha256": "a7f4c6c725e5ee19fd4ffc3f9906716e2e7c0f0af13f102b5bda906922b7cb12"
+    },
+    {
+      "path": "train/wav/SSB0073/SSB00730054.wav",
+      "speaker": "SSB0073",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "2e5a0e2a224d5883631a8d0828ded300d8c10ec107d99a45142bf36a717a7512",
+      "sha256": "cbe445e698a5084acc36a7885325b73bbb1620fb6103d4a31042f97656f74d49"
+    },
+    {
+      "path": "train/wav/SSB0073/SSB00730045.wav",
+      "speaker": "SSB0073",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "a40f3b5c02109d3d91f71ddad3d250798f583933eb24fa430835e5cd71bf5e57",
+      "sha256": "a529caf8d974d67607119dbc0b2a6794354a35fa223196e54f0d6b3d88016c36"
+    },
+    {
+      "path": "train/wav/SSB0623/SSB06230109.wav",
+      "speaker": "SSB0623",
+      "split": "test",
+      "role": "reference",
+      "text_hash": "8875c1bfdac97b2640b61f650e5ee10d520ed3f2e6de641126c755047124fa35",
+      "sha256": "bfcdc898ea1c685ff13d3dccf88c8e9960cfd19c573c29923f30f5f8b591ef03"
+    },
+    {
+      "path": "train/wav/SSB0623/SSB06230111.wav",
+      "speaker": "SSB0623",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "52ed4da87b8f4225123beb7a1c4977befa4959124b28d0c89d77c77b4f3db83f",
+      "sha256": "2e9bbef2f20a2c06c632e7bdd8b045b019de4ed1cc40e007e261c0630268dccb"
+    },
+    {
+      "path": "train/wav/SSB0623/SSB06230089.wav",
+      "speaker": "SSB0623",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "41cbf272145a2caa9343fc6688ef4ad81f6936d4c612513d0bfc2eb7a06c9fc0",
+      "sha256": "d6b6e374ecd31b99b383ac9a855a971f194daa0a16c38215c20f76953a204160"
+    },
+    {
+      "path": "train/wav/SSB0623/SSB06230038.wav",
+      "speaker": "SSB0623",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "f4dc6b5905f4f8863f1b16d1c209116e7acce36cf2e7162831f8591a126076bf",
+      "sha256": "c79d31cc0fc7237442a4951b47b62e93905232b9f62fef1d00fb766a24506d42"
+    },
+    {
+      "path": "train/wav/SSB0623/SSB06230027.wav",
+      "speaker": "SSB0623",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "4d9dcb67ef7df066e3ab03e4069989b8409975ce0f41d506ee57a7432ac4da80",
+      "sha256": "e5859922f7bd923db954f272b5f4222171a1e8b59137f501cfdea8dd3eb00377"
+    },
+    {
+      "path": "train/wav/SSB0623/SSB06230064.wav",
+      "speaker": "SSB0623",
+      "split": "test",
+      "role": "probe",
+      "text_hash": "eea717f510c922996df7f9a01777e4e68f4fc563e98b34757d5bae012132c18a",
+      "sha256": "a3e819b244b8f00e287a754bfd729cdf709ffc123e28bd111fe61a738c2ea046"
+    },
+    {
+      "path": "train/wav/SSB0394/SSB03940034.wav",
+      "speaker": "SSB0394",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "cba8d1af797df2624cda27ba8cac2763762c19d5218fd8cac0899ffb1ec75a17",
+      "sha256": "ea0fe4bdc66d5e5cff251f97963a680310beee41336cb310d5a4b3842930f72c"
+    },
+    {
+      "path": "train/wav/SSB0394/SSB03940031.wav",
+      "speaker": "SSB0394",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "93057568026c5cd1f324786ff988a841039972de4bbcdf78bb40377289dc758c",
+      "sha256": "09715eed7807ed458771d89d0b1b4c4b86c32875d455ad7297923c1e416b7db4"
+    },
+    {
+      "path": "train/wav/SSB0394/SSB03940045.wav",
+      "speaker": "SSB0394",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "ba0d4357f473929fd2c30a23de157860220430d90e679f3493b11130f8df7f08",
+      "sha256": "3593565dc76a882cfcdaf5eee6528fe230cba30e9eaf1128fa1278fce732fb27"
+    },
+    {
+      "path": "train/wav/SSB0394/SSB03940020.wav",
+      "speaker": "SSB0394",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "386b10100e048489659d5b001d484e25a9ee1674e92ebbe5e2878114a89c1e23",
+      "sha256": "cd0cd15f43cda328893d6e7f1d7c2276613256c54bd017c082f74ec43a528d46"
+    },
+    {
+      "path": "train/wav/SSB0394/SSB03940027.wav",
+      "speaker": "SSB0394",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "965c6e755354f30feb0cc29d1a5e9ebabb202c480cbb3606b3378e94bf66cd06",
+      "sha256": "ba5fe77765b2795ca47f4106e465c6b24e2d6ab27cb762a03716ff5f11657bc5"
+    },
+    {
+      "path": "train/wav/SSB0631/SSB06310008.wav",
+      "speaker": "SSB0631",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "38443a563113589305f6a575c2a60500021deb4f178844987c29ab592f2eef1e",
+      "sha256": "55e54bb074ef98ae3d7e2b85b519b9829cc1c316e5720a0a6e31715887e925f9"
+    },
+    {
+      "path": "train/wav/SSB0631/SSB06310087.wav",
+      "speaker": "SSB0631",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "2fd09844fce17d7b456faed5e272fdea683dd122dc1f4cb247c5ac6abd3e970e",
+      "sha256": "70b8b53e68ce2d096ddd727984ef5ae5261231142b628f19920aa82146c06c97"
+    },
+    {
+      "path": "train/wav/SSB0631/SSB06310081.wav",
+      "speaker": "SSB0631",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "49f8cfbd04264b7ff302341bc5cfad8031633ffd8a3448a29b5951f04d57aa88",
+      "sha256": "5351ecf41458210d6ebf94c670f4246011063e194f0d4467d2320b7dc0a9c1f2"
+    },
+    {
+      "path": "train/wav/SSB0631/SSB06310023.wav",
+      "speaker": "SSB0631",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "aabca6e2fe41b61b339b2d94b38bff6e1ba70a114a4cf341dd7c1619650d2398",
+      "sha256": "6995e0520ba42fbc7527ce6dc04be654b2618506ecdfdac56e7735baf45b1110"
+    },
+    {
+      "path": "train/wav/SSB0631/SSB06310033.wav",
+      "speaker": "SSB0631",
+      "split": "test",
+      "role": "outsider",
+      "text_hash": "2b3d87df52cd71a0f8a6b5c55aa3278dbac79ef8df62f11e07f6781371f83c28",
+      "sha256": "3039e00e00afe4f38ed3d8f3e42b6f3c2c6406b498d12b89b3a287129825cd25"
+    },
+    {
+      "path": "test/wav/SSB0246/SSB02460313.wav",
+      "speaker": "SSB0246",
+      "split": "short",
+      "role": "short",
+      "text_hash": "ca9ff7def6d83b2565a4de5e349803175e66f90626d462be84bae78d9e2ccad3",
+      "sha256": "b6826e662f619870884ccd91c746bfffc294860e828b6d7af791944b5c957d48"
+    },
+    {
+      "path": "test/wav/SSB0565/SSB05650411.wav",
+      "speaker": "SSB0565",
+      "split": "short",
+      "role": "short",
+      "text_hash": "27a4aca7d6087a450cab80b4063e18b4e94ada983e9b0f9fbeec4647b87c8ad0",
+      "sha256": "d40fb87222f0a84d7f30381481d5f5972bf28eb6ce4f58bd6854054f25f33495"
+    },
+    {
+      "path": "test/wav/SSB0354/SSB03540280.wav",
+      "speaker": "SSB0354",
+      "split": "short",
+      "role": "short",
+      "text_hash": "d5f5a7a010731feb6cc67fcbde1bc7133c86019f6d88186e5075344f59de5ff5",
+      "sha256": "312e43212df0a45340d76109a303a5ad4dcfa35e4e205e04bdadf14e58e3ca03"
+    },
+    {
+      "path": "test/wav/SSB0395/SSB03950387.wav",
+      "speaker": "SSB0395",
+      "split": "short",
+      "role": "short",
+      "text_hash": "10ff0c9d666d6d7f2f3095859506d88c38d5e25f104d9ddce291344e6583e3d9",
+      "sha256": "44d51151d8579176be040fe50d0aebe3113c864c6e6ccb11d92a6f9253a27c16"
+    },
+    {
+      "path": "test/wav/SSB0309/SSB03090282.wav",
+      "speaker": "SSB0309",
+      "split": "short",
+      "role": "short",
+      "text_hash": "9728beedb25a9b70d615b2ff15940f443ea2c3c2897a969737f50a8bc6757af1",
+      "sha256": "f8abf4f1ff26367ac053bc37f7d53b0f20fd8e1622d1c60a4e344e8e3bab16dc"
+    },
+    {
+      "path": "test/wav/SSB0623/SSB06230379.wav",
+      "speaker": "SSB0623",
+      "split": "short",
+      "role": "short",
+      "text_hash": "8771e3682df14b363486a29b23ab1e34d21bb3ac42d7e82178546bdf81d340ec",
+      "sha256": "f2f718b248f3468fa92c098c53e47532ff70cb1e8681641d88f3d961d564c7bc"
+    },
+    {
+      "path": "test/wav/SSB0434/SSB04340409.wav",
+      "speaker": "SSB0434",
+      "split": "short",
+      "role": "short",
+      "text_hash": "d57c4886ad33950eeb1e2beb522172e38363884b6da7755d0dab0282fef702d7",
+      "sha256": "cb6a4fe060af25890ec280d7fb09a52aa3529af72919c947e108c24694145f28"
+    },
+    {
+      "path": "test/wav/SSB0434/SSB04340400.wav",
+      "speaker": "SSB0434",
+      "split": "short",
+      "role": "short",
+      "text_hash": "d26d64795f1d4a2c245816ced359c08980ebc716817397d93ee7bb23bbbd2b6b",
+      "sha256": "6387f76da51602a73e45421cc20871feabac53bf1232419e07f1a48b8150b101"
+    },
+    {
+      "path": "test/wav/SSB0427/SSB04270355.wav",
+      "speaker": "SSB0427",
+      "split": "short",
+      "role": "short",
+      "text_hash": "220ac6c5a3602b7174eda0a96c6af08f689a06c2a99e4778eb01b255f38097ff",
+      "sha256": "3525c941cc19cdbd3a9ad110b6e2968ce3083faea328c0ea84eef04b60095f1c"
+    },
+    {
+      "path": "test/wav/SSB0307/SSB03070233.wav",
+      "speaker": "SSB0307",
+      "split": "short",
+      "role": "short",
+      "text_hash": "f2d1a2076ef20514ef381be87911d5c6a0f694779ac171cec187e1976eee745d",
+      "sha256": "4179d4e1c9c1c8810a68678f5b29189a8268b4da187eeb011c0b9bae276306c6"
+    },
+    {
+      "path": "test/wav/SSB0315/SSB03150270.wav",
+      "speaker": "SSB0315",
+      "split": "short",
+      "role": "short",
+      "text_hash": "c57554c5a96092767dfa8f2b65c02096cde33f025499cded1f4910e7e2e33aa3",
+      "sha256": "5491e5ae77b64fe2b12282eca99acf5c30f575dc4f1b935e5c635207998c51f5"
+    },
+    {
+      "path": "test/wav/SSB0122/SSB01220150.wav",
+      "speaker": "SSB0122",
+      "split": "short",
+      "role": "short",
+      "text_hash": "8db27f15f12fd998e52b6529eb9d01994c3f983c41d5166dda76ddcc81c5c6c9",
+      "sha256": "8980ed0052379adffd3656cd12646be4ed7010a1df76aa5399441fb2027c9f42"
+    },
+    {
+      "path": "test/wav/SSB0307/SSB03070250.wav",
+      "speaker": "SSB0307",
+      "split": "short",
+      "role": "short",
+      "text_hash": "8845f57949dc537815ae3c93ea8150fd98d09a43b628569d3fc714b248b93670",
+      "sha256": "123fc814658885f7b3b6bc04ade8b1c4c0921f7d87e414d2c8c937b5f5789f44"
+    },
+    {
+      "path": "test/wav/SSB0427/SSB04270468.wav",
+      "speaker": "SSB0427",
+      "split": "short",
+      "role": "short",
+      "text_hash": "c7175133361e6e253f2a09aea2627c1f05e3d0a432b1497a59724bafbc529824",
+      "sha256": "d1a5567c5c1891e552f92e9206183e8919c12244a188b62f8cc64ab7084e5e50"
+    },
+    {
+      "path": "test/wav/SSB0623/SSB06230409.wav",
+      "speaker": "SSB0623",
+      "split": "short",
+      "role": "short",
+      "text_hash": "566c192d7180ac24547ab108914091fde5563b01f8f250803e5330dcb45de04a",
+      "sha256": "8ac2535e149c2054e7395a95428e99147989d88b10ccda2c4b0f38da053d17d3"
+    },
+    {
+      "path": "test/wav/SSB0393/SSB03930321.wav",
+      "speaker": "SSB0393",
+      "split": "short",
+      "role": "short",
+      "text_hash": "85bf74961e252a34b03b003c7d5112e6df920882b07f8a694248ab8099c2ce4a",
+      "sha256": "201f4d167bd5e230a9dc7c37a2d44c2515ce3b8525590acb6d42f10de0a141df"
+    }
+  ]
+}

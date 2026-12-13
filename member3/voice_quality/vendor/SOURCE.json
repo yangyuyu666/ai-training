@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/modelscope/3D-Speaker",
+  "commit": "065629c313eaf1a01c65c640c46d77e61e9607b4",
+  "license": "Apache-2.0",
+  "modifications": [
+    "DTDNN.py uses a relative import for the vendored layers module."
+  ],
+  "files": [
+    {
+      "path": "voice_quality/vendor/campplus/DTDNN.py",
+      "url": "https://raw.githubusercontent.com/modelscope/3D-Speaker/065629c313eaf1a01c65c640c46d77e61e9607b4/speakerlab/models/campplus/DTDNN.py",
+      "sha256": "cc80b92b490a97956fcb666a42a2a69f09c074eb94910dcd94e28142aaa767a2",
+      "bytes": 4353
+    },
+    {
+      "path": "voice_quality/vendor/campplus/layers.py",
+      "url": "https://raw.githubusercontent.com/modelscope/3D-Speaker/065629c313eaf1a01c65c640c46d77e61e9607b4/speakerlab/models/campplus/layers.py",
+      "sha256": "b3d28ad94d14b30fcd20c96d1d83516d4e44de733959460b358e90d97476adb8",
+      "bytes": 9100
+    },
+    {
+      "path": "voice_quality/vendor/LICENSE-3D-Speaker",
+      "url": "https://raw.githubusercontent.com/modelscope/3D-Speaker/065629c313eaf1a01c65c640c46d77e61e9607b4/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    }
+  ],
+  "hash_note": "Hashes identify the local files after the documented import adjustment."
+}

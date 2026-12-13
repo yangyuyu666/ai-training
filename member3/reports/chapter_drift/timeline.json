@@ -1,0 +1,317 @@
+{
+  "project_id": "aishell3-c9-demo",
+  "character_id": "lead",
+  "diagnostic_only": true,
+  "rules": {
+    "min_lines": 2,
+    "drop": 0.15,
+    "centroid_min": 0.65,
+    "consecutive": 2
+  },
+  "chapters": [
+    {
+      "job_id": "aishell3-c9-demo-chapter-1",
+      "ordinal": 1,
+      "chapter_id": "chapter-1",
+      "script_version": 1,
+      "mode": "offline",
+      "voice_id": "SSB0193",
+      "voice_profile_version": 1,
+      "reset_reason": null,
+      "lines": [
+        {
+          "position": 0,
+          "attempt": 0,
+          "segment_id": "SSB01930090",
+          "reference_similarity": 0.7184743285179138,
+          "margin": 0.35147154331207275,
+          "status": "eligible"
+        },
+        {
+          "position": 1,
+          "attempt": 0,
+          "segment_id": "SSB01930046",
+          "reference_similarity": 0.8845059275627136,
+          "margin": 0.43962302803993225,
+          "status": "eligible"
+        }
+      ],
+      "usable": 2,
+      "conflicts": [],
+      "flagged": [],
+      "median_reference": 0.8014901280403137,
+      "baseline_chapter_id": "chapter-1",
+      "baseline_reference": 0.8014901280403137,
+      "shift_count": 0,
+      "status": "baseline",
+      "review_positions": []
+    },
+    {
+      "job_id": "aishell3-c9-demo-chapter-2",
+      "ordinal": 2,
+      "chapter_id": "chapter-2",
+      "script_version": 1,
+      "mode": "offline",
+      "voice_id": "SSB0193",
+      "voice_profile_version": 1,
+      "reset_reason": null,
+      "lines": [
+        {
+          "position": 0,
+          "attempt": 0,
+          "segment_id": "SSB01930054",
+          "reference_similarity": 0.7043473720550537,
+          "margin": 0.46011799573898315,
+          "baseline_similarity": 0.7531286478042603,
+          "reference_drop": 0.09714275598526001,
+          "status": "consistent"
+        },
+        {
+          "position": 1,
+          "attempt": 0,
+          "segment_id": "SSB00800075",
+          "reference_similarity": 0.3721908926963806,
+          "margin": -0.4340518116950989,
+          "status": "role_conflict",
+          "rival_character_id": "SSB0080"
+        }
+      ],
+      "usable": 1,
+      "conflicts": [
+        1
+      ],
+      "flagged": [],
+      "median_reference": 0.7043473720550537,
+      "baseline_chapter_id": "chapter-1",
+      "baseline_reference": 0.8014901280403137,
+      "shift_count": 0,
+      "status": "role_conflict",
+      "review_positions": [
+        1
+      ]
+    },
+    {
+      "job_id": "aishell3-c9-demo-chapter-3",
+      "ordinal": 3,
+      "chapter_id": "chapter-3",
+      "script_version": 1,
+      "mode": "offline",
+      "voice_id": "SSB0193",
+      "voice_profile_version": 1,
+      "reset_reason": null,
+      "lines": [
+        {
+          "position": 0,
+          "attempt": 0,
+          "segment_id": "SSB06310008",
+          "reference_similarity": 0.24984337389469147,
+          "margin": 0.08391092717647552,
+          "baseline_similarity": 0.33705732226371765,
+          "reference_drop": 0.5516467541456223,
+          "status": "shift"
+        },
+        {
+          "position": 1,
+          "attempt": 0,
+          "segment_id": "SSB06310087",
+          "reference_similarity": 0.33779120445251465,
+          "margin": 0.15778610110282898,
+          "baseline_similarity": 0.4000941812992096,
+          "reference_drop": 0.4636989235877991,
+          "status": "shift"
+        }
+      ],
+      "usable": 2,
+      "conflicts": [],
+      "flagged": [
+        0,
+        1
+      ],
+      "median_reference": 0.29381728917360306,
+      "baseline_chapter_id": "chapter-1",
+      "baseline_reference": 0.8014901280403137,
+      "shift_count": 2,
+      "status": "watch",
+      "review_positions": [
+        0,
+        1
+      ]
+    },
+    {
+      "job_id": "aishell3-c9-demo-chapter-4",
+      "ordinal": 4,
+      "chapter_id": "chapter-4",
+      "script_version": 1,
+      "mode": "offline",
+      "voice_id": "SSB0193",
+      "voice_profile_version": 1,
+      "reset_reason": null,
+      "lines": [
+        {
+          "position": 0,
+          "attempt": 0,
+          "segment_id": "SSB06310081",
+          "reference_similarity": 0.3284566402435303,
+          "margin": 0.12478631734848022,
+          "baseline_similarity": 0.3402332365512848,
+          "reference_drop": 0.47303348779678345,
+          "status": "shift"
+        },
+        {
+          "position": 1,
+          "attempt": 0,
+          "segment_id": "SSB06310023",
+          "reference_similarity": 0.2179795503616333,
+          "margin": 0.03791108727455139,
+          "baseline_similarity": 0.26026347279548645,
+          "reference_drop": 0.5835105776786804,
+          "status": "shift"
+        }
+      ],
+      "usable": 2,
+      "conflicts": [],
+      "flagged": [
+        0,
+        1
+      ],
+      "median_reference": 0.2732180953025818,
+      "baseline_chapter_id": "chapter-1",
+      "baseline_reference": 0.8014901280403137,
+      "shift_count": 2,
+      "status": "persistent_drift",
+      "review_positions": [
+        0,
+        1
+      ]
+    },
+    {
+      "job_id": "aishell3-c9-demo-chapter-5",
+      "ordinal": 5,
+      "chapter_id": "chapter-5",
+      "script_version": 1,
+      "mode": "offline",
+      "voice_id": "SSB0193",
+      "voice_profile_version": 1,
+      "reset_reason": null,
+      "lines": [
+        {
+          "position": 0,
+          "attempt": 0,
+          "segment_id": "SSB01930105",
+          "reference_similarity": 0.6952735781669617,
+          "margin": 0.2996232211589813,
+          "baseline_similarity": 0.741195559501648,
+          "reference_drop": 0.10621654987335205,
+          "status": "consistent"
+        },
+        {
+          "position": 1,
+          "attempt": 0,
+          "segment_id": "SSB01930059",
+          "reference_similarity": 0.754745364189148,
+          "margin": 0.40308669209480286,
+          "baseline_similarity": 0.7418489456176758,
+          "reference_drop": 0.04674476385116577,
+          "status": "consistent"
+        }
+      ],
+      "usable": 2,
+      "conflicts": [],
+      "flagged": [],
+      "median_reference": 0.7250094711780548,
+      "baseline_chapter_id": "chapter-1",
+      "baseline_reference": 0.8014901280403137,
+      "shift_count": 0,
+      "status": "recovered",
+      "review_positions": []
+    },
+    {
+      "job_id": "aishell3-c9-demo-chapter-6",
+      "ordinal": 6,
+      "chapter_id": "chapter-6",
+      "script_version": 1,
+      "mode": "offline",
+      "voice_id": "SSB0080",
+      "voice_profile_version": 1,
+      "reset_reason": "voice_changed",
+      "lines": [
+        {
+          "position": 0,
+          "attempt": 0,
+          "segment_id": "SSB00800013",
+          "reference_similarity": 0.7023099660873413,
+          "margin": 0.4101511240005493,
+          "status": "eligible"
+        },
+        {
+          "position": 1,
+          "attempt": 0,
+          "segment_id": "SSB00800051",
+          "reference_similarity": 0.707495391368866,
+          "margin": 0.3587508499622345,
+          "status": "eligible"
+        }
+      ],
+      "usable": 2,
+      "conflicts": [],
+      "flagged": [],
+      "median_reference": 0.7049026787281036,
+      "baseline_chapter_id": "chapter-6",
+      "baseline_reference": 0.7049026787281036,
+      "shift_count": 0,
+      "status": "baseline",
+      "review_positions": []
+    }
+  ],
+  "note": "受控章节，真实 CAM++ 推理。第 2 章混入已登记角色，第 3、4 章用未登记说话人模拟明显偏移，第 6 章变更声音绑定。没有运行 TTS 或 ASR。",
+  "controls": {
+    "SSB0080": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0193": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0502": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0632": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0339": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0686": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0629": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0241": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0316": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0407": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0073": {
+      "status": "stable",
+      "review_positions": []
+    },
+    "SSB0623": {
+      "status": "stable",
+      "review_positions": []
+    }
+  }
+}

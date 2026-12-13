@@ -1,0 +1,24 @@
+{
+  "status": "experimental_only",
+  "auto_submit": false,
+  "thresholds": {
+    "self_min": 0.5670574307441711,
+    "margin_min": 0.16796419024467468
+  },
+  "rule": "separate_min_balanced_error_v1",
+  "model": {
+    "model_id": "iic/speech_campplus_sv_zh-cn_16k-common",
+    "model_revision": "v1.0.0",
+    "model_sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8",
+    "architecture_sha256": "cc80b92b490a97956fcb666a42a2a69f09c074eb94910dcd94e28142aaa767a2",
+    "layers_sha256": "b3d28ad94d14b30fcd20c96d1d83516d4e44de733959460b358e90d97476adb8",
+    "architecture_commit": "065629c313eaf1a01c65c640c46d77e61e9607b4",
+    "frontend": "kaldi-native-fbank-80-mean-norm-povey25ms10ms-snip-v1",
+    "frontend_version": "1.23.3",
+    "torch_version": "2.13.0+cpu",
+    "preprocessing": "16k-resample-poly-highest-rms-channel-v1",
+    "embedding_size": 192,
+    "device": "cpu"
+  },
+  "manifest_sha256": "5ff451551a835a54e897299f85256860f25b7874f9b6055dcb22a7572ab1b110"
+}

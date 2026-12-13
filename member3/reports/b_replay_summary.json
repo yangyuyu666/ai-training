@@ -1,0 +1,329 @@
+{
+  "source": "member2/demo/four-voice-baseline.mp3",
+  "mp3_sha256": "ff9b5718bfccdce3706ebd5bf13f967e4049d58c2c0ab721c49bdd8e6ca8ef28",
+  "service_sha256": "a40f4ad997deeb73a00dc0e72c2be2ca5b275165d3ba7a79e7024038fb6202e0",
+  "note": "B 实际 FastAPI 和队列，CAM++ 和 SenseVoice 实测。合成器回放已有 MP3，动作均为测试输入，未执行新合成或自动放行。",
+  "total_reference_characters": 56,
+  "total_edits": 0,
+  "corpus_cer": 0.0,
+  "segments": [
+    {
+      "character_id": "char_001",
+      "voice_id": "aishell_ssb1020",
+      "identity": {
+        "status": "uncalibrated",
+        "target_character_id": "char_001",
+        "self_similarity": 0.7805082201957703,
+        "strongest_other_character_id": "char_002",
+        "margin": 0.6309260129928589,
+        "role_confusion_checked": true,
+        "reference_scores": {
+          "char_001": 0.7805082201957703,
+          "char_002": 0.14958220720291138,
+          "char_003": 0.09099221229553223,
+          "char_004": 0.07751855254173279
+        },
+        "thresholds": null,
+        "threshold_source": null,
+        "reasons": [
+          "thresholds_not_configured"
+        ]
+      },
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "transcript": "你明明答应过我为什么还要骗我",
+        "normalized_expected": "你明明答应过我为什么还要骗我",
+        "normalized_transcript": "你明明答应过我为什么还要骗我",
+        "reference_length": 14,
+        "cer": 0.0,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "pass",
+        "counts": {
+          "substitution": 0,
+          "deletion": 0,
+          "insertion": 0
+        },
+        "edit_distance": 0,
+        "differences": [],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      },
+      "suggestion": {
+        "action": "manual",
+        "reason": "未指定音色阈值，请先标定并试听"
+      }
+    },
+    {
+      "character_id": "char_002",
+      "voice_id": "aishell_ssb0590",
+      "identity": {
+        "status": "uncalibrated",
+        "target_character_id": "char_002",
+        "self_similarity": 0.8496423959732056,
+        "strongest_other_character_id": "char_001",
+        "margin": 0.7107877731323242,
+        "role_confusion_checked": true,
+        "reference_scores": {
+          "char_001": 0.13885462284088135,
+          "char_002": 0.8496423959732056,
+          "char_003": 0.0031362567096948624,
+          "char_004": 0.07700848579406738
+        },
+        "thresholds": null,
+        "threshold_source": null,
+        "reasons": [
+          "thresholds_not_configured"
+        ]
+      },
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "transcript": "你明明答应过我为什么还要骗我",
+        "normalized_expected": "你明明答应过我为什么还要骗我",
+        "normalized_transcript": "你明明答应过我为什么还要骗我",
+        "reference_length": 14,
+        "cer": 0.0,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "pass",
+        "counts": {
+          "substitution": 0,
+          "deletion": 0,
+          "insertion": 0
+        },
+        "edit_distance": 0,
+        "differences": [],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      },
+      "suggestion": {
+        "action": "manual",
+        "reason": "未指定音色阈值，请先标定并试听"
+      }
+    },
+    {
+      "character_id": "char_003",
+      "voice_id": "aishell_ssb0863",
+      "identity": {
+        "status": "uncalibrated",
+        "target_character_id": "char_003",
+        "self_similarity": 0.668570876121521,
+        "strongest_other_character_id": "char_001",
+        "margin": 0.5387074649333954,
+        "role_confusion_checked": true,
+        "reference_scores": {
+          "char_001": 0.1298634111881256,
+          "char_002": 0.01989135704934597,
+          "char_003": 0.668570876121521,
+          "char_004": -0.0677233636379242
+        },
+        "thresholds": null,
+        "threshold_source": null,
+        "reasons": [
+          "thresholds_not_configured"
+        ]
+      },
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "transcript": "你明明答应过我为什么还要骗我",
+        "normalized_expected": "你明明答应过我为什么还要骗我",
+        "normalized_transcript": "你明明答应过我为什么还要骗我",
+        "reference_length": 14,
+        "cer": 0.0,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "pass",
+        "counts": {
+          "substitution": 0,
+          "deletion": 0,
+          "insertion": 0
+        },
+        "edit_distance": 0,
+        "differences": [],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      },
+      "suggestion": {
+        "action": "manual",
+        "reason": "未指定音色阈值，请先标定并试听"
+      }
+    },
+    {
+      "character_id": "char_004",
+      "voice_id": "aishell_ssb1593",
+      "identity": {
+        "status": "uncalibrated",
+        "target_character_id": "char_004",
+        "self_similarity": 0.6801223158836365,
+        "strongest_other_character_id": "char_002",
+        "margin": 0.5946981236338615,
+        "role_confusion_checked": true,
+        "reference_scores": {
+          "char_001": 0.08229263871908188,
+          "char_002": 0.08542419224977493,
+          "char_003": 0.020452897995710373,
+          "char_004": 0.6801223158836365
+        },
+        "thresholds": null,
+        "threshold_source": null,
+        "reasons": [
+          "thresholds_not_configured"
+        ]
+      },
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "transcript": "你明明答应过我为什么还要骗我",
+        "normalized_expected": "你明明答应过我为什么还要骗我",
+        "normalized_transcript": "你明明答应过我为什么还要骗我",
+        "reference_length": 14,
+        "cer": 0.0,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "pass",
+        "counts": {
+          "substitution": 0,
+          "deletion": 0,
+          "insertion": 0
+        },
+        "edit_distance": 0,
+        "differences": [],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      },
+      "suggestion": {
+        "action": "manual",
+        "reason": "未指定音色阈值，请先标定并试听"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0",
+      "position": 0,
+      "attempt": 0,
+      "source": "operator",
+      "payload": {
+        "action": "accept",
+        "reason": "接口演练：模拟人工通过"
+      },
+      "status": "submitted",
+      "response": {
+        "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0"
+      }
+    },
+    {
+      "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0",
+      "position": 1,
+      "attempt": 0,
+      "source": "operator",
+      "payload": {
+        "action": "retry",
+        "reason": "接口演练：模拟试听发现语速过快",
+        "speed": 0.9
+      },
+      "status": "submitted",
+      "response": {
+        "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0"
+      }
+    },
+    {
+      "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0",
+      "position": 2,
+      "attempt": 0,
+      "source": "operator",
+      "payload": {
+        "action": "manual",
+        "reason": "接口演练：待人工复核"
+      },
+      "status": "submitted",
+      "response": {
+        "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0"
+      }
+    },
+    {
+      "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0",
+      "position": 3,
+      "attempt": 0,
+      "source": "operator",
+      "payload": {
+        "action": "accept",
+        "reason": "接口演练：模拟人工通过"
+      },
+      "status": "submitted",
+      "response": {
+        "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0"
+      }
+    },
+    {
+      "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0",
+      "position": 1,
+      "attempt": 1,
+      "source": "operator",
+      "payload": {
+        "action": "accept",
+        "reason": "接口演练：模拟新候选通过"
+      },
+      "status": "submitted",
+      "response": {
+        "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0"
+      }
+    },
+    {
+      "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0",
+      "position": 2,
+      "attempt": 0,
+      "source": "operator",
+      "payload": {
+        "action": "accept",
+        "reason": "接口演练：模拟人工复核后通过"
+      },
+      "status": "submitted",
+      "response": {
+        "job_id": "f39aa8dca96869c5a533af3f3d8d317fd3cc9696f6a389b86199736bbf4fefd0"
+      }
+    }
+  ],
+  "retry_audio_sha256": [
+    "797208d40eb8d95ee6e6c9de492abebcb13b27a8439e9f3f2f81680295fe5731",
+    "797208d40eb8d95ee6e6c9de492abebcb13b27a8439e9f3f2f81680295fe5731"
+  ],
+  "candidate_counts": [
+    1,
+    2,
+    1,
+    1
+  ],
+  "final_state": "completed"
+}

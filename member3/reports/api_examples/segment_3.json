@@ -1,0 +1,267 @@
+{
+  "segment": {
+    "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+    "position": 3,
+    "state": "accepted",
+    "attempt": 0,
+    "segment_id": "baseline_04",
+    "character_id": "char_004",
+    "issue": "pass",
+    "suggestion": "accept",
+    "assessed_at": "2026-12-12T09:21:54.355226+00:00",
+    "self_similarity": 0.6801223158836365,
+    "margin": 0.5946981236338615,
+    "cer": 0.0,
+    "text": "你明明答应过我，为什么还要骗我！",
+    "reason": "音色达到指定阈值，规范化转写与原文一致",
+    "error": null
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "audio_sha256": "9c90d60a4a2373b9b12586f19be75f16a8be6b30bdfc210e4d488897905f71a2",
+      "audio_url": "/api/quality/jobs/688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0/segments/3/candidates/0/audio",
+      "candidate": {
+        "attempt": 0,
+        "character_id": "char_004",
+        "reference_sha256": "eafd3c9aa1ae8a60e919fabde820cdd1e823c285c72561836e941c5de75b3eb9",
+        "script_version": 1,
+        "segment_id": "baseline_04",
+        "synthesis_text": "你明明答应过我，为什么还要骗我！",
+        "text": "你明明答应过我，为什么还要骗我！",
+        "voice_id": "aishell_ssb1593",
+        "voice_profile_version": 1
+      },
+      "decision": {
+        "attempt": 0,
+        "comparison": {
+          "best_passing_attempt": 0,
+          "candidates": [
+            {
+              "attempt": 0,
+              "audio_sha256": "9c90d60a4a2373b9b12586f19be75f16a8be6b30bdfc210e4d488897905f71a2",
+              "cer": 0.0,
+              "identity": "identity_pass",
+              "issue": "pass",
+              "margin": 0.5946981236338615,
+              "self_similarity": 0.6801223158836365
+            }
+          ],
+          "flags": []
+        },
+        "issue": "pass",
+        "payload": {
+          "action": "accept",
+          "reason": "音色达到指定阈值，规范化转写与原文一致"
+        },
+        "policy_version": "c4-v1",
+        "remaining_retries": 2,
+        "stop_reason": null
+      },
+      "position": 3,
+      "quality": {
+        "audio": {
+          "clipping_ratio": 0.0,
+          "duration_seconds": 3.8,
+          "energy_active_seconds": 2.86,
+          "has_enough_audio": true,
+          "original_channels": 1,
+          "original_sample_rate": 24000,
+          "path": "/jobs/688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0/segments/3/candidates/0",
+          "peak": 0.786102294921875,
+          "rms": 0.16849143980388262,
+          "sample_rate": 16000,
+          "selected_channel": 0,
+          "warnings": [
+            "resampled_to_16000_hz"
+          ]
+        },
+        "character_id": "char_004",
+        "content_check": {
+          "cer": 0.0,
+          "counts": {
+            "deletion": 0,
+            "insertion": 0,
+            "substitution": 0
+          },
+          "differences": [],
+          "edit_distance": 0,
+          "expected_text": "你明明答应过我，为什么还要骗我！",
+          "model": {
+            "language": "zh",
+            "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+            "provider": "cpu",
+            "runtime": "1.13.8",
+            "sha256": {
+              "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+              "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc"
+            },
+            "use_itn": false
+          },
+          "normalization": "zh-nfkc-spoken-numbers-v1",
+          "normalized_expected": "你明明答应过我为什么还要骗我",
+          "normalized_transcript": "你明明答应过我为什么还要骗我",
+          "reference_length": 14,
+          "status": "pass",
+          "transcript": "你明明答应过我为什么还要骗我"
+        },
+        "elapsed_seconds": 0.1754828000011912,
+        "embedding_cache_hit": true,
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "generated_at": "2026-12-12T09:21:54.355226+00:00",
+        "identity": {
+          "margin": 0.5946981236338615,
+          "reasons": [],
+          "reference_scores": {
+            "char_001": 0.08229263871908188,
+            "char_002": 0.08542419224977493,
+            "char_003": 0.020452897995710373,
+            "char_004": 0.6801223158836365
+          },
+          "role_confusion_checked": true,
+          "self_similarity": 0.6801223158836365,
+          "status": "identity_pass",
+          "strongest_other_character_id": "char_002",
+          "target_character_id": "char_004",
+          "threshold_source": "caller_supplied_not_validated_by_this_tool",
+          "thresholds": {
+            "margin_min": 0.1,
+            "self_min": 0.4
+          }
+        },
+        "model": {
+          "architecture_commit": "065629c313eaf1a01c65c640c46d77e61e9607b4",
+          "architecture_sha256": "cc80b92b490a97956fcb666a42a2a69f09c074eb94910dcd94e28142aaa767a2",
+          "device": "cpu",
+          "embedding_size": 192,
+          "frontend": "kaldi-native-fbank-80-mean-norm-povey25ms10ms-snip-v1",
+          "frontend_version": "1.23.3",
+          "layers_sha256": "b3d28ad94d14b30fcd20c96d1d83516d4e44de733959460b358e90d97476adb8",
+          "model_id": "iic/speech_campplus_sv_zh-cn_16k-common",
+          "model_revision": "v1.0.0",
+          "model_sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8",
+          "preprocessing": "16k-resample-poly-highest-rms-channel-v1",
+          "torch_version": "2.13.0+cpu"
+        },
+        "reference_audio": {
+          "char_001": [
+            {
+              "clipping_ratio": 3.095735624177695e-05,
+              "duration_seconds": 2.9299375,
+              "embedding_cache_hit": true,
+              "energy_active_seconds": 2.22,
+              "has_enough_audio": true,
+              "original_channels": 1,
+              "original_sample_rate": 22050,
+              "path": "/voices/aishell_ssb1020/preview",
+              "peak": 1.0,
+              "rms": 0.10375196068223966,
+              "sample_rate": 16000,
+              "selected_channel": 0,
+              "sha256": "bbd0b6ea629df44cabecab38d05a3bf0664b3dffbad2f87753c9eeaab3de1e04",
+              "warnings": [
+                "resampled_to_16000_hz"
+              ]
+            }
+          ],
+          "char_002": [
+            {
+              "clipping_ratio": 1.761431691678997e-05,
+              "duration_seconds": 2.57475,
+              "embedding_cache_hit": true,
+              "energy_active_seconds": 2.0,
+              "has_enough_audio": true,
+              "original_channels": 1,
+              "original_sample_rate": 22050,
+              "path": "/voices/aishell_ssb0590/preview",
+              "peak": 1.0,
+              "rms": 0.123775714947072,
+              "sample_rate": 16000,
+              "selected_channel": 0,
+              "sha256": "2dfb2dfe324df3f14728628c90c15459bda30ac29976b87055c6e8a342176a57",
+              "warnings": [
+                "resampled_to_16000_hz"
+              ]
+            }
+          ],
+          "char_003": [
+            {
+              "clipping_ratio": 1.7897091722595077e-05,
+              "duration_seconds": 2.5340625,
+              "embedding_cache_hit": true,
+              "energy_active_seconds": 1.78,
+              "has_enough_audio": true,
+              "original_channels": 1,
+              "original_sample_rate": 22050,
+              "path": "/voices/aishell_ssb0863/preview",
+              "peak": 1.0,
+              "rms": 0.11847070099975122,
+              "sample_rate": 16000,
+              "selected_channel": 0,
+              "sha256": "b02a476abcb88e4f8d0d2bc6376f9f9a1a07072647e8c9ddabc930a5472e2179",
+              "warnings": [
+                "resampled_to_16000_hz"
+              ]
+            }
+          ],
+          "char_004": [
+            {
+              "clipping_ratio": 1.5801283064184813e-05,
+              "duration_seconds": 2.870125,
+              "embedding_cache_hit": true,
+              "energy_active_seconds": 2.2,
+              "has_enough_audio": true,
+              "original_channels": 1,
+              "original_sample_rate": 22050,
+              "path": "/voices/aishell_ssb1593/preview",
+              "peak": 1.0,
+              "rms": 0.16004463123974422,
+              "sample_rate": 16000,
+              "selected_channel": 0,
+              "sha256": "eafd3c9aa1ae8a60e919fabde820cdd1e823c285c72561836e941c5de75b3eb9",
+              "warnings": [
+                "resampled_to_16000_hz"
+              ]
+            }
+          ]
+        },
+        "retry_suggestion": {
+          "action": "accept",
+          "adjustment": {},
+          "content_check_status": "pass",
+          "executes_generation": false,
+          "issue": "pass",
+          "max_retries": 2,
+          "reason": "音色达到指定阈值，规范化转写与原文一致",
+          "remaining_retries": 2,
+          "retries_completed": 0,
+          "stop_reason": null
+        },
+        "schema_version": "0.1",
+        "segment_id": "baseline_04",
+        "voice_profile_version": 1
+      },
+      "suggestion": {
+        "action": "accept",
+        "reason": "音色达到指定阈值，规范化转写与原文一致"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "attempt": 0,
+      "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+      "payload": {
+        "action": "accept",
+        "reason": "音色达到指定阈值，规范化转写与原文一致"
+      },
+      "position": 3,
+      "response": {
+        "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0"
+      },
+      "source": "c4-v1",
+      "status": "submitted",
+      "recorded_at": "2026-12-12T09:21:57.622589+00:00"
+    }
+  ]
+}

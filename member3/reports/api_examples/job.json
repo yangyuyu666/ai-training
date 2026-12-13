@@ -1,0 +1,12 @@
+{
+  "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+  "base_url": "http://testserver",
+  "state": "manual_review",
+  "mode": "replay",
+  "updated_at": "2026-12-12T09:21:57.622589+00:00",
+  "segment_count": 4,
+  "accepted_count": 2,
+  "manual_count": 2,
+  "attempt_count": 7,
+  "retry_count": 3
+}

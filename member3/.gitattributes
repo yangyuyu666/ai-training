@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Preserve byte-for-byte checksums of the existing calibration sample list.
+data/aishell3_calibration.json -text whitespace=cr-at-eol

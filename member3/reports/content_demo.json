@@ -1,0 +1,170 @@
+{
+  "source": "member2/demo/four-voice-baseline.mp3",
+  "segment_id": "baseline_01",
+  "purpose": "受控测试。人为改变预期台词或音频，不能据此断定原始合成存在错误。",
+  "cases": [
+    {
+      "id": "original",
+      "construction": "原始第一段",
+      "audio": ".cache/listening/original.wav",
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "transcript": "你明明答应过我为什么还要骗我",
+        "normalized_expected": "你明明答应过我为什么还要骗我",
+        "normalized_transcript": "你明明答应过我为什么还要骗我",
+        "reference_length": 14,
+        "cer": 0.0,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "pass",
+        "counts": {
+          "substitution": 0,
+          "deletion": 0,
+          "insertion": 0
+        },
+        "edit_distance": 0,
+        "differences": [],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      }
+    },
+    {
+      "id": "substitution",
+      "construction": "仅将预期文本的“骗”换为“瞒”，音频未改",
+      "audio": ".cache/listening/substitution.wav",
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要瞒我！",
+        "transcript": "你明明答应过我为什么还要骗我",
+        "normalized_expected": "你明明答应过我为什么还要瞒我",
+        "normalized_transcript": "你明明答应过我为什么还要骗我",
+        "reference_length": 14,
+        "cer": 0.07142857142857142,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "needs_review",
+        "counts": {
+          "substitution": 1,
+          "deletion": 0,
+          "insertion": 0
+        },
+        "edit_distance": 1,
+        "differences": [
+          {
+            "type": "substitution",
+            "ref_start": 12,
+            "hyp_start": 12,
+            "ref_end": 13,
+            "hyp_end": 13,
+            "expected": "瞒",
+            "recognized": "骗"
+          }
+        ],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      }
+    },
+    {
+      "id": "truncated",
+      "construction": "移除末尾约三分之一录音",
+      "audio": ".cache/listening/truncated.wav",
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "transcript": "你明明答应过我为什么",
+        "normalized_expected": "你明明答应过我为什么还要骗我",
+        "normalized_transcript": "你明明答应过我为什么",
+        "reference_length": 14,
+        "cer": 0.2857142857142857,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "needs_review",
+        "counts": {
+          "substitution": 0,
+          "deletion": 4,
+          "insertion": 0
+        },
+        "edit_distance": 4,
+        "differences": [
+          {
+            "type": "deletion",
+            "ref_start": 10,
+            "hyp_start": 10,
+            "ref_end": 14,
+            "hyp_end": 10,
+            "expected": "还要骗我",
+            "recognized": ""
+          }
+        ],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      }
+    },
+    {
+      "id": "repeated",
+      "construction": "插入 250 毫秒静音后重复整句",
+      "audio": ".cache/listening/repeated.wav",
+      "content_check": {
+        "expected_text": "你明明答应过我，为什么还要骗我！",
+        "transcript": "你明明答应过我为什么还要骗我你明明答应过我为什么还要骗我",
+        "normalized_expected": "你明明答应过我为什么还要骗我",
+        "normalized_transcript": "你明明答应过我为什么还要骗我你明明答应过我为什么还要骗我",
+        "reference_length": 14,
+        "cer": 1.0,
+        "normalization": "zh-nfkc-spoken-numbers-v1",
+        "status": "needs_review",
+        "counts": {
+          "substitution": 0,
+          "deletion": 0,
+          "insertion": 14
+        },
+        "edit_distance": 14,
+        "differences": [
+          {
+            "type": "insertion",
+            "ref_start": 0,
+            "hyp_start": 0,
+            "ref_end": 0,
+            "hyp_end": 14,
+            "expected": "",
+            "recognized": "你明明答应过我为什么还要骗我",
+            "possible_repeat": true
+          }
+        ],
+        "model": {
+          "model_id": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+          "sha256": {
+            "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+            "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+          },
+          "runtime": "1.13.8",
+          "language": "zh",
+          "provider": "cpu",
+          "use_itn": false
+        }
+      }
+    }
+  ]
+}

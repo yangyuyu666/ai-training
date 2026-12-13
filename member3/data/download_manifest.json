@@ -1,0 +1,36 @@
+{
+  "model_id": "iic/speech_campplus_sv_zh-cn_16k-common",
+  "model_revision": "v1.0.0",
+  "model_license_as_listed": "Apache-2.0",
+  "source": "https://modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common",
+  "purpose": "Official labeled examples for an inference smoke test; not a validation corpus.",
+  "weights": {
+    "path": ".models/campplus_cn_common.bin",
+    "url": "https://modelscope.cn/api/v1/models/iic/speech_campplus_sv_zh-cn_16k-common/repo?Revision=v1.0.0&FilePath=campplus_cn_common.bin",
+    "sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8",
+    "bytes": 28036335
+  },
+  "audio": [
+    {
+      "path": "data/raw/speaker1_a_cn_16k.wav",
+      "url": "https://modelscope.cn/api/v1/models/iic/speech_campplus_sv_zh-cn_16k-common/repo?Revision=v1.0.0&FilePath=examples%2Fspeaker1_a_cn_16k.wav",
+      "sha256": "5f20ce0ddc378ca3239d3ce864b1142726a46a1221ae553912e4e142045df58b",
+      "bytes": 118932,
+      "speaker_id": "speaker1"
+    },
+    {
+      "path": "data/raw/speaker1_b_cn_16k.wav",
+      "url": "https://modelscope.cn/api/v1/models/iic/speech_campplus_sv_zh-cn_16k-common/repo?Revision=v1.0.0&FilePath=examples%2Fspeaker1_b_cn_16k.wav",
+      "sha256": "20745dc08a4281894d146140b99b9ef7417ac681119b7f7202f553cdf1a85f65",
+      "bytes": 157058,
+      "speaker_id": "speaker1"
+    },
+    {
+      "path": "data/raw/speaker2_a_cn_16k.wav",
+      "url": "https://modelscope.cn/api/v1/models/iic/speech_campplus_sv_zh-cn_16k-common/repo?Revision=v1.0.0&FilePath=examples%2Fspeaker2_a_cn_16k.wav",
+      "sha256": "8a6cffa452df32ef10503f7992f22ffcdd7f16c4e0273d13311bc5cdcb13abf4",
+      "bytes": 170028,
+      "speaker_id": "speaker2"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "segment": {
+    "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+    "position": 0,
+    "state": "accepted",
+    "attempt": 1,
+    "segment_id": "baseline_01",
+    "character_id": "char_001",
+    "issue": "pass",
+    "suggestion": "accept",
+    "assessed_at": "2026-12-12T09:21:54.888277+00:00",
+    "self_similarity": 0.7805082201957703,
+    "margin": 0.6309260129928589,
+    "cer": 0.0,
+    "text": "你明明答应过我，为什么还要骗我！",
+    "reason": "音色达到指定阈值，规范化转写与原文一致",
+    "error": null
+  },
+  "before": {
+    "attempt": 0,
+    "audio_url": "/api/quality/jobs/688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0/segments/0/candidates/0/audio",
+    "issue": "omission",
+    "self_similarity": 0.7510260343551636,
+    "margin": 0.596229761838913,
+    "cer": 0.2857142857142857,
+    "transcript": "你明明答应过我为什么",
+    "differences": [
+      {
+        "expected": "还要骗我",
+        "hyp_end": 10,
+        "hyp_start": 10,
+        "recognized": "",
+        "ref_end": 14,
+        "ref_start": 10,
+        "type": "deletion"
+      }
+    ],
+    "error": null
+  },
+  "after": {
+    "attempt": 1,
+    "audio_url": "/api/quality/jobs/688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0/segments/0/candidates/1/audio",
+    "issue": "pass",
+    "self_similarity": 0.7805082201957703,
+    "margin": 0.6309260129928589,
+    "cer": 0.0,
+    "transcript": "你明明答应过我为什么还要骗我",
+    "differences": [],
+    "error": null
+  },
+  "delta": {
+    "self_similarity": 0.02948218584060669,
+    "margin": 0.03469625115394592,
+    "cer": -0.2857142857142857
+  },
+  "reviews": [
+    {
+      "attempt": 0,
+      "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+      "payload": {
+        "action": "retry",
+        "instruction": "按原文完整朗读，注意读完整个句尾。",
+        "reason": "转写连续缺少至少两个字，疑似漏读"
+      },
+      "position": 0,
+      "response": {
+        "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0"
+      },
+      "source": "c4-v1",
+      "status": "submitted",
+      "recorded_at": "2026-12-12T09:21:57.622589+00:00"
+    }
+  ]
+}

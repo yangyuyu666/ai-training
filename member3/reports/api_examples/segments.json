@@ -1,0 +1,73 @@
+{
+  "total": 4,
+  "items": [
+    {
+      "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+      "position": 0,
+      "state": "accepted",
+      "attempt": 1,
+      "segment_id": "baseline_01",
+      "character_id": "char_001",
+      "issue": "pass",
+      "suggestion": "accept",
+      "assessed_at": "2026-12-12T09:21:54.888277+00:00",
+      "self_similarity": 0.7805082201957703,
+      "margin": 0.6309260129928589,
+      "cer": 0.0,
+      "text": "你明明答应过我，为什么还要骗我！",
+      "reason": "音色达到指定阈值，规范化转写与原文一致",
+      "error": null
+    },
+    {
+      "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+      "position": 1,
+      "state": "manual",
+      "attempt": 2,
+      "segment_id": "baseline_02",
+      "character_id": "char_002",
+      "issue": "repetition",
+      "suggestion": "manual",
+      "assessed_at": "2026-12-12T09:21:57.131177+00:00",
+      "self_similarity": 0.8525734543800354,
+      "margin": 0.710832491517067,
+      "cer": 1.0,
+      "text": "你明明答应过我，为什么还要骗我！",
+      "reason": "检测到相邻词句重复，已达重试上限",
+      "error": null
+    },
+    {
+      "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+      "position": 2,
+      "state": "manual",
+      "attempt": 0,
+      "segment_id": "baseline_03",
+      "character_id": "char_003",
+      "issue": "role_confusion",
+      "suggestion": "manual",
+      "assessed_at": "2026-12-12T09:21:54.163664+00:00",
+      "self_similarity": 0.020452897995710373,
+      "margin": -0.6596694178879261,
+      "cer": 0.0,
+      "text": "你明明答应过我，为什么还要骗我！",
+      "reason": "目标音色与其他角色难以区分，请核对剧本归属和声音绑定",
+      "error": null
+    },
+    {
+      "job_id": "688f21de990ebc78c546c5afe88fad561d0a77e90a721bdd8fdddd79eb6602e0",
+      "position": 3,
+      "state": "accepted",
+      "attempt": 0,
+      "segment_id": "baseline_04",
+      "character_id": "char_004",
+      "issue": "pass",
+      "suggestion": "accept",
+      "assessed_at": "2026-12-12T09:21:54.355226+00:00",
+      "self_similarity": 0.6801223158836365,
+      "margin": 0.5946981236338615,
+      "cer": 0.0,
+      "text": "你明明答应过我，为什么还要骗我！",
+      "reason": "音色达到指定阈值，规范化转写与原文一致",
+      "error": null
+    }
+  ]
+}
