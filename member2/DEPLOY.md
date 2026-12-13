@@ -82,7 +82,7 @@ Get-Content .\voice_backend\model.sha256 | ForEach-Object {
 
 ## 4. 每次开机后启动
 
-在 `member2` 打开 PowerShell，执行下列命令并保持窗口运行。仅启动一个进程，避免重复加载权重。按 Ctrl+C 停止。
+在 `member2` 打开 PowerShell，执行下列命令并保持窗口运行。只启动一个 Uvicorn Worker。按 Ctrl+C 停止。
 
 ```powershell
 $env:PYTHONUTF8 = '1'
@@ -93,6 +93,12 @@ $env:COSYVOICE_LOW_MEMORY = '1'
 ```
 
 在浏览器打开 [健康检查](http://127.0.0.1:8001/health)，应看到 `database` 为 `ready`，`worker`、`model_files`、`ffmpeg` 均为 `true`。根路径 `/` 返回 404 属正常现象。[接口页面](http://127.0.0.1:8001/docs)可以查看参数。模型在首次合成时加载，健康检查通过后还要试生成。
+
+### 模型按需加载
+
+API 进程维护队列和数据库。遇到需要生成的片段时，队列才启动一个独立的 CosyVoice 进程。连续的合成和重录可复用它。最后一次推理结束后，默认空闲 300 秒退出推理进程，API 继续在线。等待质检、查看任务、下载候选、试听参考音、导出和缓存命中都不会加载模型或延长倒计时。下次真正合成时需重新等待模型加载。
+
+`GET /health` 的 `inference_pid` 为空表示没有推理进程，有数字表示进程已启动，可能仍在加载模型。`idle_seconds` 表示空闲超时秒数。需要调整时可在启动前设置 `$env:VOICE_BACKEND_IDLE_SECONDS = '300'`，仅接受正整数。推理进程异常退出时，当前任务会标为失败，检查错误后可用 `POST /jobs/{job_id}/resume` 恢复。重启 API 时继续使用原来的数据目录、模型路径及音色档案，无需重新提交待审任务。
 
 ## 5. 独立生成一句并试听
 

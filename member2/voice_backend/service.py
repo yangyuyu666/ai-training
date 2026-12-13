@@ -20,6 +20,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, ValidationError
 
+from .inference import InferenceProcess
 from .synthesis import ROOT, SegmentSynthesizer, publish, read_profiles
 
 DATA = Path(os.getenv("VOICE_BACKEND_DATA", ROOT / "voice-data")).resolve()
@@ -230,9 +231,13 @@ def _run_one(synth, engine=None):
 
 
 def _worker(stop, synth, engine):
-    while not stop.is_set():
-        if not _run_one(synth, engine):
-            stop.wait(0.5)
+    try:
+        while not stop.is_set():
+            synth.reap()
+            if not _run_one(synth, engine):
+                stop.wait(0.5)
+    finally:
+        synth.close()
 
 
 @asynccontextmanager
@@ -255,7 +260,8 @@ async def lifespan(app):
                       for path in sorted(MODEL.rglob("*")) if path.is_file()],
         }
         stop = threading.Event()
-        worker = threading.Thread(target=_worker, args=(stop, SegmentSynthesizer(app.state.profiles, MODEL), app.state.engine))
+        app.state.inference = InferenceProcess(app.state.profiles, MODEL, SegmentSynthesizer)
+        worker = threading.Thread(target=_worker, args=(stop, app.state.inference, app.state.engine))
         app.state.worker = worker
         worker.start()
         try:
@@ -295,6 +301,8 @@ def health():
     return {
         "database": "ready",
         "worker": app.state.worker.is_alive(),
+        "inference_pid": app.state.inference.pid,
+        "idle_seconds": app.state.inference.idle_seconds,
         "model_files": all((MODEL / name).is_file() for name in required),
         "ffmpeg": shutil.which("ffmpeg") is not None,
     }

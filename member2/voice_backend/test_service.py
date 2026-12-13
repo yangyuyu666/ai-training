@@ -1,5 +1,6 @@
 """Exercise the B lifecycle independently of GPU and external A/C services."""
 
+import os
 import tempfile
 import time
 import unittest
@@ -28,6 +29,44 @@ class FixtureSynthesizer:
 
 
 class JobLifecycleTest(unittest.TestCase):
+    def test_child_only_runs_for_cache_misses_and_restarts_for_retry(self):
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(service, "DATA", Path(temporary)), \
+             patch.object(service, "SegmentSynthesizer", FixtureSynthesizer), \
+             patch.dict(os.environ, VOICE_BACKEND_IDLE_SECONDS="1"), \
+             TestClient(service.app) as client:
+            def pid():
+                return client.get("/health").json()["inference_pid"]
+
+            def wait_until(predicate):
+                limit = time.monotonic() + 30
+                while not predicate():
+                    if time.monotonic() >= limit:
+                        self.fail("Inference state did not change")
+                    time.sleep(0.05)
+
+            client.get("/voices/narrator/preview").raise_for_status()
+            client.put("/projects/demo/bindings/n", json={"voice_id": "narrator"}).raise_for_status()
+            self.assertIsNone(pid())
+            payload = {"project_id": "demo", "script_version": 1, "segments": [
+                {"segment_id": "a", "character_id": "n", "text": "你好。"}]}
+            route = "/jobs/" + client.post("/jobs", json=payload).raise_for_status().json()["job_id"]
+            wait_until(lambda: client.get(route).json()["state"] == "awaiting_review")
+            first = pid()
+            self.assertIsNotNone(first)
+            wait_until(lambda: pid() is None)
+            client.get(route + "/segments/0/candidates/0").raise_for_status()
+            payload["script_version"] = 2
+            cached = "/jobs/" + client.post("/jobs", json=payload).raise_for_status().json()["job_id"]
+            wait_until(lambda: client.get(cached).json()["metrics"]["cache_hits"] == 1)
+            self.assertIsNone(pid())
+            client.post(route + "/segments/0/review/0", json={"action": "retry", "speed": 0.9}).raise_for_status()
+            wait_until(lambda: client.get(route).json()["state"] == "awaiting_review")
+            self.assertIsNotNone(pid())
+            self.assertNotEqual(first, pid())
+            self.assertEqual(len(client.get(route).json()["segments"][0]["candidates"]), 2)
+        self.assertIsNone(service.app.state.inference.pid)
+
     def test_voice_binding_survives_restart_and_version_change_invalidates_cache(self):
         with tempfile.TemporaryDirectory() as temporary, \
              patch.object(service, "DATA", Path(temporary)), patch.object(service, "_worker"):

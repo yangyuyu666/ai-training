@@ -22,6 +22,7 @@ member2/
 └── voice_backend/
     ├── README.md                       # 环境准备、服务启动、接口和测试
     ├── service.py                      # FastAPI 接口、队列、质检回写和导出
+    ├── inference.py                    # 按需启动推理进程，空闲 5 分钟后退出
     ├── synthesis.py                    # CosyVoice 适配、音色注册和逐句合成
     ├── test_service.py                 # 任务生命周期和断点恢复测试
     ├── check_scene.py                  # 用 A 的两版样例跑真实合成，模拟质检
