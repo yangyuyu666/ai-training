@@ -1,5 +1,6 @@
 """Run A's two snapshots with real B synthesis and simulated review, in an isolated queue."""
 
+import argparse
 import io
 import json
 import os
@@ -43,9 +44,23 @@ def review(client, route, version, changed):
     raise TimeoutError(route)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Run A's two snapshots with real B synthesis.")
+    parser.add_argument(
+        "--bind",
+        action="append",
+        default=[],
+        metavar="CHARACTER_ID=VOICE_ID",
+        help="Override a character's voice_id from member1/demo/scene.json",
+    )
+    args = parser.parse_args(argv)
     scene = read("scene.json")
     voices = {r["character_id"]: r["voice_id"] for r in scene["roles"]}
+    for item in args.bind:
+        character_id, sep, voice_id = item.partition("=")
+        if not sep or not character_id or not voice_id:
+            parser.error(f"Invalid --bind value: {item}")
+        voices[character_id] = voice_id
     changed = scene["changed_position"]
     base = ROOT / "voice-data"
     base.mkdir(exist_ok=True)

@@ -14,8 +14,10 @@ member2/
 ├── demo/
 │   ├── four-voice-input.json           # 普通朗读基线输入
 │   ├── four-voice-fp16.json / .mp3     # 半精度补丁下的逐句指标和试听
-│   ├── scene-v1.mp3 / scene-v2.mp3     # 《迟到》两版成品
+│   ├── scene-v1.mp3 / scene-v2.mp3     # 《迟到》两版成品（旧 AISHELL-3 基线）
 │   ├── scene-v1.json / scene-v2.json   # 对应候选、审核回写与合成指标
+│   ├── scene-pool-v1.mp3 / scene-pool-v2.mp3   # 《迟到》新音色池成品（narrator + v02 + v07）
+│   ├── scene-pool-v1.json / scene-pool-v2.json # 新音色池版的候选、审核回写与合成指标
 │   ├── four-voice-baseline.mp3          # 四个音色朗读同一句台词的成品
 │   ├── baseline-results.json           # 基线任务结果和耗时
 │   └── review-results.json             # 缓存复用与重生成的验收记录
@@ -36,7 +38,7 @@ member2/
 
 ## 联调与试听
 
-《迟到》含旁白、张三和李四。听第二句“你怎么才来”，对比[第一版](demo/scene-v1.mp3)和[第二版](demo/scene-v2.mp3)。两版都由本地 CosyVoice 合成，审核回写为模拟数据。复现命令和逐句耗时见[实测记录](voice_backend/README.md#迟到联调)。
+《迟到》含旁白、张三和李四。可直接试听**新中文音色池成品**（旁白 `narrator` + 张三 `v02` + 李四 `v07`）：[新音色第一版](demo/scene-pool-v1.mp3) / [新音色第二版](demo/scene-pool-v2.mp3)，并与旧 AISHELL-3 基线（[旧第一版](demo/scene-v1.mp3) / [旧第二版](demo/scene-v2.mp3)）对比第二句“你怎么才来”的表现力。两套成品都由本地 CosyVoice 合成，审核回写为模拟数据。复现命令和逐句耗时见[实测记录](voice_backend/README.md#迟到联调)。
 
 - [部署、测试与性能记录](voice_backend/README.md)
 - [与 A、C 的接口及联调说明](联调说明.md)

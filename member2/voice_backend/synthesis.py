@@ -83,7 +83,7 @@ class SegmentSynthesizer:
     def _load_model(self):
         if not (self.model_dir / "cosyvoice3.yaml").is_file():
             raise FileNotFoundError(f"CosyVoice 3 model files missing: {self.model_dir}")
-        repo = ROOT / "CosyVoice"
+        repo = Path(os.getenv("VOICE_BACKEND_COSYVOICE_REPO", ROOT / "CosyVoice")).resolve()
         sys.path[:0] = [str(repo), str(repo / "third_party" / "Matcha-TTS")]
         import torch
         from cosyvoice.cli.cosyvoice import CosyVoice3
