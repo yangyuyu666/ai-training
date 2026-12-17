@@ -4,8 +4,128 @@
     "transcript": "希望你以后能够做的比我还好呦。",
     "version": 1
   },
-  "aishell_ssb0863": {"reference_wav": "references/SSB08630110.wav", "transcript": "放首歌来听，丁当的歌。", "version": 1},
-  "aishell_ssb1593": {"reference_wav": "references/SSB15930399.wav", "transcript": "也就是说汤米踩过点。", "version": 1},
-  "aishell_ssb1020": {"reference_wav": "references/SSB10200388.wav", "transcript": "我抱着一大堆纸箱回了家。", "version": 1},
-  "aishell_ssb0590": {"reference_wav": "references/SSB05900363.wav", "transcript": "我们不能分头行动。", "version": 1}
+  "aishell_ssb0863": {
+    "reference_wav": "references/SSB08630110.wav",
+    "transcript": "放首歌来听，丁当的歌。",
+    "version": 1,
+    "gender": "male"
+  },
+  "aishell_ssb1593": {
+    "reference_wav": "references/SSB15930399.wav",
+    "transcript": "也就是说汤米踩过点。",
+    "version": 1,
+    "gender": "female"
+  },
+  "aishell_ssb1020": {
+    "reference_wav": "references/SSB10200388.wav",
+    "transcript": "我抱着一大堆纸箱回了家。",
+    "version": 1,
+    "gender": "male"
+  },
+  "aishell_ssb0590": {
+    "reference_wav": "references/SSB05900363.wav",
+    "transcript": "我们不能分头行动。",
+    "version": 1,
+    "gender": "male"
+  },
+  "aishell_ssb0794": {
+    "reference_wav": "references/SSB07940279.wav",
+    "transcript": "中国，今日有望创下历史单，日，出行人次最高。",
+    "version": 1,
+    "gender": "female"
+  },
+  "aishell_ssb0080": {
+    "reference_wav": "references/SSB00800003.wav",
+    "transcript": "中新网七月十四日电。",
+    "version": 1,
+    "gender": "female"
+  },
+  "aishell_ssb1607": {
+    "reference_wav": "references/SSB16070080.wav",
+    "transcript": "但阵营之间差距拉大。",
+    "version": 1,
+    "gender": "female"
+  },
+  "aishell_ssb0470": {
+    "reference_wav": "references/SSB04700028.wav",
+    "transcript": "毕节市的景点有什么？",
+    "version": 1,
+    "gender": "female"
+  },
+  "aishell_ssb0822": {
+    "reference_wav": "references/SSB08220199.wav",
+    "transcript": "该职位员工可以，居住在西雅，图或，洛，杉矶。",
+    "version": 1,
+    "gender": "female"
+  },
+  "v01": {
+    "reference_wav": "references/pool/v01.wav",
+    "transcript": "南方的雨下了三天。老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
+    "version": 1,
+    "gender": "female",
+    "label": "中文清亮干净年轻女声"
+  },
+  "v02": {
+    "reference_wav": "references/pool/v02.wav",
+    "transcript": "南方的雨下了三天。老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文低沉浑厚霸气男声"
+  },
+  "v03": {
+    "reference_wav": "references/pool/v03.wav",
+    "transcript": "老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文饱满戏剧张力男声"
+  },
+  "v04": {
+    "reference_wav": "references/pool/v04.wav",
+    "transcript": "灭霸，别着急，总有一天你能碰到喜欢紫薯的女人！",
+    "version": 1,
+    "gender": "male",
+    "label": "中文成熟温和男声"
+  },
+  "v05": {
+    "reference_wav": "references/pool/v05.wav",
+    "transcript": "南方的雨下了三天。老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
+    "version": 1,
+    "gender": "female",
+    "label": "中文明亮灵动年轻女声"
+  },
+  "v06": {
+    "reference_wav": "references/pool/v06.wav",
+    "transcript": "等等等等，我看看技能点，这个技能加满肯定爆炸，不过得先刷经验。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文年轻活力男声"
+  },
+  "v07": {
+    "reference_wav": "references/pool/v07.wav",
+    "transcript": "等等等等，我看看技能点，这个技能加满肯定爆炸，不过我得先刷经验。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文松弛自然磁性年轻男声"
+  },
+  "v08": {
+    "reference_wav": "references/pool/v08.wav",
+    "transcript": "南方的雨下了三天。老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文成熟沉稳磁性播音男声"
+  },
+  "v09": {
+    "reference_wav": "references/pool/v09.wav",
+    "transcript": "老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文苍老微哑悬疑男声"
+  },
+  "v10": {
+    "reference_wav": "references/pool/v10.wav",
+    "transcript": "南方的雨下了三天。老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文磁性故事感中青年男声"
+  }
 }

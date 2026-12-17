@@ -37,7 +37,16 @@ onnx.save_model(
 
 ## 声音档案
 
-`profiles.example.json` 默认注册五份演示档案，参考 WAV 都保存在 `references/`。四份来自 AISHELL-3 的不同普通话说话人，使用 [FastSpeech2 演示页](https://github.com/ming024/FastSpeech2/blob/master/index.html) 中标记为 Ground-Truth 的录音和对应原文，数据来源及许可见 [AISHELL-3 发布页](https://www.openslr.org/93)。旁白沿用 [CosyVoice 官方示例录音](https://github.com/QwenAudio/CosyVoice/blob/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc/asset/zero_shot_prompt.wav)，参考音频目录附有 Apache 2.0 许可文本。
+绑定前先用 `GET /voices` 查看 `gender`，再听 `GET /voices/{voice_id}/preview` 的真人参考音和实际台词。说话人标签来自 [AISHELL-3 的 spk-info.txt](https://huggingface.co/datasets/AISHELL/AISHELL-3/blob/main/spk-info.txt)。非该数据集且未注明的档案返回 `null`。增加参考音后要重启 API 才能加载新档案。已有任务保留提交时的绑定；换音色后需重新提交剧本并使用新任务 ID。
+
+| 标签 | voice_id |
+|---|---|
+| 女声（AISHELL-3 兼容） | `aishell_ssb0794`、`aishell_ssb0080`、`aishell_ssb1607`、`aishell_ssb0470`、`aishell_ssb0822`、`aishell_ssb1593` |
+| 男声（AISHELL-3 兼容） | `aishell_ssb0863`、`aishell_ssb1020`、`aishell_ssb0590` |
+| 旁白示例 | `narrator` |
+| 全中文统一音色池（`references/pool/`） | 女声 `v01`、`v05`；男声 `v02`–`v04`、`v06`–`v10`（`GET /voices` 附带 `label` 风格描述，可自由绑定任意剧本角色） |
+
+`profiles.example.json` 默认注册二十份档案（含上述 10 组兼容演示档案与 10 组剧本解耦全中文音色池 `v01`–`v10`），参考 WAV 均保存在 `references/`。其中九份来自 AISHELL-3 的不同普通话说话人，使用 [FastSpeech2 演示页](https://github.com/ming024/FastSpeech2/blob/master/index.html) 中标记为 Ground-Truth 的录音和对应原文，数据来源及许可见 [AISHELL-3 发布页](https://www.openslr.org/93)。旁白沿用 [CosyVoice 官方示例录音](https://github.com/QwenAudio/CosyVoice/blob/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc/asset/zero_shot_prompt.wav)，参考音频目录附有 Apache 2.0 许可文本。
 
 实际项目可复制该 JSON 并通过 `VOICE_BACKEND_PROFILES` 指向新文件。每条档案保存参考 WAV、逐字转写和正整数版本。改录音或转写时增加版本号并重启服务。短小的公开样本适合联调，正式挑选角色音色需要试听。
 

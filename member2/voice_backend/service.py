@@ -310,7 +310,13 @@ def health():
 
 @app.get("/voices")
 def voices():
-    return [{"voice_id": key, "version": profile.version} for key, profile in app.state.profiles.items()]
+    items = []
+    for key, profile in app.state.profiles.items():
+        entry = {"voice_id": key, "version": profile.version, "gender": profile.gender}
+        if profile.label:
+            entry["label"] = profile.label
+        items.append(entry)
+    return items
 
 
 @app.get("/voices/{voice_id}/preview")

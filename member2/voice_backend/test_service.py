@@ -29,6 +29,31 @@ class FixtureSynthesizer:
 
 
 class JobLifecycleTest(unittest.TestCase):
+    def test_example_voice_labels_and_previews(self):
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(service, "DATA", Path(temporary)), \
+             patch.object(service, "PROFILES", Path(__file__).with_name("profiles.example.json")), \
+             TestClient(service.app) as client:
+            labels = {v["voice_id"]: v["gender"] for v in client.get("/voices").json()}
+            self.assertEqual(labels["aishell_ssb0863"], "male")
+            self.assertIsNone(labels["narrator"])
+            for code in ("0794", "0080", "1607", "0470", "0822", "1593"):
+                voice = "aishell_ssb" + code
+                self.assertEqual(labels[voice], "female")
+                wav = client.get(f"/voices/{voice}/preview").raise_for_status().content
+                self.assertEqual(wav[:4], b"RIFF")
+            entries = {v["voice_id"]: v for v in client.get("/voices").json()}
+            for vid, expected_gender in (
+                ("v01", "female"), ("v02", "male"), ("v03", "male"), ("v04", "male"), ("v05", "female"),
+                ("v06", "male"), ("v07", "male"), ("v08", "male"), ("v09", "male"), ("v10", "male"),
+            ):
+                self.assertEqual(entries[vid]["gender"], expected_gender)
+                self.assertTrue(entries[vid].get("label"))
+                wav = client.get(f"/voices/{vid}/preview").raise_for_status().content
+                self.assertEqual(wav[:4], b"RIFF")
+                client.put(f"/projects/any_script/bindings/role_{vid}", json={"voice_id": vid}).raise_for_status()
+            self.assertIsNone(service.app.state.inference.pid)
+
     def test_child_only_runs_for_cache_misses_and_restarts_for_retry(self):
         with tempfile.TemporaryDirectory() as temporary, \
              patch.object(service, "DATA", Path(temporary)), \

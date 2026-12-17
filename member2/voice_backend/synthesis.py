@@ -30,6 +30,8 @@ class VoiceProfile:
     transcript: str
     version: int
     reference_sha256: str
+    gender: str | None = None
+    label: str | None = None
 
 
 def publish(source, destination):
@@ -57,7 +59,15 @@ def read_profiles(path):
         if not transcript or PROMPT_END in transcript or type(version) is not int or version < 1:
             raise ValueError(f"{character_id}: provide a transcript and a positive integer version")
         digest = hashlib.sha256(reference.read_bytes()).hexdigest()
-        profiles[character_id] = VoiceProfile(reference, transcript, version, digest)
+        gender = record.get("gender")
+        if gender not in (None, "female", "male"):
+            raise ValueError(f"{character_id}: unsupported speaker gender label")
+        label = record.get("label")
+        if label is not None:
+            if not isinstance(label, str) or not label.strip():
+                raise ValueError(f"{character_id}: label must be a nonempty string")
+            label = label.strip()
+        profiles[character_id] = VoiceProfile(reference, transcript, version, digest, gender, label)
     return profiles
 
 

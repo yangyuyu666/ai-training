@@ -2,7 +2,7 @@
 
 B 模块使用本地 Fun-CosyVoice3-0.5B，负责角色声音档案、逐句配音、生成队列、质检后的重试及 WAV/MP3 导出。
 
-**[Windows 部署指南](DEPLOY.md)** 介绍如何安装 CosyVoice、下载模型权重、配置 Python 环境并生成第一条语音。仓库已包含 5 份参考录音。服务启动后，同机应用可通过 `http://127.0.0.1:8001` 调用。
+**[Windows 部署指南](DEPLOY.md)** 介绍如何安装 CosyVoice、下载模型权重、配置 Python 环境并生成第一条语音。仓库已包含 20 份参考录音（1 份旁白 + 9 份 AISHELL-3 兼容参考 + 10 组全中文音色池 `v01`–`v10`）。服务启动后，同机应用可通过 `http://127.0.0.1:8001` 调用。
 
 ## 目录结构
 
@@ -28,7 +28,7 @@ member2/
     ├── check_scene.py                  # 用 A 的两版样例跑真实合成，模拟质检
     ├── profiles.example.json           # 演示音色配置和参考录音转写
     ├── segments.example.json           # 待合成的剧本片段示例
-    ├── references/                     # 4 份 AISHELL-3 角色参考 WAV 和 1 份旁白参考 WAV
+    ├── references/                     # 1 份旁白、9 份 AISHELL-3 参考 WAV 及 pool/ 下 10 组中文音色池
     ├── requirements.win-cu121.lock.txt  # Windows CUDA 12.1 依赖锁
     ├── cosyvoice-low-memory.patch       # 本地 CosyVoice 的低内存补丁
     └── model.sha256                    # 模型文件校验摘要
