@@ -1,0 +1,801 @@
+{
+  "job_id": "fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421",
+  "state": "completed",
+  "cancel_requested": false,
+  "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+  "chapter_id": null,
+  "script_version": 1,
+  "error": null,
+  "segments": [
+    {
+      "position": 0,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+        "delivery": {
+          "instruction": "低声平稳地叙述，在“那晚”后稍停，句尾收住。"
+        },
+        "emotion": "neutral",
+        "intensity": 0.25,
+        "segment_id": "868b611562ff4a82852d2cd4fb9a85b2",
+        "text": "老剧场关门那晚，周远翻出了一盘录像带。",
+        "voice_id": "v08",
+        "voice_snapshot": [
+          1,
+          "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+          "duration_seconds": 3.8,
+          "elapsed_seconds": 18.72,
+          "emotion": "neutral",
+          "instruction": "低声平稳地叙述，在“那晚”后稍停，句尾收住。",
+          "intensity": 0.25,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": 64.56,
+          "peak_cuda_mib": 1757.9,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "868b611562ff4a82852d2cd4fb9a85b2",
+          "speed": 1.0,
+          "synthesis_text": "老剧场关门那晚，周远翻出了一盘录像带。",
+          "text": "老剧场关门那晚，周远翻出了一盘录像带。",
+          "voice_id": "v08",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/0/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+        "delivery": {
+          "instruction": "先轻声叫住对方，再带着意外发问，句尾微微上扬。"
+        },
+        "emotion": "surprised",
+        "intensity": 0.57,
+        "segment_id": "2d93f0cd45c44f3c908dcf8288c6e1d9",
+        "text": "周远，标签上怎么写着我第一次登台的日子？",
+        "voice_id": "v05",
+        "voice_snapshot": [
+          1,
+          "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+          "duration_seconds": 6.08,
+          "elapsed_seconds": 18.48,
+          "emotion": "surprised",
+          "instruction": "先轻声叫住对方，再带着意外发问，句尾微微上扬。",
+          "intensity": 0.57,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1787.1,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "2d93f0cd45c44f3c908dcf8288c6e1d9",
+          "speed": 1.0,
+          "synthesis_text": "周远，标签上怎么写着我第一次登台的日子？",
+          "text": "周远，标签上怎么写着我第一次登台的日子？",
+          "voice_id": "v05",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/1/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "4ec2e71d0a104fa08d12229941c7b5d3",
+        "delivery": {
+          "instruction": "带着笑意松一口气，前一句轻快，后一句放松。"
+        },
+        "emotion": "happy",
+        "intensity": 0.69,
+        "segment_id": "94e8dca728d8435cb415d022da334305",
+        "text": "总算找到了！我把楼上的柜子都翻遍了。",
+        "voice_id": "v06",
+        "voice_snapshot": [
+          1,
+          "82a18391f39e0f7c734b80e6cf37a4858449c69029395cf08f1c834152040e00",
+          "f9880698e99dd6393769c055a0250897b7e9944311a6187c4940f0ba8f154c3f"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "4ec2e71d0a104fa08d12229941c7b5d3",
+          "duration_seconds": 2.96,
+          "elapsed_seconds": 11.05,
+          "emotion": "happy",
+          "instruction": "带着笑意松一口气，前一句轻快，后一句放松。",
+          "intensity": 0.69,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1758.1,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "82a18391f39e0f7c734b80e6cf37a4858449c69029395cf08f1c834152040e00",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "94e8dca728d8435cb415d022da334305",
+          "speed": 1.0,
+          "synthesis_text": "总算找到了！我把楼上的柜子都翻遍了。",
+          "text": "总算找到了！我把楼上的柜子都翻遍了。",
+          "voice_id": "v06",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/2/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+        "delivery": {
+          "instruction": "平静地讲述，逗号处短停，后半句语气柔和。"
+        },
+        "emotion": "neutral",
+        "intensity": 0.28,
+        "segment_id": "36141ed85cb94af193c0ab79b076c0e0",
+        "text": "画面亮了，扎着辫子的林夏站在舞台中央。",
+        "voice_id": "v08",
+        "voice_snapshot": [
+          1,
+          "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+          "duration_seconds": 3.92,
+          "elapsed_seconds": 13.7,
+          "emotion": "neutral",
+          "instruction": "平静地讲述，逗号处短停，后半句语气柔和。",
+          "intensity": 0.28,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1766.3,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "36141ed85cb94af193c0ab79b076c0e0",
+          "speed": 1.0,
+          "synthesis_text": "画面亮了，扎着辫子的林夏站在舞台中央。",
+          "text": "画面亮了，扎着辫子的林夏站在舞台中央。",
+          "voice_id": "v08",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/3/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "state": "accepted",
+      "attempt": 1,
+      "input": {
+        "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+        "delivery": {
+          "instruction": "克制地说，重读“留了座”，后半句放轻。"
+        },
+        "emotion": "sad",
+        "intensity": 0.62,
+        "segment_id": "74daa026f73e4779970ed165450255df",
+        "text": "那天我给爸爸留了座，可他到散场都没来。",
+        "voice_id": "v05",
+        "voice_snapshot": [
+          1,
+          "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+          "duration_seconds": 4.0,
+          "elapsed_seconds": 13.32,
+          "emotion": "sad",
+          "instruction": "克制地说，重读“留了座”，后半句放轻。",
+          "intensity": 0.62,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1766.9,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "74daa026f73e4779970ed165450255df",
+          "speed": 1.0,
+          "synthesis_text": "那天我给爸爸留了座，可他到散场都没来。",
+          "text": "那天我给爸爸留了座，可他到散场都没来。",
+          "voice_id": "v05",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "retry",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": 0.9,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "retry",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": 0.9,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/4/candidates/0"
+        },
+        {
+          "cache_hit": false,
+          "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+          "duration_seconds": 5.1,
+          "elapsed_seconds": 15.08,
+          "emotion": "sad",
+          "instruction": "克制地说，重读“留了座”，后半句放轻。",
+          "intensity": 0.62,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1779.7,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "74daa026f73e4779970ed165450255df",
+          "speed": 0.9,
+          "synthesis_text": "那天我给爸爸留了座，可他到散场都没来。",
+          "text": "那天我给爸爸留了座，可他到散场都没来。",
+          "voice_id": "v05",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 1,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/4/candidates/1"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "4ec2e71d0a104fa08d12229941c7b5d3",
+        "delivery": {
+          "instruction": "轻声提醒，说清“别快进”，后半句耐心引导。"
+        },
+        "emotion": "neutral",
+        "intensity": 0.35,
+        "segment_id": "0e2b52a1ef6b4eac893fb828c600efd2",
+        "text": "你先别快进，仔细看看舞台后面那面镜子。",
+        "voice_id": "v06",
+        "voice_snapshot": [
+          1,
+          "82a18391f39e0f7c734b80e6cf37a4858449c69029395cf08f1c834152040e00",
+          "f9880698e99dd6393769c055a0250897b7e9944311a6187c4940f0ba8f154c3f"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "4ec2e71d0a104fa08d12229941c7b5d3",
+          "duration_seconds": 3.08,
+          "elapsed_seconds": 10.86,
+          "emotion": "neutral",
+          "instruction": "轻声提醒，说清“别快进”，后半句耐心引导。",
+          "intensity": 0.35,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1758.5,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "82a18391f39e0f7c734b80e6cf37a4858449c69029395cf08f1c834152040e00",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "0e2b52a1ef6b4eac893fb828c600efd2",
+          "speed": 1.0,
+          "synthesis_text": "你先别快进，仔细看看舞台后面那面镜子。",
+          "text": "你先别快进，仔细看看舞台后面那面镜子。",
+          "voice_id": "v06",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/5/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+        "delivery": {
+          "instruction": "突然认出什么，短促地叫住对方，收尾干脆。"
+        },
+        "emotion": "surprised",
+        "intensity": 0.78,
+        "segment_id": "7c052dff718a4f54a20ed5fdfebea413",
+        "text": "停一下！",
+        "voice_id": "v05",
+        "voice_snapshot": [
+          1,
+          "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+          "duration_seconds": 0.52,
+          "elapsed_seconds": 6.7,
+          "emotion": "surprised",
+          "instruction": "突然认出什么，短促地叫住对方，收尾干脆。",
+          "intensity": 0.78,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1743.8,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "7c052dff718a4f54a20ed5fdfebea413",
+          "speed": 1.0,
+          "synthesis_text": "停一下！",
+          "text": "停一下！",
+          "voice_id": "v05",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/6/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+        "delivery": {
+          "instruction": "语速稍缓，在“定格了”后短停，清楚读出“摄像机”。"
+        },
+        "emotion": "neutral",
+        "intensity": 0.32,
+        "segment_id": "9e9b4538e000481595837d15ba513e29",
+        "text": "画面定格了，镜子里有人正举着摄像机。",
+        "voice_id": "v08",
+        "voice_snapshot": [
+          1,
+          "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+          "duration_seconds": 3.64,
+          "elapsed_seconds": 13.81,
+          "emotion": "neutral",
+          "instruction": "语速稍缓，在“定格了”后短停，清楚读出“摄像机”。",
+          "intensity": 0.32,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1765.4,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "9e9b4538e000481595837d15ba513e29",
+          "speed": 1.0,
+          "synthesis_text": "画面定格了，镜子里有人正举着摄像机。",
+          "text": "画面定格了，镜子里有人正举着摄像机。",
+          "voice_id": "v08",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/7/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+        "delivery": {
+          "instruction": "惊喜地认出父亲，停一拍，后半句带着笑意，语气温柔。"
+        },
+        "emotion": "happy",
+        "intensity": 0.82,
+        "segment_id": "4754c9d3126748baabac1ae33917a68d",
+        "text": "是爸爸！他戴的那条围巾，还是我织的呢！",
+        "voice_id": "v05",
+        "voice_snapshot": [
+          1,
+          "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "3e6e6527b42643cfba7902e11ef96b45",
+          "duration_seconds": 3.88,
+          "elapsed_seconds": 13.83,
+          "emotion": "happy",
+          "instruction": "惊喜地认出父亲，停一拍，后半句带着笑意，语气温柔。",
+          "intensity": 0.82,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1766.1,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "950eadc201ec8768dea48407153edc9390490976b7d161ee3b5a72a02f5964d6",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "4754c9d3126748baabac1ae33917a68d",
+          "speed": 1.0,
+          "synthesis_text": "是爸爸！他戴的那条围巾，还是我织的呢！",
+          "text": "是爸爸！他戴的那条围巾，还是我织的呢！",
+          "voice_id": "v05",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/8/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "4ec2e71d0a104fa08d12229941c7b5d3",
+        "delivery": {
+          "instruction": "恍然大悟，重读“一直”，结尾自然放松。"
+        },
+        "emotion": "surprised",
+        "intensity": 0.55,
+        "segment_id": "738cc545ba1b4d0a9b4b43f4949a7470",
+        "text": "原来他一直站在后排，难怪咱们没看见他！",
+        "voice_id": "v06",
+        "voice_snapshot": [
+          1,
+          "82a18391f39e0f7c734b80e6cf37a4858449c69029395cf08f1c834152040e00",
+          "f9880698e99dd6393769c055a0250897b7e9944311a6187c4940f0ba8f154c3f"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "4ec2e71d0a104fa08d12229941c7b5d3",
+          "duration_seconds": 3.8,
+          "elapsed_seconds": 12.11,
+          "emotion": "surprised",
+          "instruction": "恍然大悟，重读“一直”，结尾自然放松。",
+          "intensity": 0.55,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1766.0,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "82a18391f39e0f7c734b80e6cf37a4858449c69029395cf08f1c834152040e00",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "738cc545ba1b4d0a9b4b43f4949a7470",
+          "speed": 1.0,
+          "synthesis_text": "原来他一直站在后排，难怪咱们没看见他！",
+          "text": "原来他一直站在后排，难怪咱们没看见他！",
+          "voice_id": "v06",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/9/candidates/0"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "state": "accepted",
+      "attempt": 0,
+      "input": {
+        "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+        "delivery": {
+          "instruction": "温暖地叙述，稍稍放慢收尾，保持说话的语调。"
+        },
+        "emotion": "neutral",
+        "intensity": 0.3,
+        "segment_id": "81849aa6b12746b8b5952302b666cd2e",
+        "text": "林夏把录像倒回开头，跟着小小的自己唱了起来。",
+        "voice_id": "v08",
+        "voice_snapshot": [
+          1,
+          "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "87882a426832b1237b1b9dc9b08ebb9f223859a52de50d8e4c4e5b2a889832d3"
+        ]
+      },
+      "candidates": [
+        {
+          "cache_hit": false,
+          "character_id": "bbdb790e0acd4ee58ecbad45fa1541a2",
+          "duration_seconds": 5.2,
+          "elapsed_seconds": 16.53,
+          "emotion": "neutral",
+          "instruction": "温暖地叙述，稍稍放慢收尾，保持说话的语调。",
+          "intensity": 0.3,
+          "mode": "instruct2",
+          "model": "Fun-CosyVoice3-0.5B",
+          "model_load_seconds": null,
+          "peak_cuda_mib": 1781.2,
+          "project_id": "4edba57e28f74d9994b1cf1593a0dacb",
+          "reference_sha256": "9f08f70903897bb2c2b7c685bf1c528b7add68585c372c7c3ade7191181aeea3",
+          "sample_rate": 24000,
+          "script_version": 1,
+          "segment_id": "81849aa6b12746b8b5952302b666cd2e",
+          "speed": 1.0,
+          "synthesis_text": "林夏把录像倒回开头，跟着小小的自己唱了起来。",
+          "text": "林夏把录像倒回开头，跟着小小的自己唱了起来。",
+          "voice_id": "v08",
+          "voice_profile_version": 1,
+          "zero_shot_spk_id": null,
+          "attempt": 0,
+          "review": {
+            "action": "accept",
+            "instruction": null,
+            "reason": "simulated review",
+            "selected_attempt": null,
+            "speed": null,
+            "synthesis_text": null
+          },
+          "review_history": [
+            {
+              "action": "accept",
+              "instruction": null,
+              "reason": "simulated review",
+              "selected_attempt": null,
+              "speed": null,
+              "synthesis_text": null
+            }
+          ],
+          "url": "/jobs/fbd6a54cc60f7c926af3864067630edf68fb2dcffb144dc59d42dff0ce178421/segments/10/candidates/0"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "generated_candidates": 12,
+    "cache_hits": 0,
+    "synthesis_seconds": 164.19,
+    "generated_audio_seconds": 45.98,
+    "rtf": 3.57,
+    "retry_synthesis_seconds": 15.08,
+    "peak_cuda_mib": 1787.1
+  }
+}

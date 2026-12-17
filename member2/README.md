@@ -18,6 +18,8 @@ member2/
 │   ├── scene-v1.json / scene-v2.json   # 对应候选、审核回写与合成指标
 │   ├── scene-pool-v1.mp3 / scene-pool-v2.mp3   # 《迟到》新音色池成品（narrator + v02 + v07）
 │   ├── scene-pool-v1.json / scene-pool-v2.json # 新音色池版的候选、审核回写与合成指标
+│   ├── mirror-pool-v1.mp3 / mirror-pool-v2.mp3   # 《镜子里的观众》新音色池成品（v08 + v05 + v06）
+│   ├── mirror-pool-v1.json / mirror-pool-v2.json # 《镜子里的观众》两版候选、缓存命中与合成指标
 │   ├── four-voice-baseline.mp3          # 四个音色朗读同一句台词的成品
 │   ├── baseline-results.json           # 基线任务结果和耗时
 │   └── review-results.json             # 缓存复用与重生成的验收记录
@@ -39,6 +41,8 @@ member2/
 ## 联调与试听
 
 《迟到》含旁白、张三和李四。可直接试听**新中文音色池成品**（旁白 `narrator` + 张三 `v02` + 李四 `v07`）：[新音色第一版](demo/scene-pool-v1.mp3) / [新音色第二版](demo/scene-pool-v2.mp3)，并与旧 AISHELL-3 基线（[旧第一版](demo/scene-v1.mp3) / [旧第二版](demo/scene-v2.mp3)）对比第二句“你怎么才来”的表现力。两套成品都由本地 CosyVoice 合成，审核回写为模拟数据。复现命令和逐句耗时见[实测记录](voice_backend/README.md#迟到联调)。
+
+《镜子里的观众》共 11 段，使用新中文音色池（旁白 `v08` + 林夏 `v05` + 周远 `v06`）合成了两版完整成品：[第一版](demo/mirror-pool-v1.mp3) / [第二版](demo/mirror-pool-v2.mp3)（v2 命中 10/11 次缓存，仅重算变更的位置 4），对应指标见 [v1 数据](demo/mirror-pool-v1.json) 与 [v2 数据](demo/mirror-pool-v2.json)。
 
 - [部署、测试与性能记录](voice_backend/README.md)
 - [与 A、C 的接口及联调说明](联调说明.md)
