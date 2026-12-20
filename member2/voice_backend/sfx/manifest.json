@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "format": "24kHz mono PCM16 WAV",
+  "effects": [
+    {
+      "effect_id": "vcr_button",
+      "filename": "vcr_button.wav",
+      "label_zh": "录像机/磁带机按键暂停声",
+      "duration_ms": 750,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sha256": "026c23ed8c2cf43bb413191fb265e4ad8255691aaf0b7de1fbf5dcc5d27a7c84",
+      "rms_dbfs": -28.8,
+      "peak_dbfs": -3.0,
+      "default_gain_db": -8.0,
+      "trigger_keywords": [
+        "定格",
+        "暂停",
+        "按下",
+        "按键",
+        "开关"
+      ],
+      "source_name": "BigSoundBank #0570 - Cassette Player: Play and Pause",
+      "source_url": "https://bigsoundbank.com/cassette-player-play-and-pause-s0570.html",
+      "author": "Joseph Sardin / BigSoundBank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://bigsoundbank.com/licenses.html"
+    },
+    {
+      "effect_id": "tape_rewind",
+      "filename": "tape_rewind.wav",
+      "label_zh": "录像带/磁带回卷声",
+      "duration_ms": 1800,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sha256": "633a94192513cba3c7a7ae6ef40ce84e8d839c95226598577298e38d43e73537",
+      "rms_dbfs": -31.9,
+      "peak_dbfs": -3.0,
+      "default_gain_db": -10.0,
+      "trigger_keywords": [
+        "倒回",
+        "回卷",
+        "倒带",
+        "录像带"
+      ],
+      "source_name": "BigSoundBank #2693 - VCR: rewind",
+      "source_url": "https://bigsoundbank.com/vcr-rewind-s2693.html",
+      "author": "Joseph Sardin / BigSoundBank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://bigsoundbank.com/licenses.html"
+    },
+    {
+      "effect_id": "door_knock",
+      "filename": "door_knock.wav",
+      "label_zh": "敲门声（木门）",
+      "duration_ms": 1600,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sha256": "644d2c90ae110bbe4d636a1cb164dc5cb8063ac5721771b2ebe5eb2005cb3f78",
+      "rms_dbfs": -34.4,
+      "peak_dbfs": -3.0,
+      "default_gain_db": -7.0,
+      "trigger_keywords": [
+        "敲门",
+        "叩门",
+        "敲了敲门"
+      ],
+      "source_name": "BigSoundBank #0095 - Door Knock",
+      "source_url": "https://bigsoundbank.com/door-knock-s0095.html",
+      "author": "Joseph Sardin / BigSoundBank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://bigsoundbank.com/licenses.html"
+    },
+    {
+      "effect_id": "footsteps",
+      "filename": "footsteps.wav",
+      "label_zh": "木地板脚步声",
+      "duration_ms": 2000,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sha256": "cb4d285aaed74c538bc5555de603d65d0e74f21e7fc8a15f9b847f2480d26fb2",
+      "rms_dbfs": -26.2,
+      "peak_dbfs": -3.0,
+      "default_gain_db": -10.0,
+      "trigger_keywords": [
+        "脚步",
+        "走近",
+        "走了过来",
+        "步声"
+      ],
+      "source_name": "BigSoundBank #0165 - Man Footsteps on the Wooden Floor",
+      "source_url": "https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html",
+      "author": "Joseph Sardin / BigSoundBank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://bigsoundbank.com/licenses.html"
+    },
+    {
+      "effect_id": "doorbell",
+      "filename": "doorbell.wav",
+      "label_zh": "机械门铃声（叮铃）",
+      "duration_ms": 1600,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sha256": "f20ab8be19fb80e55c993e45f5790e404222d830d21966c8ad71b3a6ac5eff72",
+      "rms_dbfs": -17.9,
+      "peak_dbfs": -3.0,
+      "default_gain_db": -9.0,
+      "trigger_keywords": [
+        "门铃",
+        "叮铃",
+        "按铃"
+      ],
+      "source_name": "BigSoundBank #1206 - Mechanical doorbell, short",
+      "source_url": "https://bigsoundbank.com/mechanical-doorbell-short-s1206.html",
+      "author": "Joseph Sardin / BigSoundBank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://bigsoundbank.com/licenses.html"
+    },
+    {
+      "effect_id": "applause",
+      "filename": "applause.wav",
+      "label_zh": "剧场掌声",
+      "duration_ms": 2200,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sha256": "6650757c3bbbfe4bc76e02d10ba126acf86ac4025a0796e35399164bec9c2ffd",
+      "rms_dbfs": -24.2,
+      "peak_dbfs": -3.0,
+      "default_gain_db": -12.0,
+      "trigger_keywords": [
+        "掌声",
+        "鼓掌",
+        "喝彩"
+      ],
+      "source_name": "BigSoundBank #0019 - Applause: 150 People",
+      "source_url": "https://bigsoundbank.com/applause-150-people-s0019.html",
+      "author": "Joseph Sardin / BigSoundBank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://bigsoundbank.com/licenses.html"
+    }
+  ]
+}

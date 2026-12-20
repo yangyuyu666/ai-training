@@ -21,6 +21,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, ValidationError
 
 from .inference import InferenceProcess
+from .pacing import PACING_RULE_VERSION, PaceMode, build_export_plan, render_srt, to_timeline_dict
+from .sfx import SFX_RULE_VERSION, SfxMode, load_sfx_catalog, overlay_sfx_on_wav, plan_sfx_events, to_sfx_dict
 from .synthesis import ROOT, SegmentSynthesizer, publish, read_profiles
 
 DATA = Path(os.getenv("VOICE_BACKEND_DATA", ROOT / "voice-data")).resolve()
@@ -40,6 +42,11 @@ class Segment(BaseModel):
     emotion: str | None = None
     intensity: float | None = Field(default=None, ge=0, le=1)
     delivery: Delivery | None = None
+    pause_before_ms: int | None = Field(default=None, ge=0, le=1500)
+    scene_break: bool | None = None
+    suspense_reveal: bool | None = None
+    role: str | None = None
+    sfx_events: list[dict] | None = None
 
 
 class Submission(BaseModel):
@@ -404,7 +411,11 @@ def _submit(submission, chapter_id=None):
             if not segment.text.strip():
                 raise HTTPException(422, f"Empty text in {segment.segment_id}")
             profile = app.state.profiles[voice_id]
-            segments.append({**segment.model_dump(), "voice_id": voice_id, "voice_snapshot": _voice_snapshot(profile)})
+            dumped = segment.model_dump()
+            for opt_key in ("pause_before_ms", "scene_break", "suspense_reveal", "role", "sfx_events"):
+                if dumped.get(opt_key) is None:
+                    dumped.pop(opt_key, None)
+            segments.append({**dumped, "voice_id": voice_id, "voice_snapshot": _voice_snapshot(profile)})
         request = {**submission.model_dump(exclude={"segments"}), "segments": segments, "engine": app.state.engine}
         if chapter_id:
             request["chapter_id"] = chapter_id
@@ -548,14 +559,20 @@ def candidate_audio(job_id: str, position: int, attempt: int):
 
 
 @app.get("/jobs/{job_id}/export/{format}")
-def export(job_id: str, format: Literal["wav", "mp3"]):
+def export(
+    job_id: str,
+    format: Literal["wav", "mp3", "srt", "timeline"],
+    pace: PaceMode = "fixed",
+    sfx: SfxMode = "off",
+):
     with db() as conn:
         job = _job(conn, job_id)
         if job["state"] != "completed":
             raise HTTPException(409, "Job has not completed")
         request = json.loads(job["request"])
-        candidates = conn.execute("""
-            SELECT c.metadata FROM segments s JOIN candidates c
+        rows = conn.execute("""
+            SELECT s.position, s.attempt, s.input, c.audio_key, c.metadata
+            FROM segments s JOIN candidates c
             ON s.job_id=c.job_id AND s.position=c.position AND s.attempt=c.attempt
             WHERE s.job_id=? ORDER BY s.position
         """, (job_id,)).fetchall()
@@ -563,36 +580,107 @@ def export(job_id: str, format: Literal["wav", "mp3"]):
         current = _read_script(request["chapter_id"], request["script_version"])
         if current.get("project_id") != request["project_id"]:
             raise HTTPException(409, "Chapter project changed")
-    paths = [Path(json.loads(row["metadata"])["audio_path"]) for row in candidates]
-    destination = DATA / "exports" / job_id / f"audiobook.{format}"
+
+    catalog = load_sfx_catalog() if sfx == "on" else None
+    sfx_key_part = [sfx, SFX_RULE_VERSION, catalog.digest if catalog else ""] if sfx == "on" else ["off"]
+    selection_key = [(row["position"], row["attempt"], row["audio_key"]) for row in rows]
+    export_key = fingerprint([job_id, selection_key, pace, PACING_RULE_VERSION, format, sfx_key_part])
+    sfx_suffix = "-sfx" if sfx == "on" else ""
+    filenames = {
+        "wav": f"audiobook-{pace}{sfx_suffix}.wav",
+        "mp3": f"audiobook-{pace}{sfx_suffix}.mp3",
+        "srt": f"audiobook-{pace}{sfx_suffix}.srt",
+        "timeline": f"timeline-{pace}{sfx_suffix}.json",
+    }
+    media_types = {
+        "wav": "audio/wav",
+        "mp3": "audio/mpeg",
+        "srt": "text/plain; charset=utf-8",
+        "timeline": "application/json; charset=utf-8",
+    }
+    destination = DATA / "exports" / job_id / export_key[:16] / filenames[format]
     destination.parent.mkdir(exist_ok=True, parents=True)
     if not destination.is_file():
-        _assemble(paths, destination)
-    return FileResponse(destination, filename=destination.name)
+        entries = []
+        explicit_sfx_by_pos: dict[int, list[dict]] = {}
+        for row in rows:
+            input_seg = json.loads(row["input"])
+            cand_meta = json.loads(row["metadata"])
+            if isinstance(input_seg.get("sfx_events"), list) and input_seg["sfx_events"]:
+                explicit_sfx_by_pos[row["position"]] = input_seg["sfx_events"]
+            entries.append((row["position"], row["attempt"], input_seg, cand_meta, Path(cand_meta["audio_path"])))
+        try:
+            plan = build_export_plan(
+                job_id=job_id,
+                project_id=request["project_id"],
+                chapter_id=request.get("chapter_id"),
+                script_version=request["script_version"],
+                entries=entries,
+                pace=pace,
+            )
+            sfx_catalog = catalog if catalog is not None else load_sfx_catalog()
+            sfx_plan = plan_sfx_events(
+                plan,
+                sfx_catalog,
+                enabled=(sfx == "on"),
+                explicit_events_by_pos=explicit_sfx_by_pos or None,
+            )
+        except (OSError, ValueError) as error:
+            raise HTTPException(500, f"Export plan failed: {error}") from error
+
+        if format == "timeline":
+            payload = to_timeline_dict(plan)
+            payload["sfx"] = to_sfx_dict(sfx_plan)
+            _write_text_atomic(json.dumps(payload, ensure_ascii=False, indent=2), destination)
+        elif format == "srt":
+            _write_text_atomic(render_srt(plan), destination)
+        else:
+            _assemble(plan, destination, sfx_plan=sfx_plan if sfx == "on" else None, sfx_catalog=sfx_catalog if sfx == "on" else None)
+    return FileResponse(destination, filename=destination.name, media_type=media_types[format])
 
 
-def _assemble(paths, destination):
-    # Feed ordered mono PCM through one FFmpeg process, with 250 ms pauses.
+def _write_text_atomic(text: str, destination: Path):
+    with NamedTemporaryFile(dir=destination.parent, suffix=".part", delete=False, mode="w", encoding="utf-8", newline="\n") as tmp:
+        tmp.write(text)
+        temp_path = Path(tmp.name)
+    try:
+        publish(temp_path, destination)
+    except BaseException:
+        temp_path.unlink(missing_ok=True)
+        raise
+
+
+def _assemble(plan, destination, *, sfx_plan=None, sfx_catalog=None):
+    # Feed ordered mono PCM through one FFmpeg process using the unified ExportPlan frame gaps.
     import wave
 
     with NamedTemporaryFile(dir=destination.parent, suffix=".wav", delete=False) as raw:
         joined = Path(raw.name)
+    with NamedTemporaryFile(dir=destination.parent, suffix=".wav", delete=False) as raw:
+        mixed = Path(raw.name)
     with NamedTemporaryFile(dir=destination.parent, suffix=destination.suffix, delete=False) as raw:
         encoded = Path(raw.name)
     try:
         with wave.open(str(joined), "wb") as output:
             output.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
-            for index, path in enumerate(paths):
-                with wave.open(str(path), "rb") as source:
+            for seg in plan.segments:
+                with wave.open(str(seg.audio_path), "rb") as source:
                     if (source.getnchannels(), source.getsampwidth(), source.getframerate()) != (1, 2, 24000):
                         raise ValueError("Expected mono 24 kHz PCM16 candidates")
-                    if index:
-                        output.writeframes(b"\x00" * 12000)
+                    if seg.gap_frames > 0:
+                        output.writeframes(b"\x00" * (seg.gap_frames * 2))
                     while data := source.readframes(24000):
                         output.writeframes(data)
+        ffmpeg_input = joined
+        if sfx_plan is not None and sfx_catalog is not None and sfx_plan.events:
+            overlay_sfx_on_wav(joined, sfx_plan, sfx_catalog, mixed)
+            ffmpeg_input = mixed
+        audio_filter = "loudnorm=I=-18:TP=-2:LRA=11"
+        if destination.suffix.lower() == ".wav" and plan.total_frames > 0:
+            audio_filter = f"{audio_filter},aresample=24000,apad,atrim=end_sample={plan.total_frames}"
         subprocess.run(
-            ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(joined), "-af",
-             "loudnorm=I=-18:TP=-2:LRA=11", "-ar", "24000", "-ac", "1", str(encoded)],
+            ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(ffmpeg_input), "-af",
+             audio_filter, "-ar", "24000", "-ac", "1", str(encoded)],
             check=True, capture_output=True,
         )
         publish(encoded, destination)
@@ -600,4 +688,5 @@ def _assemble(paths, destination):
         raise HTTPException(500, f"Audio export failed: {error}") from error
     finally:
         joined.unlink(missing_ok=True)
+        mixed.unlink(missing_ok=True)
         encoded.unlink(missing_ok=True)

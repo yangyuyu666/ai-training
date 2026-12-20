@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertCircle,
-  Download,
   FileAudio2,
   Lock,
   PauseCircle,
@@ -14,12 +13,12 @@ import { PRESET_LIVE_B_JOB_LABELS, useApp } from '../context/AppContext';
 import {
   getChapterScript,
   listChapters,
+  listCharacters,
   listProjects,
 } from '../api/moduleA';
 import {
   cancelJob,
   getBindings,
-  getExportUrl,
   getJobStatus,
   resolveCandidateAudioUrl,
   resumeJob,
@@ -36,6 +35,7 @@ import type {
   ReviewAction,
 } from '../types/moduleB';
 import { AudioPlayer } from '../components/AudioPlayer';
+import { AudiobookSyncPlayer } from '../components/AudiobookSyncPlayer';
 import {
   STATE_LABELS,
   formatDuration,
@@ -72,6 +72,7 @@ export const SynthesisJobsPage: React.FC = () => {
 
   const [jobIdInput, setJobIdInput] = useState(selectedBJobId || recentBJobIds[0] || '');
   const [activeJob, setActiveJob] = useState<JobStatusResponse | null>(null);
+  const [roleLookup, setRoleLookup] = useState<Record<string, string>>({});
   const [autoPoll, setAutoPoll] = useState(false);
   const [loadingJob, setLoadingJob] = useState(false);
 
@@ -148,6 +149,30 @@ export const SynthesisJobsPage: React.FC = () => {
       void fetchJob(target, true);
     }
   }, [config.dataMode, selectedBJobId]);
+
+  useEffect(() => {
+    const projectId = activeJob?.project_id;
+    if (!projectId) {
+      setRoleLookup({});
+      return;
+    }
+    let cancelled = false;
+    listCharacters(config, projectId)
+      .then((chars) => {
+        if (cancelled) return;
+        const map: Record<string, string> = {};
+        for (const ch of chars) {
+          map[ch.id] = ch.name;
+        }
+        setRoleLookup(map);
+      })
+      .catch(() => {
+        if (!cancelled) setRoleLookup({});
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [config, activeJob?.project_id]);
 
   useEffect(() => {
     if (!autoPoll || !activeJob) return;
@@ -585,37 +610,13 @@ export const SynthesisJobsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Audiobook export panel */}
+              {/* Audiobook export panel with dynamic pacing, synced subtitles & emotion curve */}
               {activeJob.state === 'completed' && (
-                <div className="alert alert-ok" style={{ marginBottom: 16, flexDirection: 'column', gap: 10 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                    <strong>整章成品已就绪（支持 24kHz 拼接与响度均衡导出）</strong>
-                    <div style={{ display: 'flex', gap: 8 }}>
-                      <a
-                        className="btn btn-sm"
-                        href={getExportUrl(config, activeJob.job_id, 'wav')}
-                        download={`audiobook-${activeJob.job_id.slice(0, 8)}.wav`}
-                      >
-                        <Download size={13} />
-                        <span>下载 WAV</span>
-                      </a>
-                      <a
-                        className="btn btn-sm btn-primary"
-                        href={getExportUrl(config, activeJob.job_id, 'mp3')}
-                        download={`audiobook-${activeJob.job_id.slice(0, 8)}.mp3`}
-                      >
-                        <Download size={13} />
-                        <span>下载 MP3</span>
-                      </a>
-                    </div>
-                  </div>
-                  <div style={{ width: '100%' }}>
-                    <AudioPlayer
-                      src={getExportUrl(config, activeJob.job_id, 'mp3')}
-                      label="试听整章成品"
-                    />
-                  </div>
-                </div>
+                <AudiobookSyncPlayer
+                  config={config}
+                  jobId={activeJob.job_id}
+                  roleLookup={roleLookup}
+                />
               )}
 
               {/* Segment list */}

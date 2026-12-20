@@ -3,6 +3,9 @@ import { getBaseUrls, type ServiceConfig } from './config';
 import { demoStore } from './demoStore';
 import type {
   BindingsMap,
+  ExportPace,
+  ExportSfxMode,
+  ExportTimelineResponse,
   HealthB,
   JobStatusResponse,
   JobSubmission,
@@ -150,11 +153,52 @@ export function resolveCandidateAudioUrl(config: ServiceConfig, candidateUrl: st
 export function getExportUrl(
   config: ServiceConfig,
   jobId: string,
-  format: 'wav' | 'mp3'
+  format: 'wav' | 'mp3' | 'srt',
+  pace: ExportPace = 'fixed',
+  sfx: ExportSfxMode = 'off'
 ): string {
   if (config.dataMode === 'demo') {
-    return getDemoWavUrl(`export-${jobId}-${format}`, 5.5, 240);
+    if (format === 'srt') {
+      return demoStore.getBExportSrtUrl(jobId, pace);
+    }
+    const timeline = demoStore.getBExportTimeline(jobId, pace, sfx);
+    const sec = Math.max(1, timeline.total_duration_ms / 1000);
+    return getDemoWavUrl(
+      `export-${jobId}-${format}-${pace}-${sfx}`,
+      sec,
+      sfx === 'on' ? 270 : pace === 'dynamic' ? 255 : 240
+    );
   }
   const base = getBaseUrls(config).b;
-  return `${base}/jobs/${encodeURIComponent(jobId)}/export/${format}`;
+  const basePath = `${base}/jobs/${encodeURIComponent(jobId)}/export/${format}`;
+  const params = new URLSearchParams();
+  if (pace !== 'fixed' || format === 'srt') {
+    params.set('pace', pace);
+  }
+  if (sfx === 'on' && format !== 'srt') {
+    params.set('sfx', 'on');
+  }
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+}
+
+export async function getExportTimeline(
+  config: ServiceConfig,
+  jobId: string,
+  pace: ExportPace = 'fixed',
+  signal?: AbortSignal,
+  sfx: ExportSfxMode = 'off'
+): Promise<ExportTimelineResponse> {
+  if (config.dataMode === 'demo') {
+    return demoStore.getBExportTimeline(jobId, pace, sfx);
+  }
+  const base = getBaseUrls(config).b;
+  const params = new URLSearchParams({ pace });
+  if (sfx === 'on') {
+    params.set('sfx', 'on');
+  }
+  return requestJson<ExportTimelineResponse>(
+    `${base}/jobs/${encodeURIComponent(jobId)}/export/timeline?${params.toString()}`,
+    { signal, timeoutMs: 20000 }
+  );
 }

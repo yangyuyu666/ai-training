@@ -17,9 +17,21 @@ export interface RequestOptions extends RequestInit {
 }
 
 export async function requestJson<T>(url: string, options: RequestOptions = {}): Promise<T> {
-  const { timeoutMs = 15000, headers, ...rest } = options;
+  const { timeoutMs = 15000, headers, signal: externalSignal, ...rest } = options;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  const onExternalAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+  }
 
   try {
     const isFormData = typeof FormData !== 'undefined' && rest.body instanceof FormData;
@@ -73,6 +85,9 @@ export async function requestJson<T>(url: string, options: RequestOptions = {}):
       throw err;
     }
     if (err instanceof DOMException && err.name === 'AbortError') {
+      if (!timedOut && externalSignal?.aborted) {
+        throw new ApiError(0, 'ABORTED', '请求已取消');
+      }
       throw new ApiError(408, 'REQUEST_TIMEOUT', '请求超时，请检查后端服务状态或稍后重试');
     }
     throw new ApiError(
@@ -82,5 +97,8 @@ export async function requestJson<T>(url: string, options: RequestOptions = {}):
     );
   } finally {
     clearTimeout(timer);
+    if (externalSignal) {
+      externalSignal.removeEventListener('abort', onExternalAbort);
+    }
   }
 }

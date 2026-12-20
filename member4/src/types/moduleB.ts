@@ -116,3 +116,80 @@ export interface JobStatusResponse {
   segments: JobSegmentStatus[];
   metrics: JobMetrics;
 }
+
+export type ExportPace = 'fixed' | 'dynamic';
+export type ExportSfxMode = 'off' | 'on';
+export type ExportFormat = 'wav' | 'mp3' | 'srt' | 'timeline';
+
+export interface TimelineSfxEvent {
+  position: number;
+  segment_id: string;
+  effect_id: string;
+  label_zh: string;
+  source: 'rule_match' | 'explicit';
+  matched_keyword: string;
+  offset_ms: number;
+  start_ms: number;
+  duration_ms: number;
+  gain_db: number;
+  reason: string;
+  asset_sha256: string;
+}
+
+export interface TimelineSfxSuppressed {
+  position: number;
+  segment_id: string;
+  effect_id: string;
+  keyword: string;
+  negation: string;
+  reason: string;
+}
+
+export interface TimelineSfxSummary {
+  enabled: boolean;
+  mode: string;
+  rule_version: string;
+  catalog_count: number;
+  events: TimelineSfxEvent[];
+  suppressed: TimelineSfxSuppressed[];
+  warnings: string[];
+}
+
+export interface TimelineSegment {
+  position: number;
+  segment_id: string;
+  attempt: number;
+  character_id: string;
+  voice_id: string;
+  role: string;
+  text: string;
+  synthesis_text: string;
+  emotion: string | null;
+  intensity: number | null;
+  instruction: string;
+  gap_before_ms: number;
+  target_gap_ms: number;
+  gap_rule: string;
+  gap_reason: string;
+  gap_compensated: boolean;
+  leading_silence_ms: number;
+  trailing_silence_ms: number;
+  duration_ms: number;
+  start_ms: number;
+  end_ms: number;
+}
+
+export interface ExportTimelineResponse {
+  schema_version: number;
+  rule_version: string;
+  job_id: string;
+  project_id: string;
+  chapter_id: string | null;
+  script_version: number | string;
+  pace: ExportPace;
+  sample_rate: number;
+  total_frames: number;
+  total_duration_ms: number;
+  segments: TimelineSegment[];
+  sfx?: TimelineSfxSummary;
+}

@@ -31,6 +31,9 @@ import type {
 } from '../types/moduleA';
 import type {
   BindingsMap,
+  ExportPace,
+  ExportSfxMode,
+  ExportTimelineResponse,
   HealthB,
   JobStatusResponse,
   JobSubmission,
@@ -48,6 +51,7 @@ import type {
   SegmentHistoryResponse,
 } from '../types/moduleC';
 import { getDemoWavUrl } from '../utils/audioSynth';
+import { buildDemoTimeline, buildSrtFromTimeline } from '../utils/timeline';
 
 function genId(): string {
   const bytes = new Uint8Array(16);
@@ -721,6 +725,40 @@ class DemoStore {
     }
     this.refreshBJobState(job);
     return { job_id: jobId };
+  }
+
+  private demoSrtUrls = new Map<string, string>();
+
+  getBExportTimeline(
+    jobId: string,
+    pace: ExportPace = 'fixed',
+    sfx: ExportSfxMode = 'off'
+  ): ExportTimelineResponse {
+    const job = this.bJobs[jobId];
+    if (!job) throw new ApiError(404, 'NOT_FOUND', '任务不存在');
+    if (job.state !== 'completed') {
+      throw new ApiError(409, 'JOB_NOT_COMPLETED', '任务尚未完成审核，无法导出时间轴');
+    }
+    const chars = this.charactersByProject[job.project_id] || [];
+    const roleLookup: Record<string, string> = {};
+    for (const ch of chars) {
+      roleLookup[ch.id] = ch.name;
+    }
+    return buildDemoTimeline(job, pace, roleLookup, sfx);
+  }
+
+  getBExportSrtUrl(jobId: string, pace: ExportPace = 'fixed'): string {
+    const key = `${jobId}:${pace}`;
+    const existing = this.demoSrtUrls.get(key);
+    if (existing) return existing;
+    const timeline = this.getBExportTimeline(jobId, pace);
+    const srt = buildSrtFromTimeline(timeline);
+    const url =
+      typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+        ? URL.createObjectURL(new Blob([srt], { type: 'text/plain;charset=utf-8' }))
+        : `data:text/plain;charset=utf-8,${encodeURIComponent(srt)}`;
+    this.demoSrtUrls.set(key, url);
+    return url;
   }
 
   private refreshBJobState(job: JobStatusResponse) {
