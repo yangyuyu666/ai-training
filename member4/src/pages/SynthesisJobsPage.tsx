@@ -10,7 +10,7 @@ import {
   Send,
   Upload,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { PRESET_LIVE_B_JOB_LABELS, useApp } from '../context/AppContext';
 import {
   getChapterScript,
   listChapters,
@@ -461,7 +461,14 @@ export const SynthesisJobsPage: React.FC = () => {
                     void fetchJob(jid);
                   }}
                 >
-                  <span className="mono">{shortId(jid, 18)}</span>
+                  <span style={{ textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {PRESET_LIVE_B_JOB_LABELS[jid] || shortId(jid, 18)}
+                  </span>
+                  {PRESET_LIVE_B_JOB_LABELS[jid] && (
+                    <span className="mono" style={{ fontSize: 10, opacity: 0.7 }}>
+                      {shortId(jid, 8)}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

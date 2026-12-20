@@ -43,16 +43,32 @@ export const CharactersVoicesPage: React.FC = () => {
   const [castingProposal, setCastingProposal] = useState<CastingProposalFile | null>(null);
 
   const loadAll = useCallback(async () => {
-    try {
-      const [projList, voiceList] = await Promise.all([
-        listProjects(config),
-        listVoices(config),
-      ]);
-      setProjects(projList);
+    const [projRes, voiceRes] = await Promise.allSettled([
+      listProjects(config),
+      listVoices(config),
+    ]);
+
+    if (voiceRes.status === 'fulfilled') {
+      const voiceList = voiceRes.value;
       setVoices(voiceList);
-      if (voiceList.length && !previewVoiceId) {
-        setPreviewVoiceId(voiceList[0].voice_id);
-      }
+      setPreviewVoiceId((prev) =>
+        prev && voiceList.some((v) => v.voice_id === prev)
+          ? prev
+          : voiceList[0]?.voice_id || ''
+      );
+    } else {
+      setVoices([]);
+      pushToast(
+        voiceRes.reason instanceof Error
+          ? `B 音色列表加载失败：${voiceRes.reason.message}`
+          : 'B 音色列表加载失败',
+        'error'
+      );
+    }
+
+    if (projRes.status === 'fulfilled') {
+      const projList = projRes.value;
+      setProjects(projList);
       const targetProj =
         selectedProjectId && projList.some((p) => p.id === selectedProjectId)
           ? selectedProjectId
@@ -61,20 +77,29 @@ export const CharactersVoicesPage: React.FC = () => {
         setSelectedProjectId(targetProj);
       }
       if (targetProj) {
-        const [charList, bindMap] = await Promise.all([
-          listCharacters(config, targetProj),
-          getBindings(config, targetProj).catch(() => ({} as BindingsMap)),
-        ]);
-        setCharacters(charList);
-        setBindings(bindMap);
+        try {
+          const [charList, bindMap] = await Promise.all([
+            listCharacters(config, targetProj),
+            getBindings(config, targetProj).catch(() => ({} as BindingsMap)),
+          ]);
+          setCharacters(charList);
+          setBindings(bindMap);
+        } catch (err) {
+          setCharacters([]);
+          setBindings({});
+          pushToast(err instanceof Error ? err.message : '加载项目角色失败', 'error');
+        }
       } else {
         setCharacters([]);
         setBindings({});
       }
-    } catch (err) {
-      pushToast(err instanceof Error ? err.message : '加载角色与音色失败', 'error');
+    } else {
+      setProjects([]);
+      setCharacters([]);
+      setBindings({});
+      pushToast('A 模块暂未连接，已跳过项目与角色加载；B 音色库仍可试听', 'info');
     }
-  }, [config, selectedProjectId, setSelectedProjectId, previewVoiceId, pushToast]);
+  }, [config, selectedProjectId, setSelectedProjectId, pushToast]);
 
   useEffect(() => {
     void loadAll();
@@ -301,7 +326,8 @@ export const CharactersVoicesPage: React.FC = () => {
                             <option value="">-- 未绑定 --</option>
                             {voices.map((v) => (
                               <option key={v.voice_id} value={v.voice_id}>
-                                {v.voice_id} (v{v.version})
+                                {v.voice_id}
+                                {v.label ? ` · ${v.label}` : ''} (v{v.version})
                               </option>
                             ))}
                           </select>
@@ -348,9 +374,17 @@ export const CharactersVoicesPage: React.FC = () => {
                     className={`segment-row ${isActive ? 'selected' : ''}`}
                     onClick={() => setPreviewVoiceId(v.voice_id)}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                      <strong className="mono">{v.voice_id}</strong>
-                      <span className="badge">v{v.version}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <strong className="mono">{v.voice_id}</strong>
+                        {v.label && (
+                          <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{v.label}</span>
+                        )}
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                        {v.gender && <span className="badge">{v.gender}</span>}
+                        <span className="badge">v{v.version}</span>
+                      </div>
                     </div>
                     <AudioPlayer src={previewUrl} compact label="试听参考音" />
                   </div>

@@ -10,6 +10,8 @@ export interface HealthB {
 export interface VoiceProfile {
   voice_id: string;
   version: number;
+  gender?: string;
+  label?: string;
 }
 
 export type BindingsMap = Record<string, string>;

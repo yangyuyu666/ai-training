@@ -51,12 +51,22 @@ const AppContext = createContext<AppContextValue | null>(null);
 const RECENT_LIVE_JOBS_KEY = 'ai_training_member4_recent_live_b_jobs_v1';
 const DEMO_B_JOB_IDS = ['b_demo_chidao_v2_0002', 'b_demo_chidao_v1_0001'];
 
+export const PRESET_LIVE_B_JOB_LABELS: Record<string, string> = {
+  fbaf5309b7e667d83302f36457098dba7a1715388569f3159b52542b994f773c: '《迟到》V1（C 实时待审）',
+  f6f00768be932f42ccdef14dc86233d7353ef04e0e86194e8d3516d9f40cff02: '《镜子里的观众》V2（新音色）',
+  '90725da25650f8a4ca499ee9bcd99e78384bb7c7c2ab62e74d1232e4a30f7e19': '《镜子里的观众》V1（新音色）',
+  fcf7e4e1653b1fa7be35dd0d04b4eb62073b7272714ac7a8fc2fa93c81104ca7: '《迟到》V2（新音色）',
+  '3ed7cd9c5053362937a6aa1e7639cf7ad5968f235c6d9b6cdc6ba7cda1575c50': '《迟到》V1（新音色）',
+};
+const DEFAULT_LIVE_B_JOB_IDS = Object.keys(PRESET_LIVE_B_JOB_LABELS);
+
 function loadRecentLiveJobs(): string[] {
   try {
     const raw = localStorage.getItem(RECENT_LIVE_JOBS_KEY);
-    return raw ? (JSON.parse(raw) as string[]) : [];
+    const saved = raw ? (JSON.parse(raw) as string[]) : [];
+    return Array.from(new Set([...saved, ...DEFAULT_LIVE_B_JOB_IDS])).slice(0, 12);
   } catch {
-    return [];
+    return [...DEFAULT_LIVE_B_JOB_IDS];
   }
 }
 

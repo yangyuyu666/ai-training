@@ -85,9 +85,13 @@ class SegmentSynthesizer:
             raise FileNotFoundError(f"CosyVoice 3 model files missing: {self.model_dir}")
         repo = Path(os.getenv("VOICE_BACKEND_COSYVOICE_REPO", ROOT / "CosyVoice")).resolve()
         sys.path[:0] = [str(repo), str(repo / "third_party" / "Matcha-TTS")]
+        os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+        os.environ.setdefault("RAYON_NUM_THREADS", "1")
         import torch
         from cosyvoice.cli.cosyvoice import CosyVoice3
 
+        if torch.cuda.is_available():
+            torch.cuda.init()
         self.model = CosyVoice3(str(self.model_dir), fp16=torch.cuda.is_available())
 
     def synthesize_segment(self, segment, output_dir, *, speed=1.0):
