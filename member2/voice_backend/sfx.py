@@ -14,7 +14,7 @@ from typing import Literal
 
 from .pacing import CHANNELS, ExportPlan, SAMPLE_RATE, SAMPLE_WIDTH
 
-SFX_RULE_VERSION = "v1"
+SFX_RULE_VERSION = "v2"
 DEFAULT_SFX_DIR = Path(__file__).with_name("sfx")
 MAX_SFX_DURATION_MS = 2200
 MIN_SFX_DURATION_MS = 120
@@ -62,8 +62,19 @@ SFX_RULES: tuple[SfxRule, ...] = (
     SfxRule("vcr_button", ("定格", "暂停", "按下暂停", "按下开关", "按键"), "before_gap", -8.0, 300),
     SfxRule("tape_rewind", ("倒回", "回卷", "倒带"), "overlay_start", -10.0, 0),
     SfxRule("fast_forward", ("快进",), "overlay_start", -10.0, 0),
-    SfxRule("door_knock", ("敲门", "叩门", "敲了敲门"), "before_gap", -7.0, 250),
+    SfxRule("door_knock", ("敲门", "叩门", "敲了敲门", "敲响了门"), "before_gap", -7.0, 250),
     SfxRule("doorbell", ("门铃", "叮铃", "按铃"), "overlay_start", -9.0, 0),
+    SfxRule("door_open", ("推开门", "打开门", "拉开门", "推开房门", "门开了", "门被推开", "门吱呀"), "before_gap", -9.0, 250),
+    SfxRule("door_close", ("摔门", "关上门", "关上房门", "关上了门", "把门关上", "砰地关", "带上门", "合上门"), "before_gap", -8.0, 250),
+    SfxRule("phone_ring", ("电话响", "手机响", "电话铃", "手机铃", "铃声响", "来电铃"), "overlay_start", -10.0, 0),
+    SfxRule("glass_break", ("打碎", "摔碎", "玻璃碎", "杯子碎", "碎了一地", "啪嚓", "镜子碎"), "before_gap", -8.0, 200),
+    SfxRule("thunder", ("打雷", "雷声", "惊雷", "闷雷", "雷鸣", "轰隆"), "overlay_start", -10.0, 0),
+    SfxRule("rain", ("下雨", "雨声", "暴雨", "大雨", "细雨", "雨滴", "窗外的雨", "雨下了"), "overlay_start", -12.0, 0),
+    SfxRule("page_turn", ("翻书", "翻页", "翻开书", "翻了一页", "翻开日记", "书页"), "before_gap", -9.0, 200),
+    SfxRule("clock_tick", ("滴答", "钟表", "时钟", "挂钟", "秒针", "闹钟"), "overlay_start", -11.0, 0),
+    SfxRule("wind", ("刮风", "风声", "大风", "寒风", "狂风", "呼啸", "夜风"), "overlay_start", -12.0, 0),
+    SfxRule("car_horn", ("鸣笛", "喇叭声", "按喇叭", "车喇叭", "汽笛"), "before_gap", -10.0, 200),
+    SfxRule("heartbeat", ("心跳", "心脏狂跳", "怦怦直跳", "扑通扑通"), "overlay_start", -9.0, 0),
     SfxRule("footsteps", ("脚步", "走近", "走了过来", "步声"), "overlay_start", -10.0, 0),
     SfxRule("applause", ("掌声", "鼓掌", "喝彩"), "overlay_start", -12.0, 0),
 )

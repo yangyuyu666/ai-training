@@ -16,11 +16,16 @@ from .test_pacing import VariableLengthSynthesizer, _make_wav
 
 
 class SfxCatalogAndRulesTest(unittest.TestCase):
-    def test_whitelist_catalog_loads_all_six_cc0_assets(self):
+    def test_whitelist_catalog_loads_all_seventeen_cc0_assets(self):
         catalog = sfx.load_sfx_catalog()
-        self.assertEqual(len(catalog.assets), 6)
+        self.assertEqual(len(catalog.assets), 17)
         self.assertEqual(catalog.warnings, ())
-        for eid in ("vcr_button", "tape_rewind", "door_knock", "footsteps", "doorbell", "applause"):
+        expected_ids = (
+            "vcr_button", "tape_rewind", "door_knock", "footsteps", "doorbell", "applause",
+            "door_open", "door_close", "phone_ring", "rain", "thunder", "page_turn",
+            "glass_break", "clock_tick", "wind", "car_horn", "heartbeat",
+        )
+        for eid in expected_ids:
             self.assertIn(eid, catalog.assets)
             self.assertGreater(catalog.assets[eid].duration_ms, 200)
 
@@ -106,6 +111,34 @@ class SfxCatalogAndRulesTest(unittest.TestCase):
             self.assertEqual(sp.events[0].start_ms, 0)
             self.assertEqual(sp.events[0].offset_ms, 0)
             self.assertLessEqual(sp.events[0].duration_ms, plan.total_duration_ms)
+
+    def test_expanded_common_novel_rules_and_no_false_positive_on_theater_closing(self):
+        catalog = sfx.load_sfx_catalog()
+        with tempfile.TemporaryDirectory() as tmp:
+            w = _make_wav(Path(tmp) / "seg.wav", speech_ms=1800, leading_silence_ms=20, trailing_silence_ms=20)
+            entries = [
+                (0, 0, {"segment_id": "s0", "character_id": "n", "text": "张三推开门，怒道："}, {}, w),
+                (1, 0, {"segment_id": "s1", "character_id": "n", "text": "老剧场关门那晚，周远翻出了一盘录像带。"}, {}, w),
+                (2, 0, {"segment_id": "s2", "character_id": "n", "text": "窗外没有下雨，街道很安静。"}, {}, w),
+                (3, 0, {"segment_id": "s3", "character_id": "n", "text": "外面下起大雨，视线渐渐模糊。"}, {}, w),
+                (4, 0, {"segment_id": "s4", "character_id": "n", "text": "桌上电话响了起来。"}, {}, w),
+                (5, 0, {"segment_id": "s5", "character_id": "n", "text": "玻璃杯摔碎了一地。"}, {}, w),
+            ]
+            plan = pacing.build_export_plan(
+                job_id="j_common",
+                project_id="p_common",
+                chapter_id=None,
+                script_version=1,
+                entries=entries,
+                pace="dynamic",
+            )
+            sp = sfx.plan_sfx_events(plan, catalog, enabled=True)
+            self.assertEqual(
+                [(e.position, e.effect_id) for e in sp.events],
+                [(0, "door_open"), (3, "rain"), (4, "phone_ring"), (5, "glass_break")],
+            )
+            self.assertEqual(sp.events[0].start_ms, 0)
+            self.assertIn((2, "下雨"), [(s.position, s.keyword) for s in sp.suppressed])
 
 
 class SfxExportApiTest(unittest.TestCase):

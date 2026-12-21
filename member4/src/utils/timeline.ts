@@ -190,10 +190,23 @@ export function buildDemoTimeline(
   const sfxSuppressed: TimelineSfxSuppressed[] = [];
   if (sfx === 'on') {
     const demoRules = [
-      { effect_id: 'vcr_button', label_zh: '录像机/磁带机按键暂停声', kws: ['定格', '暂停'], gain_db: -8 },
-      { effect_id: 'tape_rewind', label_zh: '录像带/磁带回卷声', kws: ['倒回', '倒带'], gain_db: -10 },
-      { effect_id: 'doorbell', label_zh: '机械门铃声（叮铃）', kws: ['门铃', '叮铃'], gain_db: -9 },
-      { effect_id: 'door_knock', label_zh: '敲门声（木门）', kws: ['敲门'], gain_db: -7 },
+      { effect_id: 'vcr_button', label_zh: '录像机/磁带机按键暂停声', kws: ['定格', '暂停', '按下暂停', '按下开关', '按键'], gain_db: -8 },
+      { effect_id: 'tape_rewind', label_zh: '录像带/磁带回卷声', kws: ['倒回', '回卷', '倒带'], gain_db: -10 },
+      { effect_id: 'door_knock', label_zh: '敲门声（木门）', kws: ['敲门', '叩门', '敲了敲门', '敲响了门'], gain_db: -7 },
+      { effect_id: 'doorbell', label_zh: '机械门铃声（叮铃）', kws: ['门铃', '叮铃', '按铃'], gain_db: -9 },
+      { effect_id: 'door_open', label_zh: '开门/推门声', kws: ['推开门', '打开门', '拉开门', '推开房门', '门开了', '门被推开', '门吱呀'], gain_db: -9 },
+      { effect_id: 'door_close', label_zh: '关门/摔门声', kws: ['摔门', '关上门', '关上房门', '关上了门', '把门关上', '砰地关', '带上门', '合上门'], gain_db: -8 },
+      { effect_id: 'phone_ring', label_zh: '电话铃声', kws: ['电话响', '手机响', '电话铃', '手机铃', '铃声响', '来电铃'], gain_db: -10 },
+      { effect_id: 'glass_break', label_zh: '玻璃/杯子碎裂声', kws: ['打碎', '摔碎', '玻璃碎', '杯子碎', '碎了一地', '啪嚓', '镜子碎'], gain_db: -8 },
+      { effect_id: 'thunder', label_zh: '雷声（轰鸣）', kws: ['打雷', '雷声', '惊雷', '闷雷', '雷鸣', '轰隆'], gain_db: -10 },
+      { effect_id: 'rain', label_zh: '雨声（落雨）', kws: ['下雨', '雨声', '暴雨', '大雨', '细雨', '雨滴', '窗外的雨', '雨下了'], gain_db: -12 },
+      { effect_id: 'page_turn', label_zh: '翻书/翻页声', kws: ['翻书', '翻页', '翻开书', '翻了一页', '翻开日记', '书页'], gain_db: -9 },
+      { effect_id: 'clock_tick', label_zh: '钟表滴答声', kws: ['滴答', '钟表', '时钟', '挂钟', '秒针', '闹钟'], gain_db: -11 },
+      { effect_id: 'wind', label_zh: '风声（呼啸）', kws: ['刮风', '风声', '大风', '寒风', '狂风', '呼啸', '夜风'], gain_db: -12 },
+      { effect_id: 'car_horn', label_zh: '汽车鸣笛声', kws: ['鸣笛', '喇叭声', '按喇叭', '车喇叭', '汽笛'], gain_db: -10 },
+      { effect_id: 'heartbeat', label_zh: '心跳声（紧张）', kws: ['心跳', '心脏狂跳', '怦怦直跳', '扑通扑通'], gain_db: -9 },
+      { effect_id: 'footsteps', label_zh: '木地板脚步声', kws: ['脚步', '走近', '走了过来', '步声'], gain_db: -10 },
+      { effect_id: 'applause', label_zh: '剧场掌声', kws: ['掌声', '鼓掌', '喝彩'], gain_db: -12 },
     ];
     const negations = ['没有听到', '没听到', '不要', '没有', '别'];
     for (const seg of segments) {
@@ -248,8 +261,8 @@ export function buildDemoTimeline(
     sfx: {
       enabled: sfx === 'on',
       mode: 'rule_match',
-      rule_version: 'v1',
-      catalog_count: 6,
+      rule_version: 'v2',
+      catalog_count: 17,
       events: sfxEvents,
       suppressed: sfxSuppressed,
       warnings: [],
