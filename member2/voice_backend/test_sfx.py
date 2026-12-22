@@ -205,6 +205,30 @@ class SfxExportApiTest(unittest.TestCase):
             wav_exports = list((Path(temporary) / "exports" / job_id).rglob("audiobook-dynamic*.wav"))
             self.assertEqual(len(wav_exports), 2)
 
+            # GET /jobs returns newest-first job summaries with accurate counts & no path leak
+            payload_v2 = {
+                "project_id": "p_sfx_api",
+                "script_version": 2,
+                "require_review": True,
+                "segments": [
+                    {"segment_id": "s_new", "character_id": "narrator", "text": "第一章 雨夜归还", "emotion": "neutral", "intensity": 0.2},
+                ],
+            }
+            job_id_2 = client.post("/jobs", json=payload_v2).raise_for_status().json()["job_id"]
+            listed = client.get("/jobs?limit=10").raise_for_status().json()
+            items = listed["items"]
+            self.assertEqual(len(items), 2)
+            self.assertEqual(items[0]["job_id"], job_id_2)
+            self.assertEqual(items[0]["preview_text"], "第一章 雨夜归还")
+            self.assertEqual(items[0]["segment_count"], 1)
+            self.assertEqual(items[0]["accepted_count"], 0)
+            self.assertEqual(items[1]["job_id"], job_id)
+            self.assertEqual(items[1]["state"], "completed")
+            self.assertEqual(items[1]["segment_count"], 4)
+            self.assertEqual(items[1]["accepted_count"], 4)
+            self.assertNotIn(temporary, json.dumps(listed, ensure_ascii=False))
+            self.assertEqual(synth.calls, calls_before)
+
 
 if __name__ == "__main__":
     unittest.main()

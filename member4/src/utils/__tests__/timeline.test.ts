@@ -5,7 +5,7 @@ import {
   findActiveSegmentIndex,
   formatSrtTimestamp,
 } from '../timeline';
-import { getExportUrl } from '../../api/moduleB';
+import { getExportUrl, listJobs } from '../../api/moduleB';
 import { DEFAULT_CONFIG, type ServiceConfig } from '../../api/config';
 import { demoStore } from '../../api/demoStore';
 
@@ -66,5 +66,13 @@ describe('Timeline & SRT utilities', () => {
     );
     const demoSfx = demoStore.getBExportTimeline('b_demo_chidao_v1_0001', 'dynamic', 'on');
     expect(demoSfx.sfx?.enabled).toBe(true);
+  });
+
+  it('lists jobs in Demo mode with preview text and counts', async () => {
+    const demoConfig: ServiceConfig = { ...DEFAULT_CONFIG, dataMode: 'demo' };
+    const listed = await listJobs(demoConfig);
+    expect(listed.items.length).toBeGreaterThanOrEqual(2);
+    expect(listed.items[0].segment_count).toBeGreaterThan(0);
+    expect(listed.items[0].preview_text.length).toBeGreaterThan(0);
   });
 });

@@ -391,6 +391,39 @@ def submit_chapter(chapter_id: str, expected_version: int):
     return _submit(submission, chapter_id)
 
 
+@app.get("/jobs")
+def list_jobs(limit: int = 50):
+    clamped = max(1, min(200, int(limit)))
+    with db() as conn:
+        rows = conn.execute("""
+            SELECT j.id, j.state, j.request,
+                   COUNT(s.position) AS segment_count,
+                   SUM(CASE WHEN s.state='accepted' THEN 1 ELSE 0 END) AS accepted_count
+            FROM jobs j
+            LEFT JOIN segments s ON s.job_id=j.id
+            GROUP BY j.id
+            ORDER BY j.rowid DESC
+            LIMIT ?
+        """, (clamped,)).fetchall()
+    items = []
+    for row in rows:
+        req = json.loads(row["request"])
+        segs = req.get("segments") or []
+        first_text = str(segs[0].get("text") or "").strip() if segs else ""
+        preview_text = first_text[:28] + ("…" if len(first_text) > 28 else "")
+        items.append({
+            "job_id": row["id"],
+            "state": row["state"],
+            "project_id": req.get("project_id", ""),
+            "chapter_id": req.get("chapter_id"),
+            "script_version": req.get("script_version", 1),
+            "segment_count": int(row["segment_count"] or 0),
+            "accepted_count": int(row["accepted_count"] or 0),
+            "preview_text": preview_text,
+        })
+    return {"items": items}
+
+
 @app.post("/jobs", status_code=202)
 def submit(submission: Submission):
     return _submit(submission)

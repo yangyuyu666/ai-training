@@ -117,6 +117,21 @@ export interface JobStatusResponse {
   metrics: JobMetrics;
 }
 
+export interface JobSummaryItem {
+  job_id: string;
+  state: JobState;
+  project_id: string;
+  chapter_id: string | null;
+  script_version: number | string;
+  segment_count: number;
+  accepted_count: number;
+  preview_text: string;
+}
+
+export interface JobListResponse {
+  items: JobSummaryItem[];
+}
+
 export type ExportPace = 'fixed' | 'dynamic';
 export type ExportSfxMode = 'off' | 'on';
 export type ExportFormat = 'wav' | 'mp3' | 'srt' | 'timeline';

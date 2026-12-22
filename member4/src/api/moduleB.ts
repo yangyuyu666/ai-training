@@ -7,6 +7,7 @@ import type {
   ExportSfxMode,
   ExportTimelineResponse,
   HealthB,
+  JobListResponse,
   JobStatusResponse,
   JobSubmission,
   JobSubmitResponse,
@@ -89,6 +90,15 @@ export async function submitJob(
     body: JSON.stringify(submission),
     timeoutMs: 30000,
   });
+}
+
+export async function listJobs(
+  config: ServiceConfig,
+  limit = 50
+): Promise<JobListResponse> {
+  if (config.dataMode === 'demo') return demoStore.listBJobSummaries();
+  const base = getBaseUrls(config).b;
+  return requestJson<JobListResponse>(`${base}/jobs?limit=${limit}`);
 }
 
 export async function getJobStatus(

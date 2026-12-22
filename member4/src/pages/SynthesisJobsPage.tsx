@@ -20,6 +20,7 @@ import {
   cancelJob,
   getBindings,
   getJobStatus,
+  listJobs,
   resolveCandidateAudioUrl,
   resumeJob,
   submitChapterJob,
@@ -32,6 +33,7 @@ import type {
   JobSegmentStatus,
   JobStatusResponse,
   JobSubmission,
+  JobSummaryItem,
   ReviewAction,
 } from '../types/moduleB';
 import { AudioPlayer } from '../components/AudioPlayer';
@@ -71,6 +73,8 @@ export const SynthesisJobsPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
 
   const [jobIdInput, setJobIdInput] = useState(selectedBJobId || recentBJobIds[0] || '');
+  const [serverJobs, setServerJobs] = useState<JobSummaryItem[]>([]);
+  const [loadingJobList, setLoadingJobList] = useState(false);
   const [activeJob, setActiveJob] = useState<JobStatusResponse | null>(null);
   const [roleLookup, setRoleLookup] = useState<Record<string, string>>({});
   const [autoPoll, setAutoPoll] = useState(false);
@@ -142,6 +146,28 @@ export const SynthesisJobsPage: React.FC = () => {
     [config, setSelectedBJobId, rememberBJobId, pushToast]
   );
 
+  const loadJobList = useCallback(async () => {
+    setLoadingJobList(true);
+    try {
+      const res = await listJobs(config, 50);
+      setServerJobs(res.items || []);
+      if (!selectedBJobId && res.items && res.items.length > 0) {
+        const newestId = res.items[0].job_id;
+        setJobIdInput(newestId);
+        void fetchJob(newestId, true);
+      }
+    } catch {
+      // Gracefully fall back to local recentBJobIds when older B backend has no GET /jobs
+      setServerJobs([]);
+    } finally {
+      setLoadingJobList(false);
+    }
+  }, [config, selectedBJobId, fetchJob]);
+
+  useEffect(() => {
+    void loadJobList();
+  }, [config.dataMode, config.connectionMode]);
+
   useEffect(() => {
     const target = selectedBJobId || recentBJobIds[0];
     if (target) {
@@ -200,6 +226,7 @@ export const SynthesisJobsPage: React.FC = () => {
       setSelectedBJobId(res.job_id);
       setAutoPoll(true);
       await fetchJob(res.job_id);
+      void loadJobList();
       pushToast(`任务已提交：${shortId(res.job_id, 14)}`, 'success');
     } catch (err) {
       pushToast(err instanceof Error ? err.message : '提交在线章节任务失败', 'error');
@@ -231,6 +258,7 @@ export const SynthesisJobsPage: React.FC = () => {
       setSelectedBJobId(res.job_id);
       setAutoPoll(true);
       await fetchJob(res.job_id);
+      void loadJobList();
       pushToast(`快照任务已提交：${shortId(res.job_id, 14)}`, 'success');
     } catch (err) {
       pushToast(err instanceof Error ? err.message : '提交快照任务失败', 'error');
@@ -454,8 +482,20 @@ export const SynthesisJobsPage: React.FC = () => {
 
           {/* Tracked job IDs */}
           <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--border-subtle)' }}>
-            <div className="field-label" style={{ marginBottom: 6 }}>
-              查询 / 切换任务 (job_id)
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+              <div className="field-label" style={{ marginBottom: 0 }}>
+                任务列表（自动拉取）
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm"
+                style={{ padding: '2px 8px', fontSize: 11 }}
+                disabled={loadingJobList}
+                onClick={() => void loadJobList()}
+              >
+                <RefreshCw size={11} />
+                <span>{loadingJobList ? '同步中…' : '刷新列表'}</span>
+              </button>
             </div>
             <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
               <input
@@ -475,27 +515,50 @@ export const SynthesisJobsPage: React.FC = () => {
               </button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              {recentBJobIds.map((jid) => (
-                <button
-                  key={jid}
-                  type="button"
-                  className={`btn btn-sm ${activeJob?.job_id === jid ? 'btn-primary' : ''}`}
-                  style={{ justifyContent: 'space-between' }}
-                  onClick={() => {
-                    setJobIdInput(jid);
-                    void fetchJob(jid);
-                  }}
-                >
-                  <span style={{ textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {PRESET_LIVE_B_JOB_LABELS[jid] || shortId(jid, 18)}
-                  </span>
-                  {PRESET_LIVE_B_JOB_LABELS[jid] && (
-                    <span className="mono" style={{ fontSize: 10, opacity: 0.7 }}>
-                      {shortId(jid, 8)}
-                    </span>
-                  )}
-                </button>
-              ))}
+              {(() => {
+                const summaryById = new Map<string, JobSummaryItem>();
+                for (const item of serverJobs) {
+                  summaryById.set(item.job_id, item);
+                }
+                const mergedIds = Array.from(
+                  new Set([...serverJobs.map((j) => j.job_id), ...recentBJobIds])
+                );
+                return mergedIds.map((jid) => {
+                  const summary = summaryById.get(jid);
+                  const label =
+                    PRESET_LIVE_B_JOB_LABELS[jid] ||
+                    (summary
+                      ? `${summary.preview_text || shortId(jid, 14)} · V${summary.script_version}`
+                      : shortId(jid, 18));
+                  const subTag = summary
+                    ? `${STATE_LABELS[summary.state] || summary.state} ${summary.accepted_count}/${summary.segment_count}`
+                    : PRESET_LIVE_B_JOB_LABELS[jid]
+                      ? shortId(jid, 8)
+                      : '';
+                  return (
+                    <button
+                      key={jid}
+                      type="button"
+                      className={`btn btn-sm ${activeJob?.job_id === jid ? 'btn-primary' : ''}`}
+                      style={{ justifyContent: 'space-between', gap: 6 }}
+                      title={summary ? `${jid} (${summary.preview_text})` : jid}
+                      onClick={() => {
+                        setJobIdInput(jid);
+                        void fetchJob(jid);
+                      }}
+                    >
+                      <span style={{ textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {label}
+                      </span>
+                      {subTag && (
+                        <span className="mono" style={{ fontSize: 10, opacity: 0.78, flexShrink: 0 }}>
+                          {subTag}
+                        </span>
+                      )}
+                    </button>
+                  );
+                });
+              })()}
             </div>
           </div>
         </div>

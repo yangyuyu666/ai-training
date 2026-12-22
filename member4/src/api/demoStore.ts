@@ -35,6 +35,7 @@ import type {
   ExportSfxMode,
   ExportTimelineResponse,
   HealthB,
+  JobListResponse,
   JobStatusResponse,
   JobSubmission,
   JobSubmitResponse,
@@ -728,6 +729,26 @@ class DemoStore {
   }
 
   private demoSrtUrls = new Map<string, string>();
+
+  listBJobSummaries(): JobListResponse {
+    const items = Object.values(this.bJobs)
+      .reverse()
+      .map((job) => {
+        const firstText = (job.segments[0]?.input.text || '').trim();
+        const previewText = firstText.length > 28 ? `${firstText.slice(0, 28)}…` : firstText;
+        return {
+          job_id: job.job_id,
+          state: job.state,
+          project_id: job.project_id,
+          chapter_id: job.chapter_id,
+          script_version: job.script_version,
+          segment_count: job.segments.length,
+          accepted_count: job.segments.filter((s) => s.state === 'accepted').length,
+          preview_text: previewText,
+        };
+      });
+    return { items };
+  }
 
   getBExportTimeline(
     jobId: string,
