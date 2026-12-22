@@ -34,18 +34,14 @@ class JobLifecycleTest(unittest.TestCase):
              patch.object(service, "DATA", Path(temporary)), \
              patch.object(service, "PROFILES", Path(__file__).with_name("profiles.example.json")), \
              TestClient(service.app) as client:
-            labels = {v["voice_id"]: v["gender"] for v in client.get("/voices").json()}
-            self.assertEqual(labels["aishell_ssb0863"], "male")
-            self.assertIsNone(labels["narrator"])
-            for code in ("0794", "0080", "1607", "0470", "0822", "1593"):
-                voice = "aishell_ssb" + code
-                self.assertEqual(labels[voice], "female")
-                wav = client.get(f"/voices/{voice}/preview").raise_for_status().content
-                self.assertEqual(wav[:4], b"RIFF")
             entries = {v["voice_id"]: v for v in client.get("/voices").json()}
+            self.assertEqual(len(entries), 12)
+            self.assertFalse(any(k.startswith("aishell_") for k in entries))
+            self.assertIsNone(entries["narrator"]["gender"])
             for vid, expected_gender in (
                 ("v01", "female"), ("v02", "male"), ("v03", "male"), ("v04", "male"), ("v05", "female"),
                 ("v06", "male"), ("v07", "male"), ("v08", "male"), ("v09", "male"), ("v10", "male"),
+                ("v11", "male"),
             ):
                 self.assertEqual(entries[vid]["gender"], expected_gender)
                 self.assertTrue(entries[vid].get("label"))
@@ -221,9 +217,9 @@ class JobLifecycleTest(unittest.TestCase):
                 self.assertEqual(response.status_code, 202, response.text)
                 return response.json()["job_id"]
 
-            for role, voice in [("narrator", "narrator"), ("role_a", "aishell_ssb1020")]:
+            for role, voice in [("narrator", "narrator"), ("role_a", "v11")]:
                 self.assertEqual(client.put(f"/projects/example/bindings/{role}", json={"voice_id": voice}).status_code, 200)
-            self.assertEqual(client.get("/voices/aishell_ssb1020/preview").status_code, 200)
+            self.assertEqual(client.get("/voices/v11/preview").status_code, 200)
             payload = {"project_id": "example", "script_version": 1, "segments": [
                 {"segment_id": "s1", "character_id": "narrator", "text": "风停了。"},
                 {"segment_id": "s2", "character_id": "role_a", "text": "开门！"},

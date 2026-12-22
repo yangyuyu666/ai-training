@@ -4,60 +4,6 @@
     "transcript": "希望你以后能够做的比我还好呦。",
     "version": 1
   },
-  "aishell_ssb0863": {
-    "reference_wav": "references/SSB08630110.wav",
-    "transcript": "放首歌来听，丁当的歌。",
-    "version": 1,
-    "gender": "male"
-  },
-  "aishell_ssb1593": {
-    "reference_wav": "references/SSB15930399.wav",
-    "transcript": "也就是说汤米踩过点。",
-    "version": 1,
-    "gender": "female"
-  },
-  "aishell_ssb1020": {
-    "reference_wav": "references/SSB10200388.wav",
-    "transcript": "我抱着一大堆纸箱回了家。",
-    "version": 1,
-    "gender": "male"
-  },
-  "aishell_ssb0590": {
-    "reference_wav": "references/SSB05900363.wav",
-    "transcript": "我们不能分头行动。",
-    "version": 1,
-    "gender": "male"
-  },
-  "aishell_ssb0794": {
-    "reference_wav": "references/SSB07940279.wav",
-    "transcript": "中国，今日有望创下历史单，日，出行人次最高。",
-    "version": 1,
-    "gender": "female"
-  },
-  "aishell_ssb0080": {
-    "reference_wav": "references/SSB00800003.wav",
-    "transcript": "中新网七月十四日电。",
-    "version": 1,
-    "gender": "female"
-  },
-  "aishell_ssb1607": {
-    "reference_wav": "references/SSB16070080.wav",
-    "transcript": "但阵营之间差距拉大。",
-    "version": 1,
-    "gender": "female"
-  },
-  "aishell_ssb0470": {
-    "reference_wav": "references/SSB04700028.wav",
-    "transcript": "毕节市的景点有什么？",
-    "version": 1,
-    "gender": "female"
-  },
-  "aishell_ssb0822": {
-    "reference_wav": "references/SSB08220199.wav",
-    "transcript": "该职位员工可以，居住在西雅，图或，洛，杉矶。",
-    "version": 1,
-    "gender": "female"
-  },
   "v01": {
     "reference_wav": "references/pool/v01.wav",
     "transcript": "南方的雨下了三天。老宅门口的青石台阶上，站着一个撑伞的年轻女人。",
@@ -127,5 +73,12 @@
     "version": 1,
     "gender": "male",
     "label": "中文磁性故事感中青年男声"
+  },
+  "v11": {
+    "reference_wav": "references/pool/v11.wav",
+    "transcript": "修炼之路从来都不会平坦，但我萧炎却从不畏惧。斗气的奥秘需要用心去参悟，每一次突破都是对自己的超越。今日的磨练，终将成就明日的强大，这便是我的道路。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文沉稳坚毅热血男声"
   }
 }
