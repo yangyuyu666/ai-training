@@ -15,7 +15,9 @@ CHANNELS = 1
 SAMPLE_WIDTH = 2
 FIXED_GAP_MS = 250
 FIXED_GAP_FRAMES = 6000  # 250 ms at 24 kHz (12,000 zero bytes, matching legacy _assemble)
-PACING_RULE_VERSION = "v1"
+MIN_DYNAMIC_GAP_MS = 250
+MAX_EXPLICIT_PAUSE_MS = 2000
+PACING_RULE_VERSION = "v2"
 TIMELINE_SCHEMA_VERSION = 1
 
 PaceMode = Literal["fixed", "dynamic"]
@@ -25,6 +27,7 @@ _WINDOW_SAMPLES = SAMPLE_RATE * _WINDOW_MS // 1000  # 240 samples = 10 ms
 _SILENCE_RMS_FLOOR = 180.0
 _SILENCE_REL_RATIO = 0.025
 _MAX_SILENCE_FRACTION = 0.45
+_SILENCE_COMPENSATION_ALLOWANCE_MS = 180
 
 _CLEAN_PUNCT_RE = re.compile(r"[\s\"'“”‘’「」『』《》〈〉（）()【】\[\]，,。.！!？?、：:；;…—\-~～]+")
 _INTERRUPTION_PHRASES = (
@@ -174,7 +177,7 @@ def _explicit_pause_ms(seg: dict) -> int | None:
         return None
     if not math.isfinite(value):
         return None
-    return int(round(max(0.0, min(1500.0, value))))
+    return int(round(max(float(MIN_DYNAMIC_GAP_MS), min(float(MAX_EXPLICIT_PAUSE_MS), value))))
 
 
 def _has_scene_break(prev_seg: dict, curr_seg: dict) -> bool:
@@ -318,13 +321,13 @@ def compute_gap_before(
         rule_id, target_ms, reason = "explicit_pause", explicit, f"显式指定句前停顿 {explicit} ms"
     # Priority 2: Reliable scene break
     elif _has_scene_break(prev_seg, curr_seg):
-        rule_id, target_ms, reason = "scene_break", 1000, "场景切换留白 1000 ms"
+        rule_id, target_ms, reason = "scene_break", 1250, "场景切换留白 1250 ms"
     # Priority 3: Short urgent interruption
     elif speaker_changed and _is_short_interruption(curr_seg, prev_seg):
-        rule_id, target_ms, reason = "short_interruption", 80, "短促打断快速切入 80 ms"
+        rule_id, target_ms, reason = "short_interruption", 250, "短促打断快速切入 250 ms"
     # Priority 4: Sudden interruption followed by calm narration
     elif speaker_changed and _is_short_interruption(prev_seg) and _is_calm_narration(curr_seg):
-        rule_id, target_ms, reason = "post_interruption_narration", 650, "突然打断后切回叙述留白 650 ms"
+        rule_id, target_ms, reason = "post_interruption_narration", 850, "突然打断后切回叙述留白 850 ms"
     # Priority 5: Suspense reveal or calm narration into strong surprise/reveal
     elif _has_suspense_reveal_marker(curr_seg) or (
         speaker_changed
@@ -338,33 +341,38 @@ def compute_gap_before(
             )
         )
     ):
-        rule_id, target_ms, reason = "suspense_or_surprise_reveal", 800, "悬念铺垫转强烈惊讶/揭晓 800 ms"
-    # Priority 6: Previous line was sad (450..750 ms scaled by intensity)
+        rule_id, target_ms, reason = "suspense_or_surprise_reveal", 1000, "悬念铺垫转强烈惊讶/揭晓 1000 ms"
+    # Priority 6: Previous line was sad (650..1000 ms scaled by intensity)
     elif prev_emo == "sad":
-        target_ms = int(round(450 + 300 * prev_int))
+        target_ms = int(round(650 + 350 * prev_int))
         rule_id, reason = "after_sad", f"悲伤情绪后留白（强度 {prev_int:.2f}）{target_ms} ms"
     # Priority 7: Rapid angry alternation
     elif speaker_changed and prev_emo == "angry" and curr_emo == "angry":
-        rule_id, target_ms, reason = "angry_exchange", 120, "愤怒角色快速交替 120 ms"
+        rule_id, target_ms, reason = "angry_exchange", 320, "愤怒角色快速交替 320 ms"
     # Priority 8: Same speaker continuation vs normal speaker switch
     elif prev_cid and curr_cid:
         if prev_cid == curr_cid:
-            rule_id, target_ms, reason = "same_speaker", 150, "同角色连续发言 150 ms"
+            rule_id, target_ms, reason = "same_speaker", 380, "同角色连续发言 380 ms"
         else:
-            rule_id, target_ms, reason = "speaker_switch", 300, "普通角色切换 300 ms"
+            rule_id, target_ms, reason = "speaker_switch", 500, "普通角色切换 500 ms"
     # Priority 9: Fallback when speaker context is missing
     else:
-        rule_id, target_ms, reason = "fallback_default", FIXED_GAP_MS, "缺少上下文，回退默认 250 ms"
+        rule_id, target_ms, reason = "fallback_default", 400, "缺少上下文，回退默认 400 ms"
 
     prev_trail = prev_wav.trailing_silence_ms if prev_wav else 0
     curr_lead = curr_wav.leading_silence_ms if curr_wav else 0
     if prev_wav and curr_wav and prev_wav.silence_reliable and curr_wav.silence_reliable:
-        appended_ms = max(0, target_ms - prev_trail - curr_lead)
+        natural_silence = prev_trail + curr_lead
+        excess_silence = max(0, natural_silence - _SILENCE_COMPENSATION_ALLOWANCE_MS)
+        appended_ms = max(MIN_DYNAMIC_GAP_MS, target_ms - excess_silence)
         compensated = True
         if appended_ms != target_ms:
-            reason = f"{reason}（扣除自然首尾静音 {prev_trail}+{curr_lead} ms → 补 {appended_ms} ms）"
+            reason = (
+                f"{reason}（首尾静音 {prev_trail}+{curr_lead} ms 超出常规 "
+                f"{_SILENCE_COMPENSATION_ALLOWANCE_MS} ms → 补 {appended_ms} ms，保底 {MIN_DYNAMIC_GAP_MS} ms）"
+            )
     else:
-        appended_ms = target_ms
+        appended_ms = max(MIN_DYNAMIC_GAP_MS, target_ms)
         compensated = False
         if prev_wav is not None or curr_wav is not None:
             reason = f"{reason}（静音估计受限，沿用未补偿规则值）"

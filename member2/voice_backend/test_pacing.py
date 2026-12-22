@@ -95,12 +95,14 @@ class PacingRulesTest(unittest.TestCase):
                 pace="dynamic",
             )
             self.assertFalse(dec.compensated)
-            self.assertEqual(dec.target_gap_ms, 300)
-            self.assertEqual(dec.appended_gap_ms, 300)
+            self.assertEqual(dec.target_gap_ms, 500)
+            self.assertEqual(dec.appended_gap_ms, 500)
 
     def test_all_nine_priority_rules_and_edge_cases(self):
         wav_clean = pacing.WavMetrics(12000, 500, 0, 0, True)
         wav_padded = pacing.WavMetrics(12000, 500, 50, 70, True)
+        wav_long_silence = pacing.WavMetrics(12000, 500, 140, 220, True)
+        wav_extreme_silence = pacing.WavMetrics(12000, 500, 300, 500, True)
 
         # First segment -> 0
         d0 = pacing.compute_gap_before(None, {"character_id": "a", "text": "开场"}, None, wav_clean, "dynamic")
@@ -110,17 +112,25 @@ class PacingRulesTest(unittest.TestCase):
         df = pacing.compute_gap_before({"character_id": "a", "text": "前"}, {"character_id": "a", "text": "后"}, wav_padded, wav_padded, "fixed")
         self.assertEqual((df.rule_id, df.appended_gap_ms), ("fixed_default", 250))
 
-        # P1: Explicit pause clamped to [0, 1500]
-        d1 = pacing.compute_gap_before(
+        # P1: Explicit pause clamped to [250, 2000]
+        d1_hi = pacing.compute_gap_before(
             {"character_id": "a", "text": "前"},
-            {"character_id": "b", "text": "停一下！", "pause_before_ms": 2000},
+            {"character_id": "b", "text": "停一下！", "pause_before_ms": 2500},
             wav_clean,
             wav_clean,
             "dynamic",
         )
-        self.assertEqual((d1.rule_id, d1.target_gap_ms), ("explicit_pause", 1500))
+        self.assertEqual((d1_hi.rule_id, d1_hi.target_gap_ms, d1_hi.appended_gap_ms), ("explicit_pause", 2000, 2000))
+        d1_lo = pacing.compute_gap_before(
+            {"character_id": "a", "text": "前"},
+            {"character_id": "b", "text": "停一下！", "pause_before_ms": 0},
+            wav_clean,
+            wav_clean,
+            "dynamic",
+        )
+        self.assertEqual((d1_lo.rule_id, d1_lo.target_gap_ms, d1_lo.appended_gap_ms), ("explicit_pause", 250, 250))
 
-        # P2: Scene break -> 1000 ms
+        # P2: Scene break -> 1250 ms
         d2 = pacing.compute_gap_before(
             {"character_id": "a", "text": "前"},
             {"character_id": "b", "text": "次日清晨。", "scene_break": True},
@@ -128,19 +138,19 @@ class PacingRulesTest(unittest.TestCase):
             wav_clean,
             "dynamic",
         )
-        self.assertEqual((d2.rule_id, d2.target_gap_ms), ("scene_break", 1000))
+        self.assertEqual((d2.rule_id, d2.target_gap_ms), ("scene_break", 1250))
 
-        # P3: Short interruption -> 80 ms (and silence compensation floors at 0)
+        # P3: Short interruption -> 250 ms (strictly floored at 250 ms even with long/extreme silence)
         d3 = pacing.compute_gap_before(
             {"character_id": "zhou", "text": "你先别快进。", "emotion": "neutral", "intensity": 0.35},
             {"character_id": "lin", "text": "停一下！", "emotion": "surprised", "intensity": 0.78},
-            wav_padded,
-            wav_padded,
+            wav_extreme_silence,
+            wav_extreme_silence,
             "dynamic",
         )
-        self.assertEqual((d3.rule_id, d3.target_gap_ms, d3.appended_gap_ms), ("short_interruption", 80, 0))
+        self.assertEqual((d3.rule_id, d3.target_gap_ms, d3.appended_gap_ms), ("short_interruption", 250, 250))
 
-        # P4: Post interruption narration -> 650 ms
+        # P4: Post interruption narration -> 850 ms
         d4 = pacing.compute_gap_before(
             {"character_id": "lin", "text": "停一下！", "emotion": "surprised", "intensity": 0.78},
             {"character_id": "narr", "text": "画面定格了。", "emotion": "neutral", "intensity": 0.32},
@@ -148,9 +158,9 @@ class PacingRulesTest(unittest.TestCase):
             wav_clean,
             "dynamic",
         )
-        self.assertEqual((d4.rule_id, d4.target_gap_ms), ("post_interruption_narration", 650))
+        self.assertEqual((d4.rule_id, d4.target_gap_ms), ("post_interruption_narration", 850))
 
-        # P5: Calm narration -> strong surprise/reveal -> 800 ms
+        # P5: Calm narration -> strong surprise/reveal -> 1000 ms
         d5 = pacing.compute_gap_before(
             {"character_id": "narr", "text": "画面定格了。", "emotion": "neutral", "intensity": 0.32},
             {"character_id": "lin", "text": "是爸爸！", "emotion": "happy", "intensity": 0.82},
@@ -158,9 +168,9 @@ class PacingRulesTest(unittest.TestCase):
             wav_clean,
             "dynamic",
         )
-        self.assertEqual((d5.rule_id, d5.target_gap_ms), ("suspense_or_surprise_reveal", 800))
+        self.assertEqual((d5.rule_id, d5.target_gap_ms), ("suspense_or_surprise_reveal", 1000))
 
-        # P6: After sad -> 450..750 ms (missing intensity defaults to 0.5 -> 600 ms; out of range clamps)
+        # P6: After sad -> 650..1000 ms (missing intensity defaults to 0.5 -> 825 ms; excess silence deducted with 250 ms floor)
         d6_missing = pacing.compute_gap_before(
             {"character_id": "lin", "text": "他没来。", "emotion": "sad", "intensity": None},
             {"character_id": "zhou", "text": "别难过。", "emotion": "neutral", "intensity": 0.3},
@@ -168,7 +178,25 @@ class PacingRulesTest(unittest.TestCase):
             wav_clean,
             "dynamic",
         )
-        self.assertEqual((d6_missing.rule_id, d6_missing.target_gap_ms), ("after_sad", 600))
+        self.assertEqual((d6_missing.rule_id, d6_missing.target_gap_ms), ("after_sad", 825))
+        d6_comp = pacing.compute_gap_before(
+            {"character_id": "lin", "text": "他没来。", "emotion": "sad", "intensity": None},
+            {"character_id": "zhou", "text": "别难过。", "emotion": "neutral", "intensity": 0.3},
+            wav_long_silence,
+            wav_long_silence,
+            "dynamic",
+        )
+        # prev_trail(220) + curr_lead(140) = 360 ms -> excess 180 ms -> 825 - 180 = 645 ms
+        self.assertEqual((d6_comp.target_gap_ms, d6_comp.appended_gap_ms), (825, 645))
+        d6_extreme = pacing.compute_gap_before(
+            {"character_id": "lin", "text": "他没来。", "emotion": "sad", "intensity": None},
+            {"character_id": "zhou", "text": "别难过。", "emotion": "neutral", "intensity": 0.3},
+            wav_extreme_silence,
+            wav_extreme_silence,
+            "dynamic",
+        )
+        # prev_trail(500) + curr_lead(300) = 800 ms -> excess 620 ms -> 825 - 620 = 205 -> floored at 250 ms
+        self.assertEqual((d6_extreme.target_gap_ms, d6_extreme.appended_gap_ms), (825, 250))
         d6_clamp = pacing.compute_gap_before(
             {"character_id": "lin", "text": "他没来。", "emotion": "sad", "intensity": 5.0},
             {"character_id": "zhou", "text": "别难过。", "emotion": "neutral", "intensity": 0.3},
@@ -176,9 +204,9 @@ class PacingRulesTest(unittest.TestCase):
             wav_clean,
             "dynamic",
         )
-        self.assertEqual(d6_clamp.target_gap_ms, 750)
+        self.assertEqual(d6_clamp.target_gap_ms, 1000)
 
-        # P7: Rapid angry exchange -> 120 ms
+        # P7: Rapid angry exchange -> 320 ms
         d7 = pacing.compute_gap_before(
             {"character_id": "a", "text": "你干什么！", "emotion": "angry", "intensity": 0.7},
             {"character_id": "b", "text": "你怎么才来！", "emotion": "angry", "intensity": 0.8},
@@ -186,9 +214,9 @@ class PacingRulesTest(unittest.TestCase):
             wav_clean,
             "dynamic",
         )
-        self.assertEqual((d7.rule_id, d7.target_gap_ms), ("angry_exchange", 120))
+        self.assertEqual((d7.rule_id, d7.target_gap_ms), ("angry_exchange", 320))
 
-        # P8: Same speaker -> 150 ms; normal switch -> 300 ms (unknown emotion falls through cleanly)
+        # P8: Same speaker -> 380 ms; normal switch -> 500 ms (within 180 ms allowance no deduction; excess deducted)
         d8_same = pacing.compute_gap_before(
             {"character_id": "a", "text": "第一句", "emotion": "mystery_unknown"},
             {"character_id": "a", "text": "第二句", "emotion": "mystery_unknown"},
@@ -196,20 +224,29 @@ class PacingRulesTest(unittest.TestCase):
             wav_clean,
             "dynamic",
         )
-        self.assertEqual((d8_same.rule_id, d8_same.target_gap_ms), ("same_speaker", 150))
+        self.assertEqual((d8_same.rule_id, d8_same.target_gap_ms), ("same_speaker", 380))
 
-        d8_diff = pacing.compute_gap_before(
+        d8_diff_padded = pacing.compute_gap_before(
             {"character_id": "a", "text": "第一句"},
             {"character_id": "b", "text": "第二句"},
-            wav_clean,
-            wav_clean,
+            wav_padded,
+            wav_padded,
             "dynamic",
         )
-        self.assertEqual((d8_diff.rule_id, d8_diff.target_gap_ms), ("speaker_switch", 300))
+        self.assertEqual((d8_diff_padded.rule_id, d8_diff_padded.target_gap_ms, d8_diff_padded.appended_gap_ms), ("speaker_switch", 500, 500))
 
-        # P9: Missing speaker context -> 250 ms
+        d8_diff_long = pacing.compute_gap_before(
+            {"character_id": "a", "text": "第一句"},
+            {"character_id": "b", "text": "第二句"},
+            wav_long_silence,
+            wav_long_silence,
+            "dynamic",
+        )
+        self.assertEqual((d8_diff_long.rule_id, d8_diff_long.target_gap_ms, d8_diff_long.appended_gap_ms), ("speaker_switch", 500, 320))
+
+        # P9: Missing speaker context -> 400 ms
         d9 = pacing.compute_gap_before({"text": "前"}, {"text": "后"}, wav_clean, wav_clean, "dynamic")
-        self.assertEqual((d9.rule_id, d9.target_gap_ms), ("fallback_default", 250))
+        self.assertEqual((d9.rule_id, d9.target_gap_ms), ("fallback_default", 400))
 
     def test_empty_and_single_segment_plan(self):
         empty = pacing.build_export_plan(
@@ -311,13 +348,15 @@ class ExportApiIntegrationTest(unittest.TestCase):
             self.assertNotIn(temporary, raw_tl)
             self.assertNotIn("audio_path", raw_tl)
 
-            # Verify monotonic non-overlapping timestamps & distinct fixed vs dynamic totals
+            # Verify monotonic non-overlapping timestamps, v2 >= 250ms floor & dynamic > fixed total
+            self.assertEqual(tl_dyn["rule_version"], "v2")
             self.assertEqual(len(tl_dyn["segments"]), 4)
             for idx, seg in enumerate(tl_dyn["segments"]):
                 self.assertLess(seg["start_ms"], seg["end_ms"])
                 if idx > 0:
                     self.assertGreaterEqual(seg["start_ms"], tl_dyn["segments"][idx - 1]["end_ms"])
-            self.assertNotEqual(tl_fixed["total_duration_ms"], tl_dyn["total_duration_ms"])
+                    self.assertGreaterEqual(seg["gap_before_ms"], 250)
+            self.assertGreater(tl_dyn["total_duration_ms"], tl_fixed["total_duration_ms"])
             self.assertEqual(tl_dyn["segments"][1]["gap_rule"], "short_interruption")
             self.assertEqual(tl_dyn["segments"][2]["gap_rule"], "post_interruption_narration")
             self.assertEqual(tl_dyn["segments"][3]["gap_rule"], "suspense_or_surprise_reveal")

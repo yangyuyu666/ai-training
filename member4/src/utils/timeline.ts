@@ -117,16 +117,16 @@ function demoDynamicGap(
   const prevInt = typeof prev.input.intensity === 'number' ? prev.input.intensity : 0.5;
   const speakerChanged = prev.input.character_id !== curr.input.character_id;
   if (speakerChanged && prevEmo === 'angry' && currEmo === 'angry') {
-    return { gapMs: 120, rule: 'angry_exchange', reason: '愤怒角色快速交替 120 ms' };
+    return { gapMs: 320, rule: 'angry_exchange', reason: '愤怒角色快速交替 320 ms' };
   }
   if (prevEmo === 'sad') {
-    const ms = Math.round(450 + 300 * Math.max(0, Math.min(1, prevInt)));
+    const ms = Math.round(650 + 350 * Math.max(0, Math.min(1, prevInt)));
     return { gapMs: ms, rule: 'after_sad', reason: `悲伤情绪后留白 ${ms} ms` };
   }
   if (!speakerChanged) {
-    return { gapMs: 150, rule: 'same_speaker', reason: '同角色连续发言 150 ms' };
+    return { gapMs: 380, rule: 'same_speaker', reason: '同角色连续发言 380 ms' };
   }
-  return { gapMs: 300, rule: 'speaker_switch', reason: '普通角色切换 300 ms' };
+  return { gapMs: 500, rule: 'speaker_switch', reason: '普通角色切换 500 ms' };
 }
 
 export function buildDemoTimeline(
@@ -248,7 +248,7 @@ export function buildDemoTimeline(
 
   return {
     schema_version: 1,
-    rule_version: 'v1',
+    rule_version: 'v2',
     job_id: job.job_id,
     project_id: job.project_id,
     chapter_id: job.chapter_id,
