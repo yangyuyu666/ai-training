@@ -166,7 +166,8 @@ export const SynthesisJobsPage: React.FC = () => {
         const items = res.items || [];
         setServerJobs(items);
         if (items.length > 0) {
-          topServerId = items[0].job_id;
+          const preferred = items.find((j) => j.state === 'completed') || items[0];
+          topServerId = preferred.job_id;
         }
       } catch {
         // Gracefully fall back to local recentBJobIds when older B backend has no GET /jobs
@@ -187,6 +188,7 @@ export const SynthesisJobsPage: React.FC = () => {
   );
 
   useEffect(() => {
+    setActiveJob(null);
     void loadJobList(true);
   }, [config.dataMode, config.connectionMode]);
 

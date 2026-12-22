@@ -95,8 +95,21 @@ export const AudiobookSyncPlayer: React.FC<AudiobookSyncPlayerProps> = ({
         if (positionToRestore !== null) {
           const matched = data.segments.find((s) => s.position === positionToRestore);
           if (matched) {
-            pendingSeekMsRef.current = matched.start_ms;
             setCurrentTimeMs(matched.start_ms);
+            const el = audioRef.current;
+            if (el && el.readyState >= 1) {
+              el.currentTime = matched.start_ms / 1000;
+              pendingSeekMsRef.current = null;
+              if (pendingAutoPlayRef.current) {
+                pendingAutoPlayRef.current = false;
+                void el
+                  .play()
+                  .then(() => setPlaying(true))
+                  .catch(() => setPlaying(false));
+              }
+            } else {
+              pendingSeekMsRef.current = matched.start_ms;
+            }
           }
         }
       })
@@ -225,6 +238,9 @@ export const AudiobookSyncPlayer: React.FC<AudiobookSyncPlayerProps> = ({
       setPlaying(false);
     } else {
       try {
+        if (el.error || el.readyState === 0) {
+          el.load();
+        }
         await el.play();
         setPlaying(true);
       } catch (err) {
