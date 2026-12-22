@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   FileAudio2,
@@ -126,55 +126,69 @@ export const SynthesisJobsPage: React.FC = () => {
     void loadProjectsAndChapters();
   }, [loadProjectsAndChapters]);
 
+  const fetchSeqRef = useRef(0);
+  const selectedBJobIdRef = useRef(selectedBJobId);
+  selectedBJobIdRef.current = selectedBJobId;
+  const recentBJobIdsRef = useRef(recentBJobIds);
+  recentBJobIdsRef.current = recentBJobIds;
+
   const fetchJob = useCallback(
     async (targetId: string, silent = false) => {
-      if (!targetId.trim()) return;
+      const cleanId = targetId.trim();
+      if (!cleanId) return;
+      const seq = ++fetchSeqRef.current;
       if (!silent) setLoadingJob(true);
       try {
-        const res = await getJobStatus(config, targetId.trim());
+        const res = await getJobStatus(config, cleanId);
+        if (seq !== fetchSeqRef.current) return;
         setActiveJob(res);
+        setJobIdInput(res.job_id);
         setSelectedBJobId(res.job_id);
         rememberBJobId(res.job_id);
       } catch (err) {
+        if (seq !== fetchSeqRef.current) return;
         if (!silent) {
           pushToast(err instanceof Error ? err.message : '查询任务失败', 'error');
         }
       } finally {
-        if (!silent) setLoadingJob(false);
+        if (!silent && seq === fetchSeqRef.current) setLoadingJob(false);
       }
     },
     [config, setSelectedBJobId, rememberBJobId, pushToast]
   );
 
-  const loadJobList = useCallback(async () => {
-    setLoadingJobList(true);
-    try {
-      const res = await listJobs(config, 50);
-      setServerJobs(res.items || []);
-      if (!selectedBJobId && res.items && res.items.length > 0) {
-        const newestId = res.items[0].job_id;
-        setJobIdInput(newestId);
-        void fetchJob(newestId, true);
+  const loadJobList = useCallback(
+    async (autoSelect = false) => {
+      setLoadingJobList(true);
+      let topServerId = '';
+      try {
+        const res = await listJobs(config, 50);
+        const items = res.items || [];
+        setServerJobs(items);
+        if (items.length > 0) {
+          topServerId = items[0].job_id;
+        }
+      } catch {
+        // Gracefully fall back to local recentBJobIds when older B backend has no GET /jobs
+        setServerJobs([]);
+      } finally {
+        setLoadingJobList(false);
       }
-    } catch {
-      // Gracefully fall back to local recentBJobIds when older B backend has no GET /jobs
-      setServerJobs([]);
-    } finally {
-      setLoadingJobList(false);
-    }
-  }, [config, selectedBJobId, fetchJob]);
+
+      if (autoSelect) {
+        const target = selectedBJobIdRef.current || topServerId || recentBJobIdsRef.current[0] || '';
+        if (target) {
+          setJobIdInput(target);
+          void fetchJob(target, true);
+        }
+      }
+    },
+    [config, fetchJob]
+  );
 
   useEffect(() => {
-    void loadJobList();
+    void loadJobList(true);
   }, [config.dataMode, config.connectionMode]);
-
-  useEffect(() => {
-    const target = selectedBJobId || recentBJobIds[0];
-    if (target) {
-      setJobIdInput(target);
-      void fetchJob(target, true);
-    }
-  }, [config.dataMode, selectedBJobId]);
 
   useEffect(() => {
     const projectId = activeJob?.project_id;
@@ -769,6 +783,7 @@ export const SynthesisJobsPage: React.FC = () => {
                             <AudioPlayer
                               src={resolveCandidateAudioUrl(config, cand.url)}
                               compact
+                              preload="none"
                               downloadName={`seg-${seg.position}-att-${cand.attempt}.wav`}
                             />
                           </div>

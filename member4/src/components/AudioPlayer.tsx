@@ -5,6 +5,7 @@ interface AudioPlayerProps {
   src: string | null | undefined;
   label?: string;
   compact?: boolean;
+  preload?: 'none' | 'metadata' | 'auto';
   downloadName?: string;
 }
 
@@ -19,6 +20,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
   src,
   label,
   compact = false,
+  preload = 'metadata',
   downloadName,
 }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -35,9 +37,11 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
     setErrorMsg(null);
     if (audioRef.current) {
       audioRef.current.pause();
-      audioRef.current.load();
+      if (preload !== 'none') {
+        audioRef.current.load();
+      }
     }
-  }, [src]);
+  }, [src, preload]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -65,6 +69,9 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
       setPlaying(false);
     } else {
       try {
+        if (el.error || el.readyState === 0) {
+          el.load();
+        }
         await el.play();
         setPlaying(true);
       } catch (err) {
@@ -79,7 +86,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
       <audio
         ref={audioRef}
         src={src}
-        preload="metadata"
+        preload={preload}
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
         onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
         onEnded={() => setPlaying(false)}
