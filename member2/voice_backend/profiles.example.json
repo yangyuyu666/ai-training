@@ -80,5 +80,12 @@
     "version": 1,
     "gender": "male",
     "label": "中文沉稳坚毅热血男声"
+  },
+  "v12": {
+    "reference_wav": "references/pool/v12.wav",
+    "transcript": "三年的期限很快就会过去，在这期间，希望你不要让我失望。如果你真的有能力改变现状，我自会按照约定行事，但如果你依旧平庸，那便请你尽早放手，不要再纠缠于过往。",
+    "version": 1,
+    "gender": "female",
+    "label": "中文清冷高傲年轻女声"
   }
 }

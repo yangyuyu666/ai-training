@@ -35,13 +35,13 @@ class JobLifecycleTest(unittest.TestCase):
              patch.object(service, "PROFILES", Path(__file__).with_name("profiles.example.json")), \
              TestClient(service.app) as client:
             entries = {v["voice_id"]: v for v in client.get("/voices").json()}
-            self.assertEqual(len(entries), 12)
+            self.assertEqual(len(entries), 13)
             self.assertFalse(any(k.startswith("aishell_") for k in entries))
             self.assertIsNone(entries["narrator"]["gender"])
             for vid, expected_gender in (
                 ("v01", "female"), ("v02", "male"), ("v03", "male"), ("v04", "male"), ("v05", "female"),
                 ("v06", "male"), ("v07", "male"), ("v08", "male"), ("v09", "male"), ("v10", "male"),
-                ("v11", "male"),
+                ("v11", "male"), ("v12", "female"),
             ):
                 self.assertEqual(entries[vid]["gender"], expected_gender)
                 self.assertTrue(entries[vid].get("label"))
