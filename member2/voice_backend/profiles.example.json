@@ -84,8 +84,29 @@
   "v12": {
     "reference_wav": "references/pool/v12.wav",
     "transcript": "三年的期限很快就会过去，在这期间，希望你不要让我失望。如果你真的有能力改变现状，我自会按照约定行事，但如果你依旧平庸，那便请你尽早放手，不要再纠缠于过往。",
-    "version": 1,
+    "version": 2,
     "gender": "female",
     "label": "中文清冷高傲年轻女声"
+  },
+  "v13": {
+    "reference_wav": "references/pool/v13.wav",
+    "transcript": "南方的雨下了三天。老宅门口的青石台阶上，站着一个撑伞的年轻女人。她盯着那扇斑驳的木门，很久没有动。",
+    "version": 1,
+    "gender": "female",
+    "label": "中文温柔知性叙事女声"
+  },
+  "v14": {
+    "reference_wav": "references/pool/v14.wav",
+    "transcript": "孩子啊，做人要懂得知足常乐。我们那个年代，虽然物质条件差，但是人心都很热。现在生活好了，可不要忘记最重要的是保持一颗善良的心。记住，家和万事兴。",
+    "version": 1,
+    "gender": "male",
+    "label": "中文慈祥沉厚长者男声"
+  },
+  "v15": {
+    "reference_wav": "references/pool/v15.wav",
+    "transcript": "哼，才不是因为你夸我画得好才高兴的呢。虽然我确实花了很多时间练习，但那是为了我自己。不过既然你这么诚恳地请教，我勉强教你一下好了，真是的。",
+    "version": 1,
+    "gender": "female",
+    "label": "中文傲娇元气少女声"
   }
 }
